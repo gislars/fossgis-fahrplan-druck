@@ -25,10 +25,7 @@ Alle per URL eingebundenen oder referenzierten Ressourcen in `index.html` und `s
 ### Bilder (img src, QR-Codes, lokal)
 | Beschreibung | Pfad |
 |--------------|------|
-| QR-Code bahnhof.de | `assets/qr-bahnhof_de.svg` |
-| QR-Code Online-Fahrplan (pretalx) | `assets/qr-fahrplan_pretalx_2027.svg` |
-| QR-Code Fahrplan-Druck (online) | `assets/qr-fahrplan_druck_online_2027.svg` |
-| QR-Code FOSSGIS Mastodon | `assets/qr-fossgis-mastodon.svg` |
+| QR-Code Fahrplan online (mit lesbarer URL daneben) | `assets/qr-fahrplan_druck_online_2027.svg` |
 
 ---
 
@@ -36,10 +33,7 @@ Alle per URL eingebundenen oder referenzierten Ressourcen in `index.html` und `s
 
 | Beschreibung | URL |
 |--------------|-----|
-| bahnhof.de (Heidelberg Hbf) | `https://www.bahnhof.de/heidelberg-hbf/abfahrt` |
-| Online-Fahrplan (pretalx) | `https://pretalx.com/fossgis2027/schedule/` |
 | Fahrplan-Druck (online) | `https://gislars.github.io/fossgis-fahrplan-druck/events/fossgis2027/` |
-| FOSSGIS Mastodon | `https://mastodon.online/@FOSSGISeV` |
 | Repo fossgis-fahrplan-druck | `https://github.com/gislars/fossgis-fahrplan-druck` |
 | Repo c3-fahrplan-druck (Original) | `https://github.com/felixdivo/c3-fahrplan-druck` |
 
@@ -49,7 +43,7 @@ Alle per URL eingebundenen oder referenzierten Ressourcen in `index.html` und `s
 
 - `style.css` (Stylesheet)
 - `../../assets/lucide.js` (Lucide Icons, UMD-Build im Repo)
-- `assets/qr-*.svg` (QR-Codes als SVG: bahnhof.de, pretalx, Fahrplan-Druck, FOSSGIS Mastodon)
+- `assets/qr-*.svg` (QR-Code als SVG: Fahrplan-Druck online)
 - `fonts/*` (Schriftdateien in style.css)
 
 ---

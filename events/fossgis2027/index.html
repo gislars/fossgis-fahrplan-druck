@@ -89,7 +89,7 @@
         class="clear-favorites-dialog"
         aria-labelledby="clear-favorites-dialog-title"
       >
-        <h2 id="clear-favorites-dialog-title">Alle Favoriten entfernen?</h2>
+        <h2 id="clear-favorites-dialog-title">Alle Reservierungen stornieren?</h2>
         <p
           class="clear-favorites-dialog-text"
           id="clear-favorites-dialog-text"
@@ -108,7 +108,7 @@
             class="toolbar-btn"
             id="clear-favorites-dialog-confirm"
           >
-            Alle entfernen
+            Alle stornieren
           </button>
         </div>
       </dialog>
@@ -134,7 +134,7 @@
           const root = document.querySelector(".departure-table-content");
           if (root)
             root.innerHTML =
-              '<div class="no-data">Konfiguration fehlt oder ist ungültig (config.js).</div>';
+              '<div class="no-data">Dieser Zug fällt heute aus: Konfiguration fehlt oder ist ungültig (config.js).</div>';
           return;
         }
         const {
@@ -148,6 +148,9 @@
           redRoomsList,
           streamingUrlByRoom,
           abbreviateRoom,
+          roomLegendNote = "",
+          takeAwayDay = null,
+          takeAwayTime = "16:00",
         } = eventCfg;
 
         // Legende aus trackMap, Kürzel alphabetisch (null/undefined ignorieren)
@@ -208,11 +211,12 @@
         // columns: mobile = 1 Spalte + volle Breite, sonst 1–4 (Standard 4)
         const isMobileColumns = columnsRaw.toLowerCase() === "mobile";
         const columnsParam = parseInt(columnsRaw, 10);
-        const columns = isMobileColumns
+        const baseColumns = isMobileColumns
           ? 1
           : Number.isFinite(columnsParam) && columnsParam > 0
             ? Math.min(columnsParam, 4)
             : 4;
+        let columns = baseColumns;
         document.documentElement.style.setProperty(
           "--columns",
           String(columns),
@@ -275,11 +279,11 @@
         const FAVORITES_STAR_HINT = "Stern unter der Uhrzeit";
         const FAVORITES_COPY = {
           columnTimeTitle: `Favoriten: ${FAVORITES_STAR_HINT}`,
-          dialogBody: `Alle gespeicherten Favoriten auf diesem Gerät werden entfernt. Einzelne Termine kannst du auch mit dem ${FAVORITES_STAR_HINT} entfernen.`,
+          dialogBody: `Alle gespeicherten Favoriten auf diesem Gerät werden entfernt. Eine Erstattung ist ausgeschlossen. Einzelne Termine kannst du auch mit dem ${FAVORITES_STAR_HINT} entfernen.`,
           filterDisabledSaveFirst: `Speichere zuerst Favoriten mit dem ${FAVORITES_STAR_HINT}.`,
           importSaveAllDetail: `Speichert alle Termine aus diesem Link bei dir als Favoriten. Einzelne Termine kannst du mit dem ${FAVORITES_STAR_HINT} setzen.`,
           clearAllDetail: `Entfernt alle gespeicherten Favoriten auf diesem Gerät. Einzelne Termine kannst du auch mit dem ${FAVORITES_STAR_HINT} entfernen.`,
-          emptyState: `Du hast noch keine Favoriten. Markiere Programmpunkte mit dem ${FAVORITES_STAR_HINT}.`,
+          emptyState: `Du hast noch keine Platzreservierung. Markiere Programmpunkte mit dem ${FAVORITES_STAR_HINT}.`,
         };
 
         const VIEW_NORMAL = "normal";
@@ -491,12 +495,97 @@
         };
 
         // Column headers: clone template once per column
-        columnHeadersWrapper.innerHTML = "";
-        for (let i = 0; i < columns; i += 1) {
-          columnHeadersWrapper.appendChild(
-            columnHeadersTemplate.content.cloneNode(true),
+        const renderColumnHeaders = () => {
+          columnHeadersWrapper.innerHTML = "";
+          for (let i = 0; i < columns; i += 1) {
+            columnHeadersWrapper.appendChild(
+              columnHeadersTemplate.content.cloneNode(true),
+            );
+          }
+        };
+        renderColumnHeaders();
+
+        // Spaltenzahl zur Laufzeit ändern (Favoriten/Teilen mit wenigen Einträgen).
+        // Die Seitenbreite schrumpft mit, damit die Spalten so breit bleiben wie im
+        // 4-Spalten-Plakat (841 mm).
+        const setLayoutColumns = (n) => {
+          if (isMobileColumns || n === columns) return;
+          columns = n;
+          document.documentElement.style.setProperty("--columns", String(n));
+          document.documentElement.style.setProperty(
+            "--page-width",
+            n === baseColumns ? "841mm" : `${(841 * n) / 4}mm`,
           );
-        }
+          renderColumnHeaders();
+        };
+        const hasExplicitColumnsParam = () =>
+          new URLSearchParams(location.search).get("columns") !== null;
+
+        // Kompakte Ansicht (Favoriten/Teilen): Spaltenzahl an die Menge anpassen
+        // und die Legende auf das kürzen, was in den angezeigten Zeilen vorkommt.
+        const applyCompactLayout = () => {
+          document.body.classList.add("compact-view");
+          const entries = [
+            ...departureTableContent.querySelectorAll(
+              ".departure-row, .time-range",
+            ),
+          ].filter((el) => !el.closest(".legend-wrapper")).length;
+          if (!hasExplicitColumnsParam()) {
+            // Die Legende steht in der letzten Spalte und bestimmt etwa die
+            // Spaltenhöhe; so viele Einträge passen grob in eine Spalte daneben.
+            const perColumn = 26;
+            const needed = 1 + Math.ceil(entries / perColumn);
+            setLayoutColumns(Math.min(needed, baseColumns));
+          }
+
+          const legend = departureTableContent.querySelector(".legend-wrapper");
+          if (!legend) return;
+          const rows = [...departureTableContent.querySelectorAll(".departure-row")];
+          const used = new Set();
+          rows.forEach((r) => {
+            const code = r.querySelector(".train-prefix")?.textContent.trim();
+            if (code) used.add(code);
+            const room = r.querySelector(".row-number")?.textContent.trim();
+            if (room) used.add(room);
+            r.querySelectorAll("[data-lucide]").forEach((i) =>
+              used.add(`icon:${i.getAttribute("data-lucide")}`),
+            );
+          });
+          legend.querySelectorAll(".legend-table tbody tr, .legend-table > tr").forEach((tr) => {
+            const firstCell = tr.querySelector("td");
+            if (!firstCell) return;
+            const icon = firstCell.querySelector("[data-lucide]");
+            const key = icon
+              ? `icon:${icon.getAttribute("data-lucide")}`
+              : firstCell.textContent.trim();
+            if (!used.has(key)) tr.classList.add("legend-unused");
+          });
+          legend.querySelectorAll(".legend-group").forEach((g) => {
+            const all = g.querySelectorAll(".legend-table td:first-child");
+            const unused = g.querySelectorAll(".legend-unused");
+            if (all.length && all.length === unused.length)
+              g.classList.add("legend-group-unused");
+          });
+          const firstSection = legend.querySelector(".legend-section");
+          if (firstSection) {
+            firstSection.insertAdjacentHTML(
+              "afterbegin",
+              `<button type="button" class="toolbar-btn legend-full-toggle" aria-expanded="false">Vollständige Legende anzeigen</button>`,
+            );
+            const btn = firstSection.querySelector(".legend-full-toggle");
+            btn.addEventListener("click", () => {
+              const showAll = legend.classList.toggle("legend-show-all");
+              btn.setAttribute("aria-expanded", String(showAll));
+              btn.textContent = showAll
+                ? "Nur verwendete Einträge anzeigen"
+                : "Vollständige Legende anzeigen";
+            });
+          }
+        };
+        const resetCompactLayout = () => {
+          document.body.classList.remove("compact-view");
+          setLayoutColumns(baseColumns);
+        };
 
         let programFiltersActive = true;
 
@@ -555,21 +644,21 @@
           departureTableContent.innerHTML = `<div class="no-data">${msg}</div>`;
         };
         departureTableContent.innerHTML =
-          '<div class="loading">Lade Inhalte…</div>';
+          '<div class="loading">Zug wird bereitgestellt …</div>';
 
         let data;
         try {
           const res = await fetch(scheduleUrl);
           if (!res.ok) {
             showError(
-              `Fahrplandaten konnten nicht geladen werden (HTTP ${res.status}).`,
+              `Aufgrund einer Störung im Betriebsablauf konnten die Fahrplandaten nicht geladen werden (HTTP ${res.status}).`,
             );
             return;
           }
           data = await res.json();
         } catch (e) {
           showError(
-            "Daten konnten nicht geladen werden. Bitte Verbindung prüfen.",
+            "Aufgrund einer Störung im Betriebsablauf konnten die Fahrplandaten nicht geladen werden. Bitte Verbindung prüfen.",
           );
           return;
         }
@@ -577,9 +666,31 @@
         const conf = data?.schedule?.conference;
         const confDays = conf?.days;
         if (!conf || !Array.isArray(confDays) || confDays.length === 0) {
-          showError("Ungültige oder leere Fahrplandaten.");
+          showError("Fahrplan liegt noch nicht vor: Die Fahrplandaten sind leer oder ungültig.");
           return;
         }
+
+        // IDs aller Programmpunkte (für Teilen-Links und Import)
+        const knownTalkIds = new Set(
+          confDays.flatMap((d) =>
+            Object.values(d.rooms || {})
+              .flat()
+              .map((t) => t.id)
+              .filter((id) => Number.isFinite(id)),
+          ),
+        );
+        const knownIdsOf = (idSet) =>
+          idSet ? [...idSet].filter((id) => knownTalkIds.has(id)) : [];
+
+        // Teilen-Link: Programmfilter weglassen, damit "Gesamt" beim Empfänger
+        // den vollständigen Fahrplan zeigt (Darstellung wie columns bleibt).
+        const SHARE_DROP_PARAMS = ["only-day", "only-track", "only-room", "favorites"];
+        const buildShareUrl = (ids) => {
+          const u = new URL(location.href);
+          SHARE_DROP_PARAMS.forEach((k) => u.searchParams.delete(k));
+          u.hash = buildShareHashFromIds(ids);
+          return u;
+        };
 
         const formatDeDate = (iso) => {
           if (!iso || typeof iso !== "string") return "";
@@ -678,12 +789,40 @@
           return ` data-slot-start="${startMs}" data-slot-end="${endMs}"`;
         };
 
+        // Zeitpunkte (z. B. Pausen aus dem Widget-JSON, in UTC) immer in der
+        // Zeitzone der Konferenz umrechnen, nicht in der des Browsers.
+        const eventTimeZone = (() => {
+          const tz = conf.time_zone_name || "Europe/Berlin";
+          try {
+            new Intl.DateTimeFormat("en-CA", { timeZone: tz });
+            return tz;
+          } catch (e) {
+            return "Europe/Berlin";
+          }
+        })();
+        const eventDateTimeFormat = new Intl.DateTimeFormat("en-CA", {
+          timeZone: eventTimeZone,
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: "h23",
+        });
+        const isoToEventParts = (isoString) => {
+          const parts = Object.fromEntries(
+            eventDateTimeFormat
+              .formatToParts(new Date(isoString))
+              .map((x) => [x.type, x.value]),
+          );
+          return {
+            date: `${parts.year}-${parts.month}-${parts.day}`,
+            time: `${parts.hour}:${parts.minute}`,
+          };
+        };
         const isoToHHMM = (isoString) => {
           if (!isoString) return "";
-          const date = new Date(isoString);
-          const hours = String(date.getHours()).padStart(2, "0");
-          const minutes = String(date.getMinutes()).padStart(2, "0");
-          return `${hours}:${minutes}`;
+          return isoToEventParts(isoString).time;
         };
 
         const weekdayFromIso = (iso) => {
@@ -745,7 +884,7 @@
 
               let dayIndex = null;
               let dayDate = null;
-              const breakDate = startDate.toISOString().split("T")[0];
+              const breakDate = isoToEventParts(talk.start).date;
               if (conferenceDays) {
                 const day = conferenceDays.find((d) => d.date === breakDate);
                 if (day) {
@@ -864,9 +1003,12 @@
             isPosterausstellung: false,
           };
 
-          // Lightning Talk: 5 Minuten Dauer
-          if (duration === 5 && trackCode === "NAT") {
-            result.trackCode = "LIG";
+          // Lightning Talk: Pretalx-Typ "Lightning-Talk" (auch mit Track),
+          // ersatzweise 5 Minuten ohne Track. Nur ohne Track wird das Kürzel LIG,
+          // sonst bleibt das Track-Kürzel erhalten (Filter only-track).
+          const isLightningType = /lightning/i.test(String(row.type || ""));
+          if (isLightningType || (duration === 5 && trackCode === "NAT")) {
+            if (trackCode === "NAT") result.trackCode = "LIG";
             result.isLightningTalk = true;
             return result;
           }
@@ -915,7 +1057,7 @@
           const speakerNames = (row.persons || []).map((p) => p.name);
           const speaker = speakerNames.length
             ? speakerNames.join(", ")
-            : "<em>no speaker found</em>";
+            : "<em>Zugpersonal wird noch gesucht</em>";
 
           let trackCode = trackCodeOverride || trackMap[row.track] || "NAT";
           if (row.roomName.startsWith("Kidspace")) trackCode = "KID";
@@ -980,6 +1122,14 @@
           const posterausstellungIcon = eventType.isPosterausstellung
             ? '&#8239;<i data-lucide="layout-grid"></i>'
             : "";
+          // Zusätzliche Symbole nach Pretalx-Typ
+          const talkType = String(row.type || "");
+          const fragestundeIcon = /fragestunde/i.test(talkType)
+            ? '&#8239;<i data-lucide="info"></i>'
+            : "";
+          const communityIcon = /community-session/i.test(talkType)
+            ? '&#8239;<i data-lucide="beer"></i>'
+            : "";
 
           const trainClass = redRoomsList.includes(roomAbbrev)
             ? " train-number-red"
@@ -991,14 +1141,14 @@
             : "";
           const isFav = currentFavSet.has(row.id);
           const favLabel = isFav
-            ? "Favorit entfernen"
-            : "Als Favorit markieren";
+            ? "Reservierung stornieren (Favorit entfernen)"
+            : "Platz reservieren (als Favorit markieren)";
 
           return `
             <div class="departure-row"${buildSlotDataAttrs(row)}>
                 <div class="time time-with-fav">
                     <span class="time-text">${row.start}</span>
-                    <button type="button" class="fav-toggle" data-talk-id="${row.id}" aria-pressed="${isFav}" aria-label="${favLabel}">
+                    <button type="button" class="fav-toggle" data-talk-id="${row.id}" aria-pressed="${isFav}" aria-label="${favLabel}" title="${favLabel}">
                         <i data-lucide="star"></i>
                     </button>
                 </div>
@@ -1011,7 +1161,7 @@
                     <span class="station">${speaker}</span>
                     <span class="station-time">(&#8239;→&#8239;${toHours(toMinutes(row.start) + duration)}&#8239;)${roomNameDisplay}</span>
                 </div>
-                <div class="row-number">${lightningIcon}${mvIcon}${sektempfangIcon}${workshopIcon}${posterausstellungIcon}${roomAbbrev}</div>
+                <div class="row-number">${lightningIcon}${mvIcon}${sektempfangIcon}${workshopIcon}${posterausstellungIcon}${fragestundeIcon}${communityIcon}${roomAbbrev}</div>
             </div>`;
         };
 
@@ -1095,6 +1245,7 @@
                                 <thead><tr><th>Filter</th><th>Sitzplatzsuche</th></tr></thead>
                                 <tbody>${roomRowsHtml}</tbody>
                             </table>
+                            ${roomLegendNote ? `<p class="legend-note">${escapeHtml(roomLegendNote)}</p>` : ""}
                         </div>
 
                         <div style="height: 1em;"></div>
@@ -1124,6 +1275,8 @@
                                 <tr><td><i data-lucide="layout-grid"></i></td><td>Posterausstellung, Aushänge beachten!</td></tr>
                                 <tr><td><i data-lucide="users"></i></td><td>Mitgliederversammlung, Stimmrecht mitbringen</td></tr>
                                 <tr><td><i data-lucide="zap"></i></td><td>Lightning Talk, schnell einsteigen</td></tr>
+                                <tr><td><i data-lucide="info"></i></td><td>Reisezentrum: Fragen werden hier beantwortet</td></tr>
+                                <tr><td><i data-lucide="beer"></i></td><td>Stammtisch im Speisewagen, Anwender:innen treffen sich</td></tr>
                             </table>
                         </div>
 
@@ -1132,26 +1285,16 @@
                         <div class="legend-footer">
                             Angaben mit Gewähr - Änderungen und Irrtümer vorbehalten.<br><br>
                             * Du suchst hier leider an der falschen Stelle.<br><br>
-                            <div class="qr-codes-row">
-                                <div>
-                                    <a href="https://www.bahnhof.de/heidelberg-hbf/abfahrt" target="_blank" rel="noopener" style="display: block;">
-                                        <img src="assets/qr-bahnhof_de.svg" alt="QR Code bahnhof.de" class="qr-code-placeholder">
-                                    </a>
-                                </div>
-                                <div>
-                                    <a href="https://pretalx.com/fossgis2027/schedule/" target="_blank" rel="noopener" style="display: block;">
-                                        <img src="assets/qr-fahrplan_pretalx_2027.svg" alt="QR Code Online-Fahrplan" class="qr-code-placeholder">
-                                    </a>
-                                </div>
-                                <div>
-                                    <a href="https://gislars.github.io/fossgis-fahrplan-druck/events/fossgis2027/" target="_blank" rel="noopener" style="display: block;">
-                                        <img src="assets/qr-fahrplan_druck_online_2027.svg" alt="QR Code Fahrplan-Druck" class="qr-code-placeholder">
-                                    </a>
-                                </div>
-                                <div>
-                                    <a href="https://mastodon.online/@FOSSGISeV" target="_blank" rel="noopener" style="display: block;">
-                                        <img src="assets/qr-fossgis-mastodon.svg" alt="QR Code FOSSGIS Mastodon" class="qr-code-placeholder">
-                                    </a>
+                            Fahrgastrechte: Bei mehr als 60 Minuten Überziehung wird ein Viertel des Kaffees erstattet.<br><br>
+                            Bitte beachte die Wagenreihung: Die Plätze in Reihe 1 sind für Fragen reserviert.<br><br>
+                            <div class="qr-online">
+                                <a href="https://gislars.github.io/fossgis-fahrplan-druck/events/fossgis2027/" target="_blank" rel="noopener" class="qr-online-code">
+                                    <img src="assets/qr-fahrplan_druck_online_2027.svg" alt="QR-Code: Fahrplan online" class="qr-code-placeholder">
+                                </a>
+                                <div class="qr-online-text">
+                                    <strong>Fahrplan online</strong><br>
+                                    Aktuelle Änderungen, Favoriten und „Jetzt“-Ansicht:<br>
+                                    <a href="https://gislars.github.io/fossgis-fahrplan-druck/events/fossgis2027/" target="_blank" rel="noopener" class="qr-online-url">gislars.github.io/fossgis-fahrplan-druck/events/fossgis2027</a>
                                 </div>
                             </div>
                             <br>
@@ -1386,9 +1529,7 @@
             viewMode === VIEW_SHARE && shareIdSet
               ? [...shareIdSet]
               : stored.ids;
-          const hashPreview = buildShareHashFromIds(shareIdsForLink);
-          const urlProbe = new URL(location.href);
-          urlProbe.hash = hashPreview;
+          const urlProbe = buildShareUrl(shareIdsForLink);
           const urlTooLong = urlProbe.href.length > SHARE_URL_WARN_CHARS;
           const shareDisabled =
             shareIdsForLink.length === 0 || viewMode === VIEW_SHARE_ERROR;
@@ -1419,8 +1560,14 @@
             "Kopiert den Link in die Zwischenablage. Einfügen in Chat, E-Mail oder Messenger. Auf vielen Handys erscheint zusätzlich ein Teilen-Dialog.";
           const labelSaveAllShort = "Import";
           const titleSaveAll = FAVORITES_COPY.importSaveAllDetail;
-          const titleImportDisabled =
-            "Nur bei geöffnetem gültigen Teilen-Link mit Auswahl.";
+          const shareKnownIds = knownIdsOf(shareIdSet);
+          const storedIdSet = new Set(stored.ids);
+          const allAlreadyImported =
+            shareKnownIds.length > 0 &&
+            shareKnownIds.every((id) => storedIdSet.has(id));
+          const titleImportDisabled = allAlreadyImported
+            ? "Alle Termine dieses Links sind bereits in deinen Favoriten."
+            : "Nur bei geöffnetem gültigen Teilen-Link mit Auswahl.";
 
           const shareLinkBtn = buildToolbarShareLinkButton({
             disabled: shareDisabled,
@@ -1429,7 +1576,10 @@
             ariaWhenDisabled: "Keine Auswahl zum Kopieren",
             icon: "link-2",
           });
-          const importDisabled = !shareSelectionOk;
+          const importDisabled =
+            !shareSelectionOk ||
+            shareKnownIds.length === 0 ||
+            allAlreadyImported;
           const importAllBtn = buildToolbarPlainButton({
             id: "toolbar-import-all",
             className: "",
@@ -1521,8 +1671,7 @@
               if (window.lucide) window.lucide.createIcons();
             };
             shareLinkEl.addEventListener("click", async () => {
-              const u = new URL(location.href);
-              u.hash = buildShareHashFromIds(shareIdsForLink);
+              const u = buildShareUrl(shareIdsForLink);
               if (typeof navigator.share === "function") {
                 try {
                   await navigator.share({ url: u.href });
@@ -1590,17 +1739,23 @@
           if (importAll) {
             let importStatusTimer;
             importAll.addEventListener("click", () => {
-              if (!shareIdSet || shareIdSet.size === 0) return;
+              if (shareKnownIds.length === 0) return;
               const cur = loadFavorites();
-              const merged = new Set([...cur.ids, ...shareIdSet]);
+              const curSet = new Set(cur.ids);
+              const added = shareKnownIds.filter((id) => !curSet.has(id));
+              const merged = new Set([...cur.ids, ...shareKnownIds]);
               const ok = saveFavorites({ v: 1, ids: [...merged] });
               if (ok && statusRoot) {
-                statusRoot.textContent = "Favoriten übernommen.";
-                statusRoot.classList.add("schedule-status-sr");
+                statusRoot.textContent =
+                  added.length === 1
+                    ? "1 Termin in deine Favoriten übernommen."
+                    : `${added.length} Termine in deine Favoriten übernommen.`;
+                statusRoot.classList.remove("schedule-status-sr");
                 window.clearTimeout(importStatusTimer);
                 importStatusTimer = window.setTimeout(() => {
                   statusRoot.textContent = "";
-                }, 2500);
+                  statusRoot.classList.add("schedule-status-sr");
+                }, 4000);
               }
               applyState();
               queueFocusToolbarRoot();
@@ -1784,6 +1939,9 @@
             });
             let { viewMode, shareIdSet, shareErrorReason } = derived;
             programFiltersActive = derived.programFiltersActive;
+            const isCompactView =
+              viewMode === VIEW_OWN_FAVORITES || viewMode === VIEW_SHARE;
+            resetCompactLayout();
 
             const isSingleDay =
               urlState.isSingleDay &&
@@ -1797,6 +1955,14 @@
             if (bannersRoot) {
               if (viewMode === VIEW_SHARE_ERROR) {
                 bannersRoot.innerHTML = `<div class="share-error-banner" role="alert">${escapeHtml(shareErrorBannerText(shareErrorReason))}</div>`;
+              } else if (viewMode === VIEW_SHARE) {
+                const n = knownIdsOf(shareIdSet).length;
+                const missing = shareIdSet ? shareIdSet.size - n : 0;
+                const countText = n === 1 ? "1 Termin" : `${n} Termine`;
+                const missingText = missing
+                  ? ` ${missing === 1 ? "1 Termin ist" : `${missing} Termine sind`} nicht mehr im Programm.`
+                  : "";
+                bannersRoot.innerHTML = `<section class="share-banner-region" role="status"><h2>Gruppenfahrschein: ${countText}</h2><p>Du siehst Termine aus einem geteilten Link.${missingText} „Import“ übernimmt sie in deine Favoriten, „Gesamt“ zeigt den vollständigen Fahrplan.</p></section>`;
               } else {
                 bannersRoot.innerHTML = "";
               }
@@ -1868,7 +2034,7 @@
                 (viewMode === VIEW_SHARE || viewMode === VIEW_OWN_FAVORITES)
               ) {
                 departureTableContent.innerHTML =
-                  '<div class="no-data" role="status">Keine passenden Einträge im aktuellen Programm.</div>';
+                  '<div class="no-data" role="status">Auf dieser Verbindung verkehren derzeit keine Züge.</div>';
                 return;
               }
               const talksByDay = new Map();
@@ -1907,7 +2073,19 @@
                 buildLegendFilterHtml(data);
               const legend = renderLegend(
                 formattedVersion,
-                `Dieser Fahrplan ist bis Tag ${totalDays} (16:00) Eigentum der FOSSGIS-Konferenz. Danach geht er in die chaotische Selbstverwaltung über und darf legal entwendet werden.`,
+                (() => {
+                  // Ab wann der Aushang mitgenommen werden darf (config.js takeAwayDay,
+                  // sonst letzter Tag des Programms)
+                  const day = Number.isFinite(takeAwayDay)
+                    ? takeAwayDay
+                    : totalDays;
+                  const dayObj = confDays.find((d) => d.index === day);
+                  const weekday = dayObj ? weekdayFromIso(dayObj.date) : "";
+                  const when = weekday
+                    ? `${weekday} (Tag ${day}), ${takeAwayTime} Uhr`
+                    : `Tag ${day}, ${takeAwayTime} Uhr`;
+                  return `Dieser Fahrplan ist bis ${when} Eigentum der FOSSGIS-Konferenz. Danach geht er in die chaotische Selbstverwaltung über und darf legal entwendet werden.`;
+                })(),
                 trackRowsHtml,
                 roomRowsHtml,
               );
@@ -1920,7 +2098,7 @@
               );
               if (!dayObj) {
                 showError(
-                  `Keine Inhalte für Tag ${selectedDay} gefunden. Versuchen Sie z.B. ?only-day=0 oder ?only-day=2 in der URL.`,
+                  `An Tag ${escapeHtml(String(selectedDay))} verkehren keine Züge. Fahrplantage: ${confDays.map((d) => d.index).join(", ")}.`,
                 );
                 return false;
               }
@@ -1939,11 +2117,11 @@
               if (!dayTalks.length) {
                 if (viewMode === VIEW_OWN_FAVORITES) {
                   departureTableContent.innerHTML =
-                    '<div class="no-data" role="status">Keine passenden Einträge im aktuellen Programm.</div>';
+                    '<div class="no-data" role="status">Auf dieser Verbindung verkehren derzeit keine Züge.</div>';
                   return true;
                 }
                 showError(
-                  `Keine Inhalte für Tag ${selectedDay} gefunden. Versuchen Sie z.B. ?only-day=0 oder ?only-day=2 in der URL.`,
+                  `Auf dieser Verbindung verkehren an Tag ${selectedDay} derzeit keine Züge.`,
                 );
                 return false;
               }
@@ -1988,7 +2166,8 @@
               });
 
               const takeWithText =
-                selectedDay === totalDays
+                selectedDay >=
+                (Number.isFinite(takeAwayDay) ? takeAwayDay : totalDays)
                   ? "Nimm mich beim Abbau mit."
                   : `Nimm mich ab Tag ${selectedDay + 1} mit, aber lass das Klebeband da.`;
 
@@ -2019,6 +2198,8 @@
             } else {
               runMultiDay();
             }
+
+            if (isCompactView) applyCompactLayout();
 
             if (window.lucide) window.lucide.createIcons();
 

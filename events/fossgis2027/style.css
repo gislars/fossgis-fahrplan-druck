@@ -587,6 +587,42 @@ body:not(.mobile-columns) .time-range-group > .time-range {
     text-decoration: underline;
 }
 
+/* Kompakte Ansicht (Favoriten/Teilen): Legende in eigener Spalte, nur verwendete Einträge */
+body.compact-view:not(.mobile-columns) .legend-wrapper {
+    break-before: column;
+}
+
+.legend-wrapper:not(.legend-show-all) .legend-unused,
+.legend-wrapper:not(.legend-show-all) .legend-group-unused {
+    display: none;
+}
+
+.legend-full-toggle {
+    margin-bottom: 0.6em;
+    padding: 0.25em 0.6em;
+    font: inherit;
+    font-size: 13px;
+    color: #000;
+    background: transparent;
+    border: 1px solid #000;
+    cursor: pointer;
+}
+
+.legend-full-toggle:hover {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+@media print {
+    .legend-full-toggle {
+        display: none !important;
+    }
+}
+
+.legend-note {
+    margin-top: 0.4em;
+    font-style: italic;
+}
+
 .legend-footer {
     line-height: 1.4;
 }
@@ -597,40 +633,29 @@ body:not(.mobile-columns) .time-range-group > .time-range {
     text-decoration: none;
 }
 
-.qr-codes-row {
-    display: grid;
-    /* Versetzte Anordnung: qr1/qr2 oben, qr3/qr4 unten versetzt */
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: auto auto;
-    justify-items: center;
-    align-items: start;
-    column-gap: 2.5em;
-    row-gap: 3em;
-    width: 100%;
+.qr-online {
+    display: flex;
+    align-items: center;
+    gap: 1.5em;
 }
 
-.qr-codes-row > div {
-    justify-self: center;
+.qr-online-code {
+    display: block;
+    flex: none;
 }
 
-.qr-codes-row > div:nth-child(1) {
-    grid-column: 1;
-    grid-row: 1;
+.qr-online-text {
+    font-size: 1.1em;
 }
 
-.qr-codes-row > div:nth-child(2) {
-    grid-column: 3;
-    grid-row: 1;
+.qr-online-url {
+    font-weight: bold;
+    overflow-wrap: anywhere;
 }
 
-.qr-codes-row > div:nth-child(3) {
-    grid-column: 2;
-    grid-row: 2;
-}
-
-.qr-codes-row > div:nth-child(4) {
-    grid-column: 4;
-    grid-row: 2;
+/* Auf dem Handy ist ein QR-Code zum Scannen des eigenen Bildschirms sinnlos. */
+body.mobile-columns .qr-online-code {
+    display: none;
 }
 
 .room-plans-row {
@@ -1128,6 +1153,8 @@ body.mobile-columns .departure-row--live > .time {
 }
 
 .clear-favorites-dialog {
+    /* Das globale "* { margin: 0 }" hebt sonst die Zentrierung von <dialog> auf. */
+    margin: auto;
     max-width: min(100vw - 2rem, 28rem);
     padding: 1rem 1.1rem;
     border: 2px solid #000;
