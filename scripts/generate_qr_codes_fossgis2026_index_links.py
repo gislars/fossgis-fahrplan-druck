@@ -14,16 +14,25 @@ from pathlib import Path
 
 
 DEFAULT_EVENT = "fossgis2026"
+DEFAULT_BAHNHOF_URLS = {
+    "fossgis2026": "https://www.bahnhof.de/goettingen/abfahrt",
+    "fossgis2027": "https://www.bahnhof.de/heidelberg-hbf/abfahrt",
+}
 
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(
-        description="Wrapper fuer QR-Codes aus events/fossgis2026/index.html Links."
+        description="Wrapper fuer QR-Codes aus events/<event>/index.html Links."
     )
     p.add_argument(
         "--event",
         default=DEFAULT_EVENT,
         help=f"Event-Verzeichnisname unter events/ (Standard: {DEFAULT_EVENT})",
+    )
+    p.add_argument(
+        "--bahnhof-url",
+        default=None,
+        help="Abfahrts-URL fuer bahnhof.de (sonst Event-Zuordnung oder bahnhof.de).",
     )
     p.add_argument(
         "--background",
@@ -77,13 +86,18 @@ def main() -> int:
     out_dir = repo_root / "events" / args.event / "assets"
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    year = "".join(ch for ch in args.event if ch.isdigit()) or args.event
+    bahnhof_url = args.bahnhof_url or DEFAULT_BAHNHOF_URLS.get(
+        args.event, "https://www.bahnhof.de/"
+    )
+
     # URL -> Basis-Dateiname (ohne Dateiendung).
     items: list[tuple[str, str]] = [
-        ("https://www.bahnhof.de/goettingen/abfahrt", "qr-bahnhof_de"),
-        ("https://pretalx.com/fossgis2026/schedule/", "qr-fahrplan_pretalx_2026"),
+        (bahnhof_url, "qr-bahnhof_de"),
+        (f"https://pretalx.com/{args.event}/schedule/", f"qr-fahrplan_pretalx_{year}"),
         (
-            "https://gislars.github.io/fossgis-fahrplan-druck/events/fossgis2026/",
-            "qr-fahrplan_druck_online_2026",
+            f"https://gislars.github.io/fossgis-fahrplan-druck/events/{args.event}/",
+            f"qr-fahrplan_druck_online_{year}",
         ),
         ("https://mastodon.online/@FOSSGISeV", "qr-fossgis-mastodon"),
     ]

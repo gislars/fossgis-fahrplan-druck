@@ -1,0 +1,2 @@
+# Abhaengigkeiten fuer scripts/generate_qr_code.py (Pillow) und scripts/generate_qr_code_svg.py
+qrcode[pil]>=7.4.0

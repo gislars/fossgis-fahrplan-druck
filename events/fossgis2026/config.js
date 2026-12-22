@@ -71,7 +71,7 @@ window.FossgisFahrplanEventConfig = {
     if (roomName.startsWith("HS4")) return "HS4";
     if (roomName.startsWith("BoF1")) return "BoF1";
     if (roomName.startsWith("BoF2")) return "BoF2";
-    if (roomName.startsWith("Bof3") || roomName.includes("Expert:innen"))
+    if (roomName.toLowerCase().startsWith("bof3") || roomName.includes("Expert:innen"))
       return "BoF3";
     if (roomName.startsWith("WS1")) return "WS1";
     if (roomName.startsWith("WS2")) return "WS2";

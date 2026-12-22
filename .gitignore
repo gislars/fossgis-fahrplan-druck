@@ -4,3 +4,8 @@ qgis-uebersicht.qgz
 Fahrplan-job_247.pdf
 FossgisKompassRGB_600dpi.png
 qr-fahrplan_pretalx_2025_test.png
+CLAUDE.local.md
+.venv/
+__pycache__/
+*.pyc
+.claude/

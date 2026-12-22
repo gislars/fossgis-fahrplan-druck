@@ -1,0 +1,1295 @@
+@font-face {
+    font-family: 'OfficerSans';
+    src: url('fonts/OfficerSansWeb-Regular.woff2') format('woff2'),
+            url('fonts/OfficerSansWeb-Regular.woff') format('woff'),
+            url('fonts/OfficerSansOT-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OfficerSans';
+    src: url('fonts/OfficerSansWeb-RegularItalic.woff2') format('woff2'),
+            url('fonts/OfficerSansWeb-RegularItalic.woff') format('woff'),
+            url('fonts/OfficerSansOT-RegularItalic.otf') format('opentype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OfficerSans';
+    src: url('fonts/OfficerSansWeb-Bold.woff2') format('woff2'),
+            url('fonts/OfficerSansWeb-Bold.woff') format('woff'),
+            url('fonts/OfficerSansOT-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OfficerSans';
+    src: url('fonts/OfficerSansWeb-BoldItalic.woff2') format('woff2'),
+            url('fonts/OfficerSansWeb-BoldItalic.woff') format('woff'),
+            url('fonts/OfficerSansOT-BoldItalic.otf') format('opentype');
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+@page {
+  size: auto;
+  margin: 0;
+}
+
+@media print {
+  /* Gesamte bedruckbare Breite nutzen (A0/A1 je nach Dialog), nicht --page-width,
+   * damit weniger Spalten die volle Papierbreite ausfuellen. */
+  html {
+    width: 100% !important;
+    min-height: auto;
+    height: auto;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible;
+  }
+  body {
+    box-sizing: border-box;
+    min-height: auto;
+    height: auto;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  body.mobile-columns {
+    padding: 0 !important;
+  }
+  .no-break { page-break-inside: avoid; }
+  
+  /* Force background colors and images to print */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /*
+   * Im PDF/Druck sollen Unterstreichungen komplett weg.
+   * Firefox kann Links im Print-Rendering sonst trotzdem optisch unterstreichen,
+   * daher global fuer alle Text-Decorations.
+   */
+  * {
+    text-decoration: none !important;
+    text-decoration-line: none !important;
+    border-bottom: 0 !important;
+    outline: none !important;
+  }
+
+  /* Firefox-spezifisch: Hyperlink-Dekorationen fuer Print abstellen. */
+  a,
+  a:visited,
+  a:hover,
+  a:active {
+    -moz-hyperlink-decoration: none !important;
+  }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --accent-color: #EE7F00; /* FOSSGIS Volltonfarbe HKS 6 K, R/G/B: 238/127/0 */
+    --tinted-background-color: rgb(252, 209, 22); /* FOSSGIS-Hintergrund */
+    --column-headers-bg-color: #d0d0d0cc;
+    --cell-padding: 2px 3px;
+    --columns: 4;
+    --page-width: 841mm;
+    /* minmax(0, …): fr-Spalte darf schrumpfen, sonst bläht langer Text in der Richtung-Zelle das Raster auf */
+    --grid-cols-header: 56px 85px minmax(0, 1.4fr) 50px;
+    --grid-cols-content: 56px 85px minmax(0, 1.4fr) 50px;
+}
+
+body {
+    font-family: 'OfficerSans', "Segoe UI", Arial, sans-serif;
+    background-color: white;
+    padding: 40px;
+    width: var(--page-width);
+    margin: 0;
+    overflow: visible;
+}
+
+body.mobile-columns {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+body.mobile-columns .header {
+    font-size: clamp(1.125rem, 4.2vw, 2.25rem);
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+body.mobile-columns .header-left {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+body.mobile-columns .title-section {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    width: 100%;
+}
+
+body.mobile-columns .title-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+}
+
+body.mobile-columns .title-label {
+    flex-wrap: wrap;
+    row-gap: 0.2em;
+    column-gap: 0.45rem;
+    font-size: clamp(1rem, 4vw, 2.25rem);
+    max-width: 100%;
+}
+
+body.mobile-columns .station-name {
+    font-size: clamp(1.05rem, 4.1vw, 2.25rem);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    width: 100%;
+    max-width: 100%;
+}
+
+body.mobile-columns .header .fg27-logo {
+    width: min(200px, 42vw);
+    max-width: 200px;
+    min-width: 0;
+    flex-shrink: 0;
+    height: 2.35rem;
+    min-height: 2.35rem;
+    background-position: right center;
+}
+
+body.mobile-columns .title-departure-line {
+    margin-bottom: 0.65rem;
+}
+
+body.mobile-columns .schedule-container {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+/* Konferenztitel, Toolbar, Tabellenkopf: beim vertikalen Scrollen sichtbar bleiben */
+body.mobile-columns .schedule-mobile-sticky-head {
+    position: sticky;
+    top: env(safe-area-inset-top, 0);
+    z-index: 8;
+    background-color: var(--tinted-background-color);
+    padding-bottom: 0.35rem;
+    margin-bottom: 0.25rem;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+}
+
+body.mobile-columns:not(.tinted-background) .schedule-mobile-sticky-head {
+    background-color: #fff;
+}
+
+body.mobile-columns .schedule-mobile-sticky-head .schedule-mobile-only-station {
+    margin-bottom: 0.85rem;
+}
+
+/* Tages- und Zeitfenster-Baender: unter dem Haupt-Sticky kleben (nur columns=mobile / eine Spalte) */
+body.mobile-columns .day-group > .time-range,
+body.mobile-columns .time-range-group > .time-range {
+    position: sticky;
+    top: calc(env(safe-area-inset-top, 0px) + var(--schedule-sticky-stack-offset, 120px));
+    z-index: 5;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+}
+
+/* Tabellenbereich: kleinere Schrift nur in der Mobile-Ansicht (columns=mobile) */
+body.mobile-columns .column-headers {
+    font-size: 11px;
+}
+
+body.mobile-columns .time-range {
+    font-size: 14px;
+}
+
+body.mobile-columns .time {
+    font-size: 15px;
+}
+
+body.mobile-columns .destination {
+    font-size: 15px;
+}
+
+body.mobile-columns .train-number {
+    font-size: 14px;
+}
+
+body.mobile-columns .station,
+body.mobile-columns .station-time {
+    font-size: 13px;
+}
+
+body.mobile-columns .room-name {
+    font-size: 9px;
+}
+
+body.mobile-columns .row-number {
+    font-size: 14px;
+}
+
+body.mobile-columns .no-video-icon,
+body.mobile-columns .bike-icon {
+    font-size: 11px;
+}
+
+body.mobile-columns .time-with-fav .fav-toggle {
+    font-size: 12px;
+}
+
+body.mobile-columns .legend-title {
+    font-size: 15px;
+}
+
+/* Mobile: Legende standardmäßig eingeklappt; Kopfzeile toggelt */
+body.mobile-columns .legend-wrapper:not(.legend-expanded) .legend-panel {
+    display: none;
+}
+
+body:not(.mobile-columns) .legend-panel {
+    display: block;
+}
+
+body:not(.mobile-columns) .legend-toggle {
+    cursor: default;
+    pointer-events: none;
+}
+
+@media print {
+    body.mobile-columns .legend-panel {
+        display: block !important;
+    }
+}
+
+.legend-toggle {
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    background: #000;
+    color: inherit;
+    width: 100%;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
+    text-align: left;
+}
+
+body.mobile-columns .legend-toggle {
+    cursor: pointer;
+}
+
+body.mobile-columns .legend-section {
+    font-size: 13px;
+}
+
+body.mobile-columns .no-data,
+body.mobile-columns .loading {
+    font-size: 15px;
+}
+
+body.tinted-background {
+    background-color: var(--tinted-background-color);
+}
+
+noscript {
+    display: block;
+    color: var(--accent-color);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.schedule-container {
+    width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+/* Mobile: geteilte Titelzeile + Sticky; Desktop: klassische eine title-section (schedule-desktop-title) */
+body:not(.mobile-columns) .title-departure-line,
+body:not(.mobile-columns) .schedule-mobile-only-station {
+    display: none;
+}
+
+body.mobile-columns .schedule-desktop-title {
+    display: none;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.05em;
+    font-size: 36px;
+}
+
+.header-left {
+    font-weight: normal;
+}
+
+.fg27-logo {
+    height: 2.5em;
+    min-height: 2.5em;
+    width: 340px;
+    max-width: 340px;
+    display: block;
+    margin-top: 0mm;
+    background-image: url('assets/FOSSGIS_Logo_RGB-238-127-0.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: right center;
+}
+
+.header-right {
+    font-size: 36px;
+    font-weight: bold;
+    color: #000;
+}
+
+.title-section {
+    display: flex;
+    justify-content: space-between;
+    gap: 0;
+    margin-bottom: 30px;
+    font-size: 36px;
+    align-items: flex-end;
+    width: 100%;
+}
+
+.title-left {
+    display: flex;
+    gap: 60px;
+    align-items: flex-end;
+}
+
+.title-label {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    font-size: 36px;
+}
+
+.title-label-bold {
+    font-weight: bold;
+}
+
+.title-label-italic {
+    font-style: italic;
+    font-weight: normal;
+}
+
+.station-name {
+    font-weight: bold;
+    font-size: 36px;
+}
+
+.station-name a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.station-name a:hover {
+    text-decoration: underline;
+}
+
+.column-headers {
+    display: grid;
+    grid-template-columns: var(--grid-cols-header);
+    column-gap: 6px;
+    padding: 7px 0 6px 0;
+    background-color: var(--column-headers-bg-color);
+    font-size: 12px;
+    margin-bottom: 1px;
+}
+
+.column-headers > div {
+    padding-left: 3px;
+    padding-right: 3px;
+    min-width: 0;
+}
+
+.column-headers-wrapper {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr);
+    column-gap: 12px;
+    row-gap: 0;
+    width: 100%;
+    margin-bottom: 1px;
+}
+
+.column-headers .col-platform {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.column-header-bold {
+    font-weight: bold;
+}
+
+.column-header-italic {
+    font-style: italic;
+    font-weight: normal;
+}
+
+.time-range {
+    display: grid;
+    grid-template-columns: var(--grid-cols-header);
+    gap: 6px;
+    padding: 0 3px;
+    background-color: #000;
+    color: var(--column-headers-bg-color);
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: -0.5px;
+    margin-top: 0;
+    margin-bottom: 0;
+    break-inside: avoid;
+}
+
+.time-range > * {
+    min-width: 0;
+}
+
+.time-range a {
+    color: var(--column-headers-bg-color);
+    text-decoration: none;
+}
+
+.time-range a:hover {
+    text-decoration: underline;
+}
+
+.time-range-group {
+    -webkit-column-break-inside: avoid;
+    -moz-column-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.day-group {
+    -webkit-column-break-inside: avoid;
+    -moz-column-break-inside: avoid;
+    break-inside: avoid;
+}
+
+/*
+ * Mehrspalten-Desktop: Tage dürfen zwischen Zeilen umbrechen, damit die Spalten
+ * besser gefüllt werden (sonst springt ein ganzer Tag in die nächste Spalte).
+ * Zeilen bleiben dank .departure-row { break-inside: avoid } ganz.
+ */
+body:not(.mobile-columns) .day-group {
+    -webkit-column-break-inside: auto;
+    -moz-column-break-inside: auto;
+    break-inside: auto;
+}
+
+body:not(.mobile-columns) .day-group > .time-range {
+    break-after: avoid;
+    page-break-after: avoid;
+}
+
+body:not(.mobile-columns) .time-range-group {
+    -webkit-column-break-inside: auto;
+    -moz-column-break-inside: auto;
+    break-inside: auto;
+}
+
+body:not(.mobile-columns) .time-range-group > .time-range {
+    break-after: avoid;
+    page-break-after: avoid;
+}
+
+.legend-wrapper {
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    -moz-column-break-inside: avoid;
+}
+
+.legend-title {
+    break-inside: avoid;
+    font-size: 16px;
+}
+
+.legend-section {
+    break-inside: avoid;
+    font-size: 14px;
+    padding: 0.3em 0.7em;
+}
+
+.legend-table {
+    border-collapse: collapse;
+    margin-top: 0.5em;
+    margin-left: 0.3em;
+}
+
+.legend-table th {
+    padding: 2px 8px 2px 0;
+    font-weight: 600;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.legend-table td {
+    padding: 2px 8px 2px 0;
+    vertical-align: middle;
+}
+
+.legend-table td:first-child {
+    font-weight: bold;
+    padding-right: 12px;
+}
+
+.legend-group:first-of-type .legend-table td:first-child {
+    color: var(--accent-color);
+}
+
+.legend-table a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.legend-table a:hover {
+    text-decoration: underline;
+}
+
+/* Kompakte Ansicht (Favoriten/Teilen): Legende in eigener Spalte, nur verwendete Einträge */
+body.compact-view:not(.mobile-columns) .legend-wrapper {
+    break-before: column;
+}
+
+.legend-wrapper:not(.legend-show-all) .legend-unused,
+.legend-wrapper:not(.legend-show-all) .legend-group-unused {
+    display: none;
+}
+
+.legend-full-toggle {
+    margin-bottom: 0.6em;
+    padding: 0.25em 0.6em;
+    font: inherit;
+    font-size: 13px;
+    color: #000;
+    background: transparent;
+    border: 1px solid #000;
+    cursor: pointer;
+}
+
+.legend-full-toggle:hover {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+@media print {
+    .legend-full-toggle {
+        display: none !important;
+    }
+}
+
+.legend-note {
+    margin-top: 0.4em;
+    font-style: italic;
+}
+
+.legend-footer {
+    line-height: 1.4;
+}
+
+.legend-footer a,
+.legend-footer a:visited {
+    color: black;
+    text-decoration: none;
+}
+
+.qr-online {
+    display: flex;
+    align-items: center;
+    gap: 1.5em;
+}
+
+.qr-online-code {
+    display: block;
+    flex: none;
+}
+
+.qr-online-text {
+    font-size: 1.1em;
+}
+
+.qr-online-url {
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* Auf dem Handy ist ein QR-Code zum Scannen des eigenen Bildschirms sinnlos. */
+body.mobile-columns .qr-online-code {
+    display: none;
+}
+
+.room-plans-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1em;
+    margin-top: 0.5em;
+}
+
+.room-plans-row > div {
+    flex: 0 0 auto;
+}
+
+.room-plan-svg {
+    display: block;
+    height: 700px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    background: transparent;
+}
+
+.qr-code-placeholder {
+    width: 180px;
+    height: 180px;
+    background-color: transparent;
+    display: block;
+}
+
+.legend-footer .qr-code-placeholder {
+    float: none;
+    margin-left: 0;
+}
+
+.departure-table {
+    display: block;
+    border-bottom: 1px solid #000;
+}
+
+.departure-table-content {
+    column-count: var(--columns);
+    -moz-column-count: var(--columns);
+    -webkit-column-count: var(--columns);
+    column-gap: 12px;
+    -moz-column-gap: 12px;
+    -webkit-column-gap: 12px;
+    column-fill: balance; /* Firefox ignores auto; balance is default */
+}
+
+.no-data,
+.loading {
+    padding: 16px;
+    font-size: 16px;
+    color: #333;
+}
+
+.no-data {
+    font-style: italic;
+}
+
+.departure-row.break-row {
+    /* Die Hervorhebung soll nur in der ersten Zelle (Zeit) passieren. */
+    border-left: 0;
+}
+
+.departure-row.break-row .time {
+    /* Dezente Schraffur, nur links in der Zeit-Zelle. */
+    background-color: rgba(0, 0, 0, 0.035);
+    background-image: repeating-linear-gradient(
+        135deg,
+        rgba(0, 0, 0, 0.14) 0px,
+        rgba(0, 0, 0, 0.14) 2px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0) 6px
+    );
+    border-left: 3px solid rgba(0, 0, 0, 0.35);
+}
+
+.departure-row.break-row .destination {
+    font-style: italic;
+    color: #666;
+}
+
+.departure-row {
+    display: grid;
+    grid-template-columns: var(--grid-cols-content);
+    column-gap: 6px;
+    padding: 0;
+    border-bottom: 1px solid #000;
+    align-items: stretch;
+    break-inside: avoid;
+    -moz-column-break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+}
+
+.departure-row > * {
+    min-width: 0;
+}
+
+.time {
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+    background: var(--column-headers-bg-color);
+    padding: var(--cell-padding);
+}
+
+.time-with-fav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+}
+
+.time-with-fav .time-text {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+.trains,
+.route,
+.row-number {
+    padding: var(--cell-padding);
+}
+
+.route {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+.trains {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.no-video-icon {
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+a.no-video-icon {
+    color: inherit;
+    text-decoration: none;
+}
+
+a.no-video-icon:hover {
+    opacity: 0.8;
+}
+
+.train-number {
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.train-prefix {
+    font-weight: 900;
+}
+
+.train-num {
+    font-weight: 600;
+}
+
+.train-num-long {
+    font-weight: 400;
+}
+
+.train-number-red {
+    color: var(--accent-color);
+}
+
+.bike-icon {
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+.route-segment {
+    display: block;
+}
+
+.station {
+    font-weight: normal;
+    font-size: 14px;
+}
+
+.room-name {
+    font-weight: normal;
+    font-size: 10px;
+    display: block;
+}
+
+.station-time {
+    font-weight: normal;
+    font-size: 14px;
+}
+
+.destination {
+    font-weight: bold;
+    font-size: 18px;
+    display: block;
+}
+
+.circle {
+    display: inline;
+    font-weight: normal;
+}
+
+/* Lucide icons sizing */
+[data-lucide] {
+    width: 1em;
+    height: 1em;
+    stroke-width: 2px;
+    vertical-align: baseline;
+}
+
+.destination [data-lucide] {
+    width: 0.8em;
+    height: 0.8em;
+    stroke-width: 3px;
+    vertical-align: baseline;
+}
+
+.row-number {
+    font-size: 16px;
+    font-weight: bold;
+    text-align: right;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    flex-wrap: nowrap;
+}
+
+.row-number [data-lucide] {
+    width: 0.9em;
+    height: 0.9em;
+    stroke-width: 2px;
+    flex-shrink: 0;
+}
+
+/* Favorite toggle: no border; inactive outline only, active fill/stroke in accent */
+.time-with-fav .fav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    border-radius: 2px;
+    flex-shrink: 0;
+    box-shadow: none;
+}
+
+.time-with-fav .fav-toggle:hover {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+.time-with-fav .fav-toggle:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+.time-with-fav .fav-toggle [data-lucide] {
+    width: 1.15em;
+    height: 1.15em;
+    stroke-width: 2px;
+}
+
+.time-with-fav .fav-toggle:not([aria-pressed="true"]) [data-lucide] {
+    stroke: rgba(0, 0, 0, 0.55);
+    fill: none;
+    color: rgba(0, 0, 0, 0.55);
+}
+
+.time-with-fav .fav-toggle[aria-pressed="true"] [data-lucide] {
+    stroke: var(--accent-color);
+    fill: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.schedule-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.55rem;
+    margin-bottom: 0.45rem;
+    padding: 0.35rem 0;
+}
+
+body.mobile-columns .schedule-toolbar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0.3rem 0.35rem;
+    justify-content: stretch;
+}
+
+body.mobile-columns .schedule-toolbar button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 0.3em;
+    padding-right: 0.3em;
+    font-size: 11px;
+}
+
+body.mobile-columns .schedule-toolbar button.toolbar-btn--compact {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+    min-height: 2.85rem;
+}
+
+body.mobile-columns .schedule-toolbar button.toolbar-btn--compact .toolbar-btn-text {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.1;
+    max-width: 100%;
+}
+
+.schedule-toolbar button {
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    padding: 0.35em 0.5em;
+    cursor: pointer;
+    color: #000;
+    border: 1px solid #000;
+    background: var(--tinted-background-color);
+}
+
+body:not(.tinted-background) .schedule-toolbar button {
+    background: #fff;
+}
+
+body.tinted-background .schedule-toolbar button:hover:not(:disabled) {
+    filter: brightness(0.92);
+}
+
+/* Kompakte Icon+Text-Buttons; ausreichende Klickfläche für Touch */
+.schedule-toolbar button.toolbar-btn--compact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35em;
+    min-height: 2.75rem;
+    max-width: 100%;
+}
+
+.schedule-toolbar .toolbar-btn-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 1.05em;
+    height: 1.05em;
+}
+
+.schedule-toolbar .toolbar-btn-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.schedule-toolbar .toolbar-btn-text {
+    white-space: nowrap;
+}
+
+.schedule-toolbar .toolbar-share-link {
+    text-align: center;
+}
+
+.schedule-toolbar button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+    .schedule-toolbar {
+        gap: 0.35rem 0.4rem;
+    }
+
+    body.mobile-columns .schedule-toolbar {
+        gap: 0.35rem 0.4rem;
+    }
+
+    .schedule-toolbar button {
+        font-size: 12px;
+        padding: 0.3em 0.45em;
+    }
+}
+
+/*
+ * Sehr schmale Displays (Smartphone hochkant): Zug-Spalte hat wenig Inhalt,
+ * Richtung braucht Flaeche. Engere zweite Spalte, mehr minmax(0, …) fuer Richtung,
+ * Zeilenumbruch in der Zug-Zelle statt breiter Mindestbreite.
+ */
+@media (max-width: 480px) {
+    body.mobile-columns {
+        --grid-cols-header: 52px minmax(0, 2.5rem) minmax(0, 2fr) 42px;
+        --grid-cols-content: 52px minmax(0, 2.5rem) minmax(0, 2fr) 42px;
+    }
+
+    body.mobile-columns .column-headers,
+    body.mobile-columns .departure-row {
+        column-gap: 4px;
+    }
+
+    body.mobile-columns .time-range {
+        gap: 4px;
+    }
+
+    body.mobile-columns .trains {
+        align-items: center;
+        justify-content: flex-start;
+        text-align: center;
+    }
+
+    body.mobile-columns .train-number {
+        font-size: 11px;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        max-width: 100%;
+    }
+
+    body.mobile-columns .no-video-icon {
+        font-size: 10px;
+    }
+}
+
+/* Mobile: „Jetzt“-Button und Live-Balken in der Zeitzelle (nur Screen, nicht Druck) */
+body.mobile-columns .mobile-jetzt-btn {
+    position: fixed;
+    z-index: 25;
+    bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    font: inherit;
+    font-weight: 700;
+    font-size: clamp(0.95rem, 3.8vw, 1.1rem);
+    padding: 0.5rem 0.9rem;
+    border: 2px solid #000;
+    border-radius: 4px;
+    background: var(--tinted-background-color);
+    color: #000;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+body.mobile-columns:not(.tinted-background) .mobile-jetzt-btn {
+    background: #fff;
+}
+
+body.mobile-columns .mobile-jetzt-btn:hover {
+    filter: brightness(0.97);
+}
+
+body.mobile-columns .mobile-jetzt-btn:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+body.mobile-columns .departure-row--live > .time {
+    box-shadow: inset 5px 0 0 0 var(--accent-color);
+}
+
+.mobile-live-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.share-url-warn {
+    font-size: 12px;
+    color: #a33;
+    margin: 0.25rem 0 0;
+    width: 100%;
+}
+
+.clear-favorites-dialog {
+    /* Das globale "* { margin: 0 }" hebt sonst die Zentrierung von <dialog> auf. */
+    margin: auto;
+    max-width: min(100vw - 2rem, 28rem);
+    padding: 1rem 1.1rem;
+    border: 2px solid #000;
+    background: var(--tinted-background-color);
+    font-family: inherit;
+}
+
+body:not(.tinted-background) .clear-favorites-dialog {
+    background: #fff;
+}
+
+.clear-favorites-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.clear-favorites-dialog h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+}
+
+.clear-favorites-dialog-text {
+    font-size: 0.9rem;
+    line-height: 1.35;
+    margin: 0 0 1rem;
+}
+
+.clear-favorites-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+.clear-favorites-dialog .toolbar-btn {
+    min-height: 2.5rem;
+    background: var(--tinted-background-color);
+    border: 1px solid #000;
+    color: #000;
+}
+
+body:not(.tinted-background) .clear-favorites-dialog .toolbar-btn {
+    background: #fff;
+}
+
+body.tinted-background .clear-favorites-dialog .toolbar-btn:hover:not(:disabled) {
+    filter: brightness(0.92);
+}
+
+.favorites-empty {
+    padding: 16px;
+    font-size: 16px;
+    color: #333;
+}
+
+.share-banner-region {
+    border: 1px solid #000;
+    padding: 0.45rem 0.65rem;
+    margin-bottom: 0.45rem;
+    background: #fff;
+}
+
+.share-banner-region h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 0.25em;
+}
+
+.share-banner-region p {
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.share-error-banner {
+    border: 2px solid #a00;
+    padding: 0.45rem 0.65rem;
+    margin-bottom: 0.45rem;
+    background: #fff8f8;
+    font-size: 14px;
+}
+
+.schedule-status-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media print {
+    .schedule-desktop-title {
+        display: block !important;
+    }
+
+    .title-departure-line,
+    .schedule-mobile-only-station {
+        display: none !important;
+    }
+
+    .schedule-toolbar,
+    .share-banner-region,
+    .share-error-banner,
+    .schedule-status-sr,
+    .share-url-warn,
+    .clear-favorites-dialog,
+    .mobile-jetzt-btn,
+    .mobile-live-sr-only {
+        display: none !important;
+    }
+
+    body.mobile-columns .departure-row--live > .time {
+        box-shadow: none !important;
+    }
+    /* Favorite star: screen interaction only */
+    .time-with-fav .fav-toggle {
+        display: none !important;
+    }
+    .schedule-mobile-sticky-head {
+        position: static !important;
+        top: auto !important;
+        z-index: auto !important;
+        box-shadow: none !important;
+        padding-bottom: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    body.mobile-columns .day-group > .time-range,
+    body.mobile-columns .time-range-group > .time-range {
+        position: static !important;
+        top: auto !important;
+        z-index: auto !important;
+        box-shadow: none !important;
+    }
+}
