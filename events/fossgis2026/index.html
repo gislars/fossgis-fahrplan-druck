@@ -552,7 +552,7 @@
         };
 
         const showError = (msg) => {
-          departureTableContent.innerHTML = `<div class="no-data">${msg}</div>`;
+          departureTableContent.innerHTML = `<div class="no-data">${escapeHtml(msg)}</div>`;
         };
         departureTableContent.innerHTML =
           '<div class="loading">Lade Inhalte…</div>';
@@ -912,7 +912,9 @@
           }
 
           const duration = toMinutes(row.duration);
-          const speakerNames = (row.persons || []).map((p) => p.name);
+          const speakerNames = (row.persons || []).map((p) =>
+            escapeHtml(p.name),
+          );
           const speaker = speakerNames.length
             ? speakerNames.join(", ")
             : "<em>no speaker found</em>";
@@ -955,7 +957,7 @@
                 : `<div class="no-video-icon">${videoIconHtml}</div>`;
             } else if (isPastDay) {
               const recordingUrl = row.slug
-                ? `https://media.ccc.de/v/${row.slug}`
+                ? `https://media.ccc.de/v/${encodeURIComponent(row.slug)}`
                 : "";
               recordingIcon = recordingUrl
                 ? `<a class="no-video-icon" href="${recordingUrl}" target="_blank" rel="noopener" title="Aufzeichnung"><i data-lucide="video"></i></a>`
@@ -987,7 +989,7 @@
           const trainId = row.id.toString().substring(0, 5);
           const longNumClass = trainId.length > 2 ? " train-num-long" : "";
           const roomNameDisplay = roomAbbrev.includes("*")
-            ? ` <span class="room-name">* ${row.roomName}</span>`
+            ? ` <span class="room-name">* ${escapeHtml(row.roomName)}</span>`
             : "";
           const isFav = currentFavSet.has(row.id);
           const favLabel = isFav
@@ -997,17 +999,17 @@
           return `
             <div class="departure-row"${buildSlotDataAttrs(row)}>
                 <div class="time time-with-fav">
-                    <span class="time-text">${row.start}</span>
-                    <button type="button" class="fav-toggle" data-talk-id="${row.id}" aria-pressed="${isFav}" aria-label="${favLabel}">
+                    <span class="time-text">${escapeHtml(row.start)}</span>
+                    <button type="button" class="fav-toggle" data-talk-id="${escapeHtml(row.id)}" aria-pressed="${isFav}" aria-label="${favLabel}">
                         <i data-lucide="star"></i>
                     </button>
                 </div>
                 <div class="trains">
-                    <div class="train-number${trainClass}"><span class="train-prefix">${trackCode}</span>&#8239;<span class="train-num${longNumClass}">${trainId}</span></div>
+                    <div class="train-number${trainClass}"><span class="train-prefix">${trackCode}</span>&#8239;<span class="train-num${longNumClass}">${escapeHtml(trainId)}</span></div>
                     ${recordingIcon}
                 </div>
                 <div class="route">
-                    <span class="destination">${row.title}</span>
+                    <span class="destination">${escapeHtml(row.title)}</span>
                     <span class="station">${speaker}</span>
                     <span class="station-time">(&#8239;→&#8239;${toHours(toMinutes(row.start) + duration)}&#8239;)${roomNameDisplay}</span>
                 </div>
@@ -1030,7 +1032,7 @@
               : row.id.toString().substring(0, 5);
           const longNumClass = trainId.length > 2 ? " train-num-long" : "";
           const roomNameDisplay = roomAbbrev.includes("*")
-            ? ` <span class="room-name">* ${row.roomName}</span>`
+            ? ` <span class="room-name">* ${escapeHtml(row.roomName)}</span>`
             : "";
           const breakIcon = getBreakIcon(row.breakTitle);
           const breakTitleLower = (row.breakTitle || "").toLowerCase();
@@ -1041,12 +1043,12 @@
 
           return `
             <div class="departure-row break-row"${buildSlotDataAttrs(row)}>
-                <div class="time">${row.start}</div>
+                <div class="time">${escapeHtml(row.start)}</div>
                 <div class="trains">
-                    <div class="train-number${trainClass}"><span class="train-prefix">${breakPrefix}</span>&#8239;<span class="train-num${longNumClass}">${trainId}</span></div>
+                    <div class="train-number${trainClass}"><span class="train-prefix">${breakPrefix}</span>&#8239;<span class="train-num${longNumClass}">${escapeHtml(trainId)}</span></div>
                 </div>
                 <div class="route">
-                    <span class="destination">${row.title}&#8239;${breakIcon}${cameraIcon}</span>
+                    <span class="destination">${escapeHtml(row.title)}&#8239;${breakIcon}${cameraIcon}</span>
                     <span class="station-time">(&#8239;→&#8239;${toHours(toMinutes(row.start) + duration)}&#8239;)${roomNameDisplay}</span>
                 </div>
                 <div class="row-number">${roomAbbrev}</div>
@@ -1158,7 +1160,7 @@
                             Änderungen für die FOSSGIS Konferenz 2026 umgesetzt von Lars Lingner <a href="https://github.com/gislars/fossgis-fahrplan-druck" target="_blank">github.com/gislars/fossgis-fahrplan-druck</a>.
                             Danke an Anton und Felix für die Idee und die Implementierung der Originalversion <a href="https://github.com/felixdivo/c3-fahrplan-druck" target="_blank">github.com/felixdivo/c3-fahrplan-druck</a>.<br><br>
 
-                            Datenstand: ${formattedVersion}<br><br>
+                            Datenstand: ${escapeHtml(formattedVersion)}<br><br>
 
                             ${footerText}
                         </div>
@@ -1787,8 +1789,7 @@
 
             const isSingleDay =
               urlState.isSingleDay &&
-              (viewMode === VIEW_NORMAL || viewMode === VIEW_OWN_FAVORITES) &&
-              (!forPrint || viewMode === VIEW_OWN_FAVORITES);
+              (viewMode === VIEW_NORMAL || viewMode === VIEW_OWN_FAVORITES);
             const selectedDay = urlState.selectedDay;
             const collectOpts = {
               applyPassesWithIdFilter: viewMode === VIEW_OWN_FAVORITES,
@@ -1891,7 +1892,7 @@
                         <div class="time-range">
                                 <div></div>
                                 <div></div>
-                                <div><a href="${buildFilterToggleUrl("only-day", dayIndex)}">${dayLabel}</a></div>
+                                <div><a href="${buildFilterToggleUrl("only-day", dayIndex)}">${escapeHtml(dayLabel)}</a></div>
                                 <div></div>
                         </div>`;
                   const rowsHTML = dayRows
@@ -1899,7 +1900,7 @@
                     .join("");
                   departureTableContent.insertAdjacentHTML(
                     "beforeend",
-                    `<div class="day-group" id="fossgis-day-${dayIndex}">${dayHeaderHTML}${rowsHTML}</div>`,
+                    `<div class="day-group" id="fossgis-day-${escapeHtml(dayIndex)}">${dayHeaderHTML}${rowsHTML}</div>`,
                   );
                 });
 

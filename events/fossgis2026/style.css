@@ -1,38 +1,30 @@
 @font-face {
-    font-family: 'OfficerSans';
-    src: url('fonts/OfficerSansWeb-Regular.woff2') format('woff2'),
-            url('fonts/OfficerSansWeb-Regular.woff') format('woff'),
-            url('fonts/OfficerSansOT-Regular.otf') format('opentype');
+    font-family: 'Fira Sans';
+    src: url('../../assets/fonts/fira-sans/FiraSans-Regular.woff2') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'OfficerSans';
-    src: url('fonts/OfficerSansWeb-RegularItalic.woff2') format('woff2'),
-            url('fonts/OfficerSansWeb-RegularItalic.woff') format('woff'),
-            url('fonts/OfficerSansOT-RegularItalic.otf') format('opentype');
+    font-family: 'Fira Sans';
+    src: url('../../assets/fonts/fira-sans/FiraSans-Italic.woff2') format('woff2');
     font-weight: 400;
     font-style: italic;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'OfficerSans';
-    src: url('fonts/OfficerSansWeb-Bold.woff2') format('woff2'),
-            url('fonts/OfficerSansWeb-Bold.woff') format('woff'),
-            url('fonts/OfficerSansOT-Bold.otf') format('opentype');
+    font-family: 'Fira Sans';
+    src: url('../../assets/fonts/fira-sans/FiraSans-Bold.woff2') format('woff2');
     font-weight: 700;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'OfficerSans';
-    src: url('fonts/OfficerSansWeb-BoldItalic.woff2') format('woff2'),
-            url('fonts/OfficerSansWeb-BoldItalic.woff') format('woff'),
-            url('fonts/OfficerSansOT-BoldItalic.otf') format('opentype');
+    font-family: 'Fira Sans';
+    src: url('../../assets/fonts/fira-sans/FiraSans-BoldItalic.woff2') format('woff2');
     font-weight: 700;
     font-style: italic;
     font-display: swap;
@@ -78,13 +70,17 @@
   /*
    * Im PDF/Druck sollen Unterstreichungen komplett weg.
    * Firefox kann Links im Print-Rendering sonst trotzdem optisch unterstreichen,
-   * daher global fuer alle Text-Decorations.
+   * daher global fuer alle Text-Decorations. border-bottom nur bei Links,
+   * sonst verschwinden die Trennlinien zwischen den Fahrplanzeilen.
    */
   * {
     text-decoration: none !important;
     text-decoration-line: none !important;
-    border-bottom: 0 !important;
     outline: none !important;
+  }
+  a,
+  a * {
+    border-bottom: 0 !important;
   }
 
   /* Firefox-spezifisch: Hyperlink-Dekorationen fuer Print abstellen. */
@@ -115,7 +111,7 @@
 }
 
 body {
-    font-family: 'OfficerSans', "Segoe UI", Arial, sans-serif;
+    font-family: 'Fira Sans', "Segoe UI", Arial, sans-serif;
     background-color: white;
     padding: 40px;
     width: var(--page-width);
@@ -737,6 +733,13 @@ body:not(.mobile-columns) .time-range-group > .time-range {
     line-height: 1;
     background: var(--column-headers-bg-color);
     padding: var(--cell-padding);
+}
+
+/* Gleich breite Ziffern, damit Uhrzeiten und Zugnummern untereinander stehen */
+.time,
+.station-time,
+.train-num {
+    font-variant-numeric: tabular-nums;
 }
 
 .time-with-fav {

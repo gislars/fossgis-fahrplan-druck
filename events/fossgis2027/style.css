@@ -1,38 +1,30 @@
 @font-face {
-    font-family: 'OfficerSans';
-    src: url('fonts/OfficerSansWeb-Regular.woff2') format('woff2'),
-            url('fonts/OfficerSansWeb-Regular.woff') format('woff'),
-            url('fonts/OfficerSansOT-Regular.otf') format('opentype');
+    font-family: 'Fira Sans';
+    src: url('../../assets/fonts/fira-sans/FiraSans-Regular.woff2') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'OfficerSans';
-    src: url('fonts/OfficerSansWeb-RegularItalic.woff2') format('woff2'),
-            url('fonts/OfficerSansWeb-RegularItalic.woff') format('woff'),
-            url('fonts/OfficerSansOT-RegularItalic.otf') format('opentype');
+    font-family: 'Fira Sans';
+    src: url('../../assets/fonts/fira-sans/FiraSans-Italic.woff2') format('woff2');
     font-weight: 400;
     font-style: italic;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'OfficerSans';
-    src: url('fonts/OfficerSansWeb-Bold.woff2') format('woff2'),
-            url('fonts/OfficerSansWeb-Bold.woff') format('woff'),
-            url('fonts/OfficerSansOT-Bold.otf') format('opentype');
+    font-family: 'Fira Sans';
+    src: url('../../assets/fonts/fira-sans/FiraSans-Bold.woff2') format('woff2');
     font-weight: 700;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'OfficerSans';
-    src: url('fonts/OfficerSansWeb-BoldItalic.woff2') format('woff2'),
-            url('fonts/OfficerSansWeb-BoldItalic.woff') format('woff'),
-            url('fonts/OfficerSansOT-BoldItalic.otf') format('opentype');
+    font-family: 'Fira Sans';
+    src: url('../../assets/fonts/fira-sans/FiraSans-BoldItalic.woff2') format('woff2');
     font-weight: 700;
     font-style: italic;
     font-display: swap;
@@ -59,13 +51,11 @@
     min-height: auto;
     height: auto;
     margin: 0 !important;
-    padding: 0 !important;
+    /* Rand als Padding, damit der Hintergrund bis an die Papierkante reicht */
+    padding: 10mm !important;
     overflow: visible;
     width: 100% !important;
     max-width: none !important;
-  }
-  body.mobile-columns {
-    padding: 0 !important;
   }
   .no-break { page-break-inside: avoid; }
   
@@ -78,13 +68,17 @@
   /*
    * Im PDF/Druck sollen Unterstreichungen komplett weg.
    * Firefox kann Links im Print-Rendering sonst trotzdem optisch unterstreichen,
-   * daher global fuer alle Text-Decorations.
+   * daher global fuer alle Text-Decorations. border-bottom nur bei Links,
+   * sonst verschwinden die Trennlinien zwischen den Fahrplanzeilen.
    */
   * {
     text-decoration: none !important;
     text-decoration-line: none !important;
-    border-bottom: 0 !important;
     outline: none !important;
+  }
+  a,
+  a * {
+    border-bottom: 0 !important;
   }
 
   /* Firefox-spezifisch: Hyperlink-Dekorationen fuer Print abstellen. */
@@ -104,6 +98,7 @@
 
 :root {
     --accent-color: #EE7F00; /* FOSSGIS Volltonfarbe HKS 6 K, R/G/B: 238/127/0 */
+    --accent-text-color: #A82A00; /* dunklerer Akzent für Text, lesbar auf Gelb und Weiß */
     --tinted-background-color: rgb(252, 209, 22); /* FOSSGIS-Hintergrund */
     --column-headers-bg-color: #d0d0d0cc;
     --cell-padding: 2px 3px;
@@ -115,7 +110,7 @@
 }
 
 body {
-    font-family: 'OfficerSans', "Segoe UI", Arial, sans-serif;
+    font-family: 'Fira Sans', "Segoe UI", Arial, sans-serif;
     background-color: white;
     padding: 40px;
     width: var(--page-width);
@@ -214,6 +209,11 @@ body.mobile-columns:not(.tinted-background) .schedule-mobile-sticky-head {
 
 body.mobile-columns .schedule-mobile-sticky-head .schedule-mobile-only-station {
     margin-bottom: 0.85rem;
+}
+
+/* „Jetzt“ springt per scrollIntoView: Platz fuer Sticky-Kopf und Tagesband lassen */
+body.mobile-columns .departure-row {
+    scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--schedule-sticky-stack-offset, 120px) + 1.75rem);
 }
 
 /* Tages- und Zeitfenster-Baender: unter dem Haupt-Sticky kleben (nur columns=mobile / eine Spalte) */
@@ -575,7 +575,7 @@ body:not(.mobile-columns) .time-range-group > .time-range {
 }
 
 .legend-group:first-of-type .legend-table td:first-child {
-    color: var(--accent-color);
+    color: var(--accent-text-color);
 }
 
 .legend-table a {
@@ -764,6 +764,13 @@ body.mobile-columns .qr-online-code {
     padding: var(--cell-padding);
 }
 
+/* Gleich breite Ziffern, damit Uhrzeiten und Zugnummern untereinander stehen */
+.time,
+.station-time,
+.train-num {
+    font-variant-numeric: tabular-nums;
+}
+
 .time-with-fav {
     display: flex;
     flex-direction: column;
@@ -828,7 +835,7 @@ a.no-video-icon:hover {
 }
 
 .train-number-red {
-    color: var(--accent-color);
+    color: var(--accent-text-color);
 }
 
 .bike-icon {
@@ -1236,6 +1243,36 @@ body.tinted-background .clear-favorites-dialog .toolbar-btn:hover:not(:disabled)
     font-size: 14px;
 }
 
+.feed-notice {
+    border: 2px solid #000;
+    padding: 0.45rem 0.65rem;
+    margin-bottom: 0.45rem;
+    background: #fff;
+    font-size: 14px;
+}
+
+.feed-notice[hidden] {
+    display: none;
+}
+
+.feed-retry {
+    min-height: 2.75rem;
+    margin-top: 0.4rem;
+    padding: 0.35em 0.9em;
+    font: inherit;
+    font-style: normal;
+    font-weight: bold;
+    color: #000;
+    background: #fff;
+    border: 1px solid #000;
+    cursor: pointer;
+}
+
+.feed-retry:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
 .schedule-status-sr {
     position: absolute;
     width: 1px;
@@ -1261,6 +1298,8 @@ body.tinted-background .clear-favorites-dialog .toolbar-btn:hover:not(:disabled)
     .schedule-toolbar,
     .share-banner-region,
     .share-error-banner,
+    .feed-notice,
+    .feed-retry,
     .schedule-status-sr,
     .share-url-warn,
     .clear-favorites-dialog,

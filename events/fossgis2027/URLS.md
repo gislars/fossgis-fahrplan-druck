@@ -44,7 +44,7 @@ Alle per URL eingebundenen oder referenzierten Ressourcen in `index.html` und `s
 - `style.css` (Stylesheet)
 - `../../assets/lucide.js` (Lucide Icons, UMD-Build im Repo)
 - `assets/qr-*.svg` (QR-Code als SVG: Fahrplan-Druck online)
-- `fonts/*` (Schriftdateien in style.css)
+- `../../assets/fonts/fira-sans/*` (Schriftdateien in style.css)
 
 ---
 
