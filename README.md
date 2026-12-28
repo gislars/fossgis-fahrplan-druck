@@ -19,7 +19,8 @@ Dieses Repository ist ein Fork für die FOSSGIS-Konferenz. Geplant ist, Änderun
 
 - **Events:** `events/fossgis2026/`, `events/fossgis2027/` (und ggf. weitere FOSSGIS-Jahrgänge) mit Pretalx-Feed, FOSSGIS-Tracks und -Räumen; Pausen werden aus dem Pretalx-Widget übernommen und angezeigt.
 - **Branding:** FOSSGIS-Logo (farbig), FOSSGIS-Farben (Akzent HKS 6 K, Hintergrund für getönte Ansicht), Legendentext.
-- **Struktur:** CCC-spezifische Styles/Referenzen (z. B. 39c3-Logo, Kario-Font) in den FOSSGIS-Events entfernt oder durch FOSSGIS-Varianten ersetzt. 
+- **Struktur:** CCC-spezifische Styles/Referenzen (z. B. 39c3-Logo, Kario-Font) in den FOSSGIS-Events entfernt oder durch FOSSGIS-Varianten ersetzt.
+- **Schrift:** Fira Sans (SIL Open Font License) aus `assets/fonts/fira-sans/`, gemeinsam für alle FOSSGIS-Jahrgänge.
 - **only-track:** Die Sonderwerte `fahrplan` (Hauptbühne) und `abfahrplan` (Musik-Floors) existieren bei FOSSGIS nicht und werden ignoriert; `only-track` filtert nur nach Track-Namen bzw. -Kürzeln.
 - **Customization:** Neben den gleichen Top-Level-Konstanten wie im Upstream nutzen die FOSSGIS-Events zusätzlich z. B. `breakRoomName`, `breakPrefix`, `breakTitlePrefix`, `redRoomsList`; Raumnamen und Kürzel stehen in der Funktion `abbreviateRoom()`.
 - **Video-Links:** `streamingUrlByRoom` bildet Raum-Kürzel (wie in `abbreviateRoom`) auf die Livestream-URL (streaming.media.ccc.de) pro Raum ab. Leerer String `''` = kein Stream für diesen Raum. Am Konferenztag wird der Livestream-Link angezeigt, an vergangenen Tagen der Aufzeichnungs-Link (media.ccc.de/v/{slug}), an zukünftigen Tagen nur das Video-Icon ohne Link; `do_not_record` wird weiterhin beachtet.
