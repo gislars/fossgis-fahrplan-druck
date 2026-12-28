@@ -18,7 +18,7 @@ const FILES = [
   PAGE,
   "style.css",
   "config.js",
-  "../../assets/lucide.js",
+  "icons.js",
   "../../assets/fonts/fira-sans/FiraSans-Regular.woff2",
   "../../assets/fonts/fira-sans/FiraSans-Italic.woff2",
   "../../assets/fonts/fira-sans/FiraSans-Bold.woff2",

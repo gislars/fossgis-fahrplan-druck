@@ -9,12 +9,12 @@ Alle per URL eingebundenen oder referenzierten Ressourcen in `index.html` und `s
 ### Scripts (lokal)
 | Beschreibung | Pfad |
 |--------------|------|
-| Lucide Icons (UMD) | `../../assets/lucide.js` |
+| Lucide Icons (nur die genutzten) | `icons.js` |
 
 ### Bilder / CSS-Hintergründe (lokal)
 | Beschreibung | Pfad |
 |--------------|------|
-| FOSSGIS-Logo (Header) | `assets/FOSSGIS_Logo_white.svg` |
+| FOSSGIS-Logo (Header) | `assets/FOSSGIS_Logo_RGB-238-127-0.svg` |
 
 ### API / Daten (fetch)
 | Beschreibung | URL |
@@ -42,7 +42,7 @@ Alle per URL eingebundenen oder referenzierten Ressourcen in `index.html` und `s
 ## Lokale Ressourcen (relative Pfade, keine externen URLs)
 
 - `style.css` (Stylesheet)
-- `../../assets/lucide.js` (Lucide Icons, UMD-Build im Repo)
+- `icons.js` (Auszug aus `../../assets/lucide.js`, erzeugt mit `node scripts/build_icons.js`)
 - `assets/qr-*.svg` (QR-Code als SVG: Fahrplan-Druck online)
 - `../../assets/fonts/fira-sans/*` (Schriftdateien in style.css)
 

@@ -120,7 +120,7 @@
       </div>
     </div>
 
-    <script src="../../assets/lucide.js"></script>
+    <script src="icons.js"></script>
     <script src="config.js"></script>
     <script>
       (async () => {
@@ -1854,7 +1854,10 @@
               "aria-label",
               "Zur aktuellen Zeit im Fahrplan springen",
             );
-            document.body.appendChild(mobileJetztBtnEl);
+            // In den mitlaufenden Kopf, damit der Knopf keine Termine verdeckt
+            document
+              .querySelector(".schedule-mobile-sticky-head")
+              .appendChild(mobileJetztBtnEl);
             mobileJetztBtnEl.addEventListener("click", scrollToScheduleNow);
           }
           if (!mobileJetztVisibilityBound) {
