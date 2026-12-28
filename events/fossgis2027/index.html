@@ -532,7 +532,6 @@
           new URLSearchParams(location.search).get("columns") !== null;
 
         // Kompakte Ansicht (Favoriten/Teilen): Spaltenzahl an die Menge anpassen
-        // und die Legende auf das kürzen, was in den angezeigten Zeilen vorkommt.
         const applyCompactLayout = () => {
           document.body.classList.add("compact-view");
           const entries = [
@@ -547,11 +546,15 @@
             const needed = 1 + Math.ceil(entries / perColumn);
             setLayoutColumns(Math.min(needed, baseColumns));
           }
+        };
 
+        // Legende auf das kürzen, was in den angezeigten Zeilen vorkommt
+        const trimLegend = () => {
           const legend = departureTableContent.querySelector(".legend-wrapper");
           if (!legend) return;
           const rows = [...departureTableContent.querySelectorAll(".departure-row")];
-          const used = new Set();
+          // Aktive Filter bleiben stehen, damit man sie dort wieder abwählen kann
+          const used = new Set([urlState.onlyTrackParam, urlState.onlyRoomParam]);
           rows.forEach((r) => {
             const code = r.querySelector(".train-prefix")?.textContent.trim();
             if (code) used.add(code);
@@ -561,6 +564,8 @@
               used.add(`icon:${i.getAttribute("data-lucide")}`),
             );
           });
+          // Die Mensa hat keine Termine, gehört aber zur Mittagspause
+          if (used.has("icon:utensils")) used.add("Mensa");
           legend.querySelectorAll(".legend-table tbody tr, .legend-table > tr").forEach((tr) => {
             const firstCell = tr.querySelector("td");
             if (!firstCell) return;
@@ -2230,6 +2235,13 @@
             }
 
             if (isCompactView) applyCompactLayout();
+            if (
+              isCompactView ||
+              isSingleDay ||
+              (programFiltersActive &&
+                (urlState.onlyTrackParam || urlState.onlyRoomParam))
+            )
+              trimLegend();
             announceView(viewMode);
 
             if (window.lucide) window.lucide.createIcons();
