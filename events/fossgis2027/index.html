@@ -135,6 +135,7 @@
         const eventCfg = window.FossgisFahrplanEventConfig;
         if (
           !eventCfg ||
+          !["live", "dummy"].includes(eventCfg.dataSource) ||
           typeof eventCfg.scheduleUrl !== "string" ||
           typeof eventCfg.widgetScheduleUrl !== "string" ||
           typeof eventCfg.abbreviateRoom !== "function" ||
@@ -146,9 +147,14 @@
               '<div class="no-data">Dieser Zug fällt heute aus: Konfiguration fehlt oder ist ungültig (config.js).</div>';
           return;
         }
+        const useDummyData = eventCfg.dataSource === "dummy";
+        const scheduleUrl = useDummyData
+          ? eventCfg.dummyScheduleUrl
+          : eventCfg.scheduleUrl;
+        const widgetScheduleUrl = useDummyData
+          ? eventCfg.dummyWidgetScheduleUrl
+          : eventCfg.widgetScheduleUrl;
         const {
-          scheduleUrl,
-          widgetScheduleUrl,
           trackMap,
           timeRanges,
           breakRoomName,
@@ -272,7 +278,9 @@
         };
 
         const EVENT_ID = "fossgis2027";
-        const STORAGE_KEY = `fossgis-fahrplan-favorites:${EVENT_ID}`;
+        // Testdaten getrennt speichern, damit sie nie im echten Fahrplan auftauchen
+        const STORAGE_ID = useDummyData ? `${EVENT_ID}:dummy` : EVENT_ID;
+        const STORAGE_KEY = `fossgis-fahrplan-favorites:${STORAGE_ID}`;
         const SHARE_URL_WARN_CHARS = 8000;
         const FAVORITES_STAR_HINT = "Stern unter der Uhrzeit";
         const FAVORITES_COPY = {
@@ -1351,6 +1359,7 @@
             (typeof conf.name === "string" && conf.name.trim()) ||
             (typeof conf.acronym === "string" && conf.acronym.trim()) ||
             "";
+          if (useDummyData) stationName += " (Testdaten)";
 
           if (headerLeft && headerDateRange)
             headerLeft.textContent = headerDateRange;
@@ -2354,7 +2363,7 @@
 
         // Feeds laden: gespeicherten Stand sofort zeigen, im Hintergrund aktualisieren.
         // Die Pausen (Widget-JSON) dürfen den Fahrplan nie aufhalten.
-        const FEED_CACHE_KEY = `fossgis-fahrplan-feed:${EVENT_ID}`;
+        const FEED_CACHE_KEY = `fossgis-fahrplan-feed:${STORAGE_ID}`;
         const FEED_STALL_MS = 12000;
         const FEED_ATTEMPTS = 2;
         const FEED_RETRY_DELAY_MS = 1500;

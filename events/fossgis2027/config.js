@@ -7,6 +7,16 @@
  * für HS1–HS4 sind angenommen (Muster 2026), HS5 und Comm-Räume noch ohne Stream.
  */
 window.FossgisFahrplanEventConfig = {
+  /**
+   * Herkunft der Programmdaten:
+   *   "live"  = echtes Programm von Pretalx (scheduleUrl, widgetScheduleUrl)
+   *   "dummy" = Testdaten mit erfundenen Titeln und Namen aus tests/fixtures/
+   * "dummy" nur zum Ausprobieren, auf main muss "live" stehen.
+   */
+  dataSource: "live",
+  dummyScheduleUrl: "../../tests/fixtures/schedule.json",
+  dummyWidgetScheduleUrl: "../../tests/fixtures/widget.json",
+
   scheduleUrl:
     "https://pretalx.com/fossgis2027/schedule/export/schedule.json",
 

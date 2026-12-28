@@ -32,6 +32,15 @@ Dieses Repository ist ein Fork für die FOSSGIS-Konferenz. Geplant ist, Änderun
 - **Offline (FOSSGIS 2027):** Der zuletzt geladene Fahrplan liegt im `localStorage`, die Seite selbst hält der Service Worker `sw.js` vor. Beides dient nur als Rückfall, wenn Netz oder Pretalx nicht antworten. Neue oder umbenannte Dateien (Schriften, Logo, QR-Code) müssen in der Liste `FILES` in `sw.js` stehen; fehlt dort eine Datei auf dem Server, wird die Offline-Kopie nicht angelegt. Zum Abschalten `sw.js` nicht löschen, sondern wie im Dateikopf beschrieben ersetzen.
 - Link-Unterstreichungen werden im Print per `no-link-underline=1` entfernt, Workaround für den Druck.
 
+### Testdaten oder echtes Programm (FOSSGIS 2027)
+
+In `events/fossgis2027/config.js` legt `dataSource` fest, woher der Fahrplan seine Daten holt:
+
+- `"live"`: echtes Programm von Pretalx (`scheduleUrl`, `widgetScheduleUrl`)
+- `"dummy"`: Testdaten, im Fahrplan am Zusatz „(Testdaten)“ zu erkennen
+
+Zum Ansehen im Projektordner `python3 -m http.server` starten und <http://localhost:8000/events/fossgis2027/> öffnen; direkt als Datei geöffnet, lädt der Browser die Testdaten nicht. Auf `main` muss `"live"` stehen.
+
 ## Quick use
 
 1) Open `index.html` in a browser (no build steps needed).

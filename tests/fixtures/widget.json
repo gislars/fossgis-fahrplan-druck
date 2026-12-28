@@ -1,0 +1,664 @@
+{
+ "talks": [
+  {
+   "id": 1655552,
+   "title": {
+    "de-formal": "Mittagspause"
+   },
+   "start": "2027-03-09T12:00:00Z",
+   "end": "2027-03-09T14:00:00+01:00",
+   "room": 6318,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655553,
+   "title": {
+    "de-formal": "Mittagspause"
+   },
+   "start": "2027-03-09T12:00:00Z",
+   "end": "2027-03-09T14:00:00+01:00",
+   "room": 6317,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655551,
+   "title": {
+    "de-formal": "Mittagspause"
+   },
+   "start": "2027-03-09T12:00:00Z",
+   "end": "2027-03-09T14:00:00+01:00",
+   "room": 6319,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655558,
+   "title": {
+    "de-formal": "Check-In"
+   },
+   "start": "2027-03-10T08:00:00Z",
+   "end": "2027-03-10T10:00:00+01:00",
+   "room": 6310,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655569,
+   "title": {
+    "de-formal": "Mittagspause"
+   },
+   "start": "2027-03-10T11:45:00Z",
+   "end": "2027-03-10T14:15:00+01:00",
+   "room": 6312,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655570,
+   "title": {
+    "de-formal": "Mittagspause"
+   },
+   "start": "2027-03-10T11:45:00Z",
+   "end": "2027-03-10T14:15:00+01:00",
+   "room": 6311,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655572,
+   "title": {
+    "de-formal": "Mittagspause"
+   },
+   "start": "2027-03-10T11:45:00Z",
+   "end": "2027-03-10T14:15:00+01:00",
+   "room": 6313,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655571,
+   "title": {
+    "de-formal": "Mittagspause"
+   },
+   "start": "2027-03-10T11:45:00Z",
+   "end": "2027-03-10T14:15:00+01:00",
+   "room": 6310,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655595,
+   "title": {
+    "de-formal": "Kaffeepause"
+   },
+   "start": "2027-03-10T14:55:00Z",
+   "end": "2027-03-10T16:30:00+01:00",
+   "room": 6318,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655592,
+   "title": {
+    "de-formal": "Kaffeepause"
+   },
+   "start": "2027-03-10T14:55:00Z",
+   "end": "2027-03-10T16:30:00+01:00",
+   "room": 6319,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655597,
+   "title": {
+    "de-formal": "Kaffeepause"
+   },
+   "start": "2027-03-10T14:55:00Z",
+   "end": "2027-03-10T16:30:00+01:00",
+   "room": 6312,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655600,
+   "title": {
+    "de-formal": "Kaffeepause"
+   },
+   "start": "2027-03-10T14:55:00Z",
+   "end": "2027-03-10T16:30:00+01:00",
+   "room": 6314,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655591,
+   "title": {
+    "de-formal": "Kaffeepause"
+   },
+   "start": "2027-03-10T14:55:00Z",
+   "end": "2027-03-10T16:30:00+01:00",
+   "room": 6315,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655594,
+   "title": {
+    "de-formal": "Kaffeepause"
+   },
+   "start": "2027-03-10T14:55:00Z",
+   "end": "2027-03-10T16:30:00+01:00",
+   "room": 6317,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655599,
+   "title": {
+    "de-formal": "Kaffeepause"
+   },
+   "start": "2027-03-10T14:55:00Z",
+   "end": "2027-03-10T16:30:00+01:00",
+   "room": 6310,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655596,
+   "title": {
+    "de-formal": "Kaffeepause"
+   },
+   "start": "2027-03-10T14:55:00Z",
+   "end": "2027-03-10T16:30:00+01:00",
+   "room": 6316,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655593,
+   "title": {
+    "de-formal": "Kaffeepause"
+   },
+   "start": "2027-03-10T14:55:00Z",
+   "end": "2027-03-10T16:30:00+01:00",
+   "room": 6311,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655598,
+   "title": {
+    "de-formal": "Kaffeepause"
+   },
+   "start": "2027-03-10T14:55:00Z",
+   "end": "2027-03-10T16:30:00+01:00",
+   "room": 6313,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655655,
+   "title": {
+    "de-formal": "Frühstückspause + Postersession"
+   },
+   "start": "2027-03-11T09:40:00Z",
+   "end": "2027-03-11T11:10:00+01:00",
+   "room": 6314,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655656,
+   "title": {
+    "de-formal": "Frühstückspause + Postersession"
+   },
+   "start": "2027-03-11T09:40:00Z",
+   "end": "2027-03-11T11:10:00+01:00",
+   "room": 6318,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655648,
+   "title": {
+    "de-formal": "Frühstückspause + Postersession"
+   },
+   "start": "2027-03-11T09:40:00Z",
+   "end": "2027-03-11T11:10:00+01:00",
+   "room": 6315,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655651,
+   "title": {
+    "de-formal": "Frühstückspause + Postersession"
+   },
+   "start": "2027-03-11T09:40:00Z",
+   "end": "2027-03-11T11:10:00+01:00",
+   "room": 6313,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655654,
+   "title": {
+    "de-formal": "Frühstückspause + Postersession"
+   },
+   "start": "2027-03-11T09:40:00Z",
+   "end": "2027-03-11T11:10:00+01:00",
+   "room": 6316,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655653,
+   "title": {
+    "de-formal": "Frühstückspause + Postersession"
+   },
+   "start": "2027-03-11T09:40:00Z",
+   "end": "2027-03-11T11:10:00+01:00",
+   "room": 6310,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655647,
+   "title": {
+    "de-formal": "Frühstückspause + Postersession"
+   },
+   "start": "2027-03-11T09:40:00Z",
+   "end": "2027-03-11T11:10:00+01:00",
+   "room": 6311,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655652,
+   "title": {
+    "de-formal": "Frühstückspause + Postersession"
+   },
+   "start": "2027-03-11T09:40:00Z",
+   "end": "2027-03-11T11:10:00+01:00",
+   "room": 6319,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655650,
+   "title": {
+    "de-formal": "Frühstückspause + Postersession"
+   },
+   "start": "2027-03-11T09:40:00Z",
+   "end": "2027-03-11T11:10:00+01:00",
+   "room": 6312,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655649,
+   "title": {
+    "de-formal": "Frühstückspause + Postersession"
+   },
+   "start": "2027-03-11T09:40:00Z",
+   "end": "2027-03-11T11:10:00+01:00",
+   "room": 6317,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655697,
+   "title": {
+    "de-formal": " Mittagspause + Postersession"
+   },
+   "start": "2027-03-11T11:45:00Z",
+   "end": "2027-03-11T14:15:00+01:00",
+   "room": 6318,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655695,
+   "title": {
+    "de-formal": " Mittagspause + Postersession"
+   },
+   "start": "2027-03-11T11:45:00Z",
+   "end": "2027-03-11T14:15:00+01:00",
+   "room": 6314,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655696,
+   "title": {
+    "de-formal": " Mittagspause + Postersession"
+   },
+   "start": "2027-03-11T11:45:00Z",
+   "end": "2027-03-11T14:15:00+01:00",
+   "room": 6310,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655699,
+   "title": {
+    "de-formal": " Mittagspause + Postersession"
+   },
+   "start": "2027-03-11T11:45:00Z",
+   "end": "2027-03-11T14:15:00+01:00",
+   "room": 6317,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655692,
+   "title": {
+    "de-formal": " Mittagspause + Postersession"
+   },
+   "start": "2027-03-11T11:45:00Z",
+   "end": "2027-03-11T14:15:00+01:00",
+   "room": 6316,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655698,
+   "title": {
+    "de-formal": " Mittagspause + Postersession"
+   },
+   "start": "2027-03-11T11:45:00Z",
+   "end": "2027-03-11T14:15:00+01:00",
+   "room": 6313,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655691,
+   "title": {
+    "de-formal": " Mittagspause + Postersession"
+   },
+   "start": "2027-03-11T11:45:00Z",
+   "end": "2027-03-11T14:15:00+01:00",
+   "room": 6315,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655690,
+   "title": {
+    "de-formal": " Mittagspause + Postersession"
+   },
+   "start": "2027-03-11T11:45:00Z",
+   "end": "2027-03-11T14:15:00+01:00",
+   "room": 6312,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655694,
+   "title": {
+    "de-formal": " Mittagspause + Postersession"
+   },
+   "start": "2027-03-11T11:45:00Z",
+   "end": "2027-03-11T14:15:00+01:00",
+   "room": 6319,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655693,
+   "title": {
+    "de-formal": " Mittagspause + Postersession"
+   },
+   "start": "2027-03-11T11:45:00Z",
+   "end": "2027-03-11T14:15:00+01:00",
+   "room": 6311,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655717,
+   "title": {
+    "de-formal": "Kaffeepause + Gruppenfoto"
+   },
+   "start": "2027-03-11T14:55:00Z",
+   "end": "2027-03-11T16:45:00+01:00",
+   "room": 6317,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655719,
+   "title": {
+    "de-formal": "Kaffeepause + Gruppenfoto"
+   },
+   "start": "2027-03-11T14:55:00Z",
+   "end": "2027-03-11T16:45:00+01:00",
+   "room": 6313,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655718,
+   "title": {
+    "de-formal": "Kaffeepause + Gruppenfoto"
+   },
+   "start": "2027-03-11T14:55:00Z",
+   "end": "2027-03-11T16:45:00+01:00",
+   "room": 6314,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655721,
+   "title": {
+    "de-formal": "Kaffeepause + Gruppenfoto"
+   },
+   "start": "2027-03-11T14:55:00Z",
+   "end": "2027-03-11T16:45:00+01:00",
+   "room": 6319,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655720,
+   "title": {
+    "de-formal": "Kaffeepause + Gruppenfoto"
+   },
+   "start": "2027-03-11T14:55:00Z",
+   "end": "2027-03-11T16:45:00+01:00",
+   "room": 6312,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655725,
+   "title": {
+    "de-formal": "Kaffeepause + Gruppenfoto"
+   },
+   "start": "2027-03-11T14:55:00Z",
+   "end": "2027-03-11T16:45:00+01:00",
+   "room": 6315,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655724,
+   "title": {
+    "de-formal": "Kaffeepause + Gruppenfoto"
+   },
+   "start": "2027-03-11T14:55:00Z",
+   "end": "2027-03-11T16:45:00+01:00",
+   "room": 6310,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655723,
+   "title": {
+    "de-formal": "Kaffeepause + Gruppenfoto"
+   },
+   "start": "2027-03-11T14:55:00Z",
+   "end": "2027-03-11T16:45:00+01:00",
+   "room": 6316,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655726,
+   "title": {
+    "de-formal": "Kaffeepause + Gruppenfoto"
+   },
+   "start": "2027-03-11T14:55:00Z",
+   "end": "2027-03-11T16:45:00+01:00",
+   "room": 6311,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655722,
+   "title": {
+    "de-formal": "Kaffeepause + Gruppenfoto"
+   },
+   "start": "2027-03-11T14:55:00Z",
+   "end": "2027-03-11T16:45:00+01:00",
+   "room": 6318,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655770,
+   "title": {
+    "de-formal": "Frühstückspause"
+   },
+   "start": "2027-03-12T09:40:00Z",
+   "end": "2027-03-12T11:10:00+01:00",
+   "room": 6310,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655773,
+   "title": {
+    "de-formal": "Frühstückspause"
+   },
+   "start": "2027-03-12T09:40:00Z",
+   "end": "2027-03-12T11:10:00+01:00",
+   "room": 6315,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655772,
+   "title": {
+    "de-formal": "Frühstückspause"
+   },
+   "start": "2027-03-12T09:40:00Z",
+   "end": "2027-03-12T11:10:00+01:00",
+   "room": 6317,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655771,
+   "title": {
+    "de-formal": "Frühstückspause"
+   },
+   "start": "2027-03-12T09:40:00Z",
+   "end": "2027-03-12T11:10:00+01:00",
+   "room": 6316,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655765,
+   "title": {
+    "de-formal": "Frühstückspause"
+   },
+   "start": "2027-03-12T09:40:00Z",
+   "end": "2027-03-12T11:10:00+01:00",
+   "room": 6319,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655764,
+   "title": {
+    "de-formal": "Frühstückspause"
+   },
+   "start": "2027-03-12T09:40:00Z",
+   "end": "2027-03-12T11:10:00+01:00",
+   "room": 6313,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655767,
+   "title": {
+    "de-formal": "Frühstückspause"
+   },
+   "start": "2027-03-12T09:40:00Z",
+   "end": "2027-03-12T11:10:00+01:00",
+   "room": 6312,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655766,
+   "title": {
+    "de-formal": "Frühstückspause"
+   },
+   "start": "2027-03-12T09:40:00Z",
+   "end": "2027-03-12T11:10:00+01:00",
+   "room": 6318,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655768,
+   "title": {
+    "de-formal": "Frühstückspause"
+   },
+   "start": "2027-03-12T09:40:00Z",
+   "end": "2027-03-12T11:10:00+01:00",
+   "room": 6311,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655769,
+   "title": {
+    "de-formal": "Frühstückspause"
+   },
+   "start": "2027-03-12T09:40:00Z",
+   "end": "2027-03-12T11:10:00+01:00",
+   "room": 6314,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655795,
+   "title": {
+    "de-formal": "Mittagspause"
+   },
+   "start": "2027-03-12T11:45:00Z",
+   "end": "2027-03-12T13:45:00+01:00",
+   "room": 6311,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655796,
+   "title": {
+    "de-formal": "Mittagspause"
+   },
+   "start": "2027-03-12T11:45:00Z",
+   "end": "2027-03-12T13:45:00+01:00",
+   "room": 6313,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655797,
+   "title": {
+    "de-formal": "Mittagspause"
+   },
+   "start": "2027-03-12T11:45:00Z",
+   "end": "2027-03-12T13:45:00+01:00",
+   "room": 6312,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655794,
+   "title": {
+    "de-formal": "Mittagspause"
+   },
+   "start": "2027-03-12T11:45:00Z",
+   "end": "2027-03-12T13:45:00+01:00",
+   "room": 6310,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655826,
+   "title": {
+    "de-formal": "Mittagspause"
+   },
+   "start": "2027-03-13T11:30:00Z",
+   "end": "2027-03-13T13:30:00+01:00",
+   "room": 6323,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655823,
+   "title": {
+    "de-formal": "Mittagspause"
+   },
+   "start": "2027-03-13T11:30:00Z",
+   "end": "2027-03-13T13:30:00+01:00",
+   "room": 6324,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655825,
+   "title": {
+    "de-formal": "Mittagspause"
+   },
+   "start": "2027-03-13T11:30:00Z",
+   "end": "2027-03-13T13:30:00+01:00",
+   "room": 6325,
+   "slot_type": "break"
+  },
+  {
+   "id": 1655824,
+   "title": {
+    "de-formal": "Mittagspause"
+   },
+   "start": "2027-03-13T11:30:00Z",
+   "end": "2027-03-13T13:30:00+01:00",
+   "room": 6322,
+   "slot_type": "break"
+  }
+ ]
+}
