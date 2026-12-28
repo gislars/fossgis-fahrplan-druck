@@ -1,0 +1,3800 @@
+{
+ "schedule": {
+  "version": "0.3",
+  "conference": {
+   "acronym": "fossgis2027",
+   "title": "FOSSGIS-Konferenz 2027",
+   "start": "2027-03-09",
+   "end": "2027-03-13",
+   "daysCount": 5,
+   "time_zone_name": "Europe/Berlin",
+   "rooms": [
+    {
+     "name": "HS1 (audiMAX 1)",
+     "description": null
+    },
+    {
+     "name": "HS4 (INF 306 HS 1)",
+     "description": "Theoretikum"
+    },
+    {
+     "name": "HS3 (audiMAX 3)",
+     "description": null
+    },
+    {
+     "name": "HS2 (audiMAX 2)",
+     "description": null
+    },
+    {
+     "name": "Comm1 (audiMAX SR 1)",
+     "description": null
+    },
+    {
+     "name": "Comm2 (audiMAX SR 2)",
+     "description": null
+    },
+    {
+     "name": "Comm3 (audiMAX SR 3)",
+     "description": null
+    },
+    {
+     "name": "WS1 (Math. SR A)",
+     "description": "Mathematikon Seminarraum A"
+    },
+    {
+     "name": "WS2 (Math. SR B)",
+     "description": "Mathematikon Seminarraum B"
+    },
+    {
+     "name": "WS3 (Math. SR C)",
+     "description": "Mathematikon Seminarraum C"
+    },
+    {
+     "name": "WS4 (Math. SR 1)",
+     "description": "Mathematikon Seminarraum 1"
+    },
+    {
+     "name": "HS5 (TBA)",
+     "description": "Hörsaal 5 für Mitgliederversammlung"
+    },
+    {
+     "name": "Posterausstellung",
+     "description": "Die Postersession findet am Donnerstag, insbesondere in den Pausen im Foyer statt. Die Poster hängen vom Mittwoch 12 Uhr bis Freitagnachmittag."
+    },
+    {
+     "name": "Opening OSM (Math. HS 0.205)",
+     "description": "Mathematikon Hörsaal (Raum 0.205)"
+    },
+    {
+     "name": "OSM1 (Math. SR A)",
+     "description": "Mathematikon Seminarraum A"
+    },
+    {
+     "name": "OSM2 (Math. SR B)",
+     "description": "Mathematikon Seminarraum B"
+    },
+    {
+     "name": "OSM3 (Math. SR C)",
+     "description": "Mathematikon Seminarraum C"
+    },
+    {
+     "name": "Community Sprint",
+     "description": "Mathematikon"
+    },
+    {
+     "name": "Exkursionen",
+     "description": null
+    }
+   ],
+   "days": [
+    {
+     "index": 1,
+     "date": "2027-03-09",
+     "rooms": {
+      "WS1 (Math. SR A)": [
+       {
+        "id": 108019,
+        "date": "2027-03-09T10:00:00+01:00",
+        "start": "10:00",
+        "duration": "03:00",
+        "track": null,
+        "type": "Langer Workshop am Dienstag",
+        "do_not_record": true,
+        "title": "Beispieldaten 1 im Alltag ohne Umwege in der Praxis",
+        "slug": "fossgis2027-108019-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107639,
+        "date": "2027-03-09T14:00:00+01:00",
+        "start": "14:00",
+        "duration": "03:00",
+        "track": "OpenStreetMap",
+        "type": "Langer Workshop am Dienstag",
+        "do_not_record": true,
+        "title": "Testgeometrien 2 ohne Umwege",
+        "slug": "fossgis2027-107639-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Noa Muster"
+         }
+        ]
+       }
+      ],
+      "WS2 (Math. SR B)": [
+       {
+        "id": 107716,
+        "date": "2027-03-09T10:00:00+01:00",
+        "start": "10:00",
+        "duration": "03:00",
+        "track": "Grundlagen zu Open-Source-GIS und OpenStreetMap",
+        "type": "Langer Workshop am Dienstag",
+        "do_not_record": true,
+        "title": "Probekacheln 3 und ihre Tücken in der Praxis mit freier Software",
+        "slug": "fossgis2027-107716-beispiel",
+        "persons": [
+         {
+          "name": "Noa Muster"
+         }
+        ]
+       },
+       {
+        "id": 107903,
+        "date": "2027-03-09T14:00:00+01:00",
+        "start": "14:00",
+        "duration": "03:00",
+        "track": "Geodatenmanagement",
+        "type": "Langer Workshop am Dienstag",
+        "do_not_record": true,
+        "title": "Demolayer 4 in der Praxis mit freier Software neu gedacht",
+        "slug": "fossgis2027-107903-beispiel",
+        "persons": [
+         {
+          "name": "Sascha Musterfeld"
+         },
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       }
+      ],
+      "WS3 (Math. SR C)": [
+       {
+        "id": 108112,
+        "date": "2027-03-09T14:00:00+01:00",
+        "start": "14:00",
+        "duration": "03:00",
+        "track": "Umstieg auf Open Source",
+        "type": "Langer Workshop am Dienstag",
+        "do_not_record": true,
+        "title": "Übungskoordinaten 5 mit freier Software aus erster Hand",
+        "slug": "fossgis2027-108112-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "index": 2,
+     "date": "2027-03-10",
+     "rooms": {
+      "HS1 (audiMAX 1)": [
+       {
+        "id": 110580,
+        "date": "2027-03-10T10:00:00+01:00",
+        "start": "10:00",
+        "duration": "00:30",
+        "track": null,
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Platzhalterdienste 6",
+        "slug": "fossgis2027-110580-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 107651,
+        "date": "2027-03-10T10:30:00+01:00",
+        "start": "10:30",
+        "duration": "01:00",
+        "track": "Open Data, Datenschutz und Lizenzen",
+        "type": "Sonstiges",
+        "do_not_record": false,
+        "title": "Musterstadtmodelle 7 auf dem Prüfstand",
+        "slug": "fossgis2027-107651-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         },
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107309,
+        "date": "2027-03-10T11:45:00+01:00",
+        "start": "11:45",
+        "duration": "00:20",
+        "track": "Umstieg auf Open Source",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispielrouten 8 zwischen Theorie und Anwendung leicht gemacht",
+        "slug": "fossgis2027-107309-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108086,
+        "date": "2027-03-10T12:20:00+01:00",
+        "start": "12:20",
+        "duration": "00:20",
+        "track": "Open Data, Datenschutz und Lizenzen",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testhöhenmodelle 9 auf dem Prüfstand für alle",
+        "slug": "fossgis2027-108086-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107645,
+        "date": "2027-03-10T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Musterkarten 10 Schritt für Schritt in kleinen Kommunen bei der Geodatenverarbeitung",
+        "slug": "fossgis2027-107645-beispiel",
+        "persons": [
+         {
+          "name": "Mika Platzhalterin"
+         }
+        ]
+       },
+       {
+        "id": 108070,
+        "date": "2027-03-10T14:50:00+01:00",
+        "start": "14:50",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispieldaten 11 in kleinen Kommunen bei der Geodatenverarbeitung leicht gemacht",
+        "slug": "fossgis2027-108070-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108063,
+        "date": "2027-03-10T15:25:00+01:00",
+        "start": "15:25",
+        "duration": "00:20",
+        "track": "Umstieg auf Open Source",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testgeometrien 12 bei der Geodatenverarbeitung",
+        "slug": "fossgis2027-108063-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108340,
+        "date": "2027-03-10T16:30:00+01:00",
+        "start": "16:30",
+        "duration": "00:20",
+        "track": "Grundlagen zu Open-Source-GIS und OpenStreetMap",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Probekacheln 13 leicht gemacht",
+        "slug": "fossgis2027-108340-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108290,
+        "date": "2027-03-10T17:05:00+01:00",
+        "start": "17:05",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Demolayer 14 im Koordinatenreferenzsystem neu gedacht für alle",
+        "slug": "fossgis2027-108290-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108088,
+        "date": "2027-03-10T17:40:00+01:00",
+        "start": "17:40",
+        "duration": "00:20",
+        "track": "Daten, Datenbanken und Datenprozessierung",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Übungskoordinaten 15 neu gedacht am Beispiel Musterstadt für alle im Alltag",
+        "slug": "fossgis2027-108088-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108089,
+        "date": "2027-03-10T18:15:00+01:00",
+        "start": "18:15",
+        "duration": "00:20",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Platzhalterdienste 16 am Beispiel Musterstadt für alle im Alltag ohne Umwege",
+        "slug": "fossgis2027-108089-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         },
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       }
+      ],
+      "HS4 (INF 306 HS 1)": [
+       {
+        "id": 108281,
+        "date": "2027-03-10T11:45:00+01:00",
+        "start": "11:45",
+        "duration": "00:20",
+        "track": "3D, Drohnen, LIDAR, Geo-AR/VR",
+        "type": "Vortrag mit Paper im Academic Track",
+        "do_not_record": false,
+        "title": "Musterstadtmodelle 17 für alle im Alltag ohne Umwege und ihre Tücken in der Praxis",
+        "slug": "fossgis2027-108281-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108337,
+        "date": "2027-03-10T12:20:00+01:00",
+        "start": "12:20",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispielrouten 18 im Alltag ohne Umwege und ihre Tücken in der Praxis aus erster Hand",
+        "slug": "fossgis2027-108337-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 106907,
+        "date": "2027-03-10T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "00:20",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testhöhenmodelle 19 ohne Umwege und ihre Tücken in der Praxis aus erster Hand",
+        "slug": "fossgis2027-106907-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107776,
+        "date": "2027-03-10T14:50:00+01:00",
+        "start": "14:50",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Musterkarten 20 und ihre Tücken in der Praxis mit freier Software aus erster Hand",
+        "slug": "fossgis2027-107776-beispiel",
+        "persons": [
+         {
+          "name": "Noa Muster"
+         }
+        ]
+       },
+       {
+        "id": 108379,
+        "date": "2027-03-10T15:25:00+01:00",
+        "start": "15:25",
+        "duration": "00:20",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispieldaten 21 in der Praxis mit freier Software aus erster Hand auf dem Prüfstand",
+        "slug": "fossgis2027-108379-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108369,
+        "date": "2027-03-10T17:05:00+01:00",
+        "start": "17:05",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testgeometrien 22 mit freier Software aus erster Hand – ein Erfahrungsbericht",
+        "slug": "fossgis2027-108369-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108096,
+        "date": "2027-03-10T17:40:00+01:00",
+        "start": "17:40",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Probekacheln 23 aus erster Hand – ein Erfahrungsbericht auf dem Prüfstand",
+        "slug": "fossgis2027-108096-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Mika Platzhalterin"
+         }
+        ]
+       },
+       {
+        "id": 108328,
+        "date": "2027-03-10T18:15:00+01:00",
+        "start": "18:15",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Demolayer 24 – ein Erfahrungsbericht zwischen Theorie und Anwendung neu gedacht",
+        "slug": "fossgis2027-108328-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       }
+      ],
+      "HS3 (audiMAX 3)": [
+       {
+        "id": 108288,
+        "date": "2027-03-10T11:45:00+01:00",
+        "start": "11:45",
+        "duration": "00:20",
+        "track": "Geodatenmanagement",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Übungskoordinaten 25 zwischen Theorie und Anwendung",
+        "slug": "fossgis2027-108288-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Alex Muster"
+         },
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107707,
+        "date": "2027-03-10T12:20:00+01:00",
+        "start": "12:20",
+        "duration": "00:20",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Platzhalterdienste 26 auf dem Prüfstand Schritt für Schritt",
+        "slug": "fossgis2027-107707-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108144,
+        "date": "2027-03-10T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "00:20",
+        "track": "Daten, Datenbanken und Datenprozessierung",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Musterstadtmodelle 27 Schritt für Schritt leicht gemacht",
+        "slug": "fossgis2027-108144-beispiel",
+        "persons": [
+         {
+          "name": "Mika Platzhalterin"
+         }
+        ]
+       },
+       {
+        "id": 108370,
+        "date": "2027-03-10T14:50:00+01:00",
+        "start": "14:50",
+        "duration": "00:20",
+        "track": "Daten, Datenbanken und Datenprozessierung",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispielrouten 28 in kleinen Kommunen bei der Geodatenverarbeitung",
+        "slug": "fossgis2027-108370-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 107914,
+        "date": "2027-03-10T15:25:00+01:00",
+        "start": "15:25",
+        "duration": "00:20",
+        "track": "Daten, Datenbanken und Datenprozessierung",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testhöhenmodelle 29 bei der Geodatenverarbeitung leicht gemacht neu gedacht",
+        "slug": "fossgis2027-107914-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108051,
+        "date": "2027-03-10T16:30:00+01:00",
+        "start": "16:30",
+        "duration": "00:20",
+        "track": "Routing und Mobilität",
+        "type": "Vortrag mit Paper im Academic Track",
+        "do_not_record": false,
+        "title": "Musterkarten 30 leicht gemacht im Koordinatenreferenzsystem neu gedacht",
+        "slug": "fossgis2027-108051-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         },
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Mika Platzhalterin"
+         }
+        ]
+       },
+       {
+        "id": 108037,
+        "date": "2027-03-10T17:05:00+01:00",
+        "start": "17:05",
+        "duration": "00:20",
+        "track": "Routing und Mobilität",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispieldaten 31 im Koordinatenreferenzsystem neu gedacht für alle",
+        "slug": "fossgis2027-108037-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108374,
+        "date": "2027-03-10T17:40:00+01:00",
+        "start": "17:40",
+        "duration": "00:20",
+        "track": "Routing und Mobilität",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testgeometrien 32 neu gedacht am Beispiel Musterstadt für alle im Alltag ohne Umwege",
+        "slug": "fossgis2027-108374-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108210,
+        "date": "2027-03-10T18:15:00+01:00",
+        "start": "18:15",
+        "duration": "00:20",
+        "track": "Routing und Mobilität",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Probekacheln 33 am Beispiel Musterstadt für alle im Alltag ohne Umwege und ihre Tücken",
+        "slug": "fossgis2027-108210-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       }
+      ],
+      "HS2 (audiMAX 2)": [
+       {
+        "id": 107989,
+        "date": "2027-03-10T11:45:00+01:00",
+        "start": "11:45",
+        "duration": "00:20",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Demolayer 34 für alle im Alltag",
+        "slug": "fossgis2027-107989-beispiel",
+        "persons": [
+         {
+          "name": "Mika Platzhalterin"
+         }
+        ]
+       },
+       {
+        "id": 108003,
+        "date": "2027-03-10T12:20:00+01:00",
+        "start": "12:20",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Übungskoordinaten 35 im Alltag für alle",
+        "slug": "fossgis2027-108003-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108099,
+        "date": "2027-03-10T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "00:20",
+        "track": "Kartographie und Visualisierung",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Platzhalterdienste 36 ohne Umwege",
+        "slug": "fossgis2027-108099-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         },
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 106623,
+        "date": "2027-03-10T14:50:00+01:00",
+        "start": "14:50",
+        "duration": "00:20",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Vortrag mit Paper im Academic Track",
+        "do_not_record": false,
+        "title": "Musterstadtmodelle 37 und ihre Tücken in der Praxis mit freier Software leicht gemacht",
+        "slug": "fossgis2027-106623-beispiel",
+        "persons": [
+         {
+          "name": "Sascha Beispiel-Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107899,
+        "date": "2027-03-10T15:25:00+01:00",
+        "start": "15:25",
+        "duration": "00:20",
+        "track": "Kartographie und Visualisierung",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispielrouten 38 in der Praxis",
+        "slug": "fossgis2027-107899-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108042,
+        "date": "2027-03-10T16:30:00+01:00",
+        "start": "16:30",
+        "duration": "00:20",
+        "track": "Offene Standards, z.B. INSPIRE, OGC",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testhöhenmodelle 39 mit freier Software aus erster Hand – ein Erfahrungsbericht",
+        "slug": "fossgis2027-108042-beispiel",
+        "persons": [
+         {
+          "name": "Noa Muster"
+         }
+        ]
+       },
+       {
+        "id": 106951,
+        "date": "2027-03-10T17:05:00+01:00",
+        "start": "17:05",
+        "duration": "00:20",
+        "track": "Offene Standards, z.B. INSPIRE, OGC",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Musterkarten 40 aus erster Hand – ein Erfahrungsbericht",
+        "slug": "fossgis2027-106951-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107090,
+        "date": "2027-03-10T17:40:00+01:00",
+        "start": "17:40",
+        "duration": "00:20",
+        "track": "Offene Standards, z.B. INSPIRE, OGC",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispieldaten 41 – ein Erfahrungsbericht zwischen Theorie und Anwendung",
+        "slug": "fossgis2027-107090-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         },
+         {
+          "name": "Noa Muster"
+         }
+        ]
+       },
+       {
+        "id": 108111,
+        "date": "2027-03-10T18:15:00+01:00",
+        "start": "18:15",
+        "duration": "00:20",
+        "track": "Offene Standards, z.B. INSPIRE, OGC",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testgeometrien 42 zwischen Theorie und Anwendung auf dem Prüfstand",
+        "slug": "fossgis2027-108111-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       }
+      ],
+      "Comm1 (audiMAX SR 1)": [
+       {
+        "id": 108357,
+        "date": "2027-03-10T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "01:00",
+        "track": "Praxisberichte",
+        "type": "Community-Session",
+        "do_not_record": true,
+        "title": "Probekacheln 43 auf dem Prüfstand Schritt für Schritt leicht gemacht",
+        "slug": "fossgis2027-108357-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         },
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 108274,
+        "date": "2027-03-10T16:30:00+01:00",
+        "start": "16:30",
+        "duration": "01:00",
+        "track": "Praxisberichte",
+        "type": "Community-Session",
+        "do_not_record": true,
+        "title": "Demolayer 44 Schritt für Schritt in kleinen Kommunen leicht gemacht",
+        "slug": "fossgis2027-108274-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         },
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       }
+      ],
+      "Comm2 (audiMAX SR 2)": [
+       {
+        "id": 107610,
+        "date": "2027-03-10T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "01:00",
+        "track": null,
+        "type": "Community-Session",
+        "do_not_record": true,
+        "title": "Übungskoordinaten 45",
+        "slug": "fossgis2027-107610-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107950,
+        "date": "2027-03-10T16:30:00+01:00",
+        "start": "16:30",
+        "duration": "01:00",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Community-Session",
+        "do_not_record": true,
+        "title": "Platzhalterdienste 46 leicht gemacht",
+        "slug": "fossgis2027-107950-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       }
+      ],
+      "Comm3 (audiMAX SR 3)": [
+       {
+        "id": 107642,
+        "date": "2027-03-10T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "01:00",
+        "track": "Offene Standards, z.B. INSPIRE, OGC",
+        "type": "Expert:innenfragestunde",
+        "do_not_record": true,
+        "title": "Musterstadtmodelle 47 leicht gemacht im Koordinatenreferenzsystem neu gedacht",
+        "slug": "fossgis2027-107642-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 108372,
+        "date": "2027-03-10T16:30:00+01:00",
+        "start": "16:30",
+        "duration": "01:00",
+        "track": "Daten, Datenbanken und Datenprozessierung",
+        "type": "Expert:innenfragestunde",
+        "do_not_record": true,
+        "title": "Beispielrouten 48 im Koordinatenreferenzsystem neu gedacht",
+        "slug": "fossgis2027-108372-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       }
+      ],
+      "WS1 (Math. SR A)": [
+       {
+        "id": 108184,
+        "date": "2027-03-10T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "01:30",
+        "track": "Kartographie und Visualisierung",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Testhöhenmodelle 49 neu gedacht am Beispiel Musterstadt für alle",
+        "slug": "fossgis2027-108184-beispiel",
+        "persons": [
+         {
+          "name": "Mika Platzhalterin"
+         },
+         {
+          "name": "Kim Beispiel"
+         },
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107783,
+        "date": "2027-03-10T16:30:00+01:00",
+        "start": "16:30",
+        "duration": "01:30",
+        "track": "Grundlagen zu Open-Source-GIS und OpenStreetMap",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Musterkarten 50 für alle",
+        "slug": "fossgis2027-107783-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       }
+      ],
+      "WS2 (Math. SR B)": [
+       {
+        "id": 108091,
+        "date": "2027-03-10T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "01:30",
+        "track": null,
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Beispieldaten 51 für alle im Alltag ohne Umwege und ihre Tücken",
+        "slug": "fossgis2027-108091-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108363,
+        "date": "2027-03-10T16:30:00+01:00",
+        "start": "16:30",
+        "duration": "01:30",
+        "track": "Geodatenmanagement",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Testgeometrien 52 im Alltag ohne Umwege und ihre Tücken in der Praxis",
+        "slug": "fossgis2027-108363-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       }
+      ],
+      "WS3 (Math. SR C)": [
+       {
+        "id": 108067,
+        "date": "2027-03-10T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "01:30",
+        "track": "Daten, Datenbanken und Datenprozessierung",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Probekacheln 53 ohne Umwege und ihre Tücken in der Praxis mit freier Software",
+        "slug": "fossgis2027-108067-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107853,
+        "date": "2027-03-10T16:30:00+01:00",
+        "start": "16:30",
+        "duration": "01:30",
+        "track": "Kartographie und Visualisierung",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Demolayer 54 und ihre Tücken in der Praxis",
+        "slug": "fossgis2027-107853-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         },
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "index": 3,
+     "date": "2027-03-11",
+     "rooms": {
+      "HS1 (audiMAX 1)": [
+       {
+        "id": 107928,
+        "date": "2027-03-11T09:00:00+01:00",
+        "start": "09:00",
+        "duration": "00:20",
+        "track": "Umstieg auf Open Source",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Übungskoordinaten 55 in der Praxis neu gedacht",
+        "slug": "fossgis2027-107928-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         },
+         {
+          "name": "Sascha Beispiel-Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108204,
+        "date": "2027-03-11T10:10:00+01:00",
+        "start": "10:10",
+        "duration": "00:20",
+        "track": "Umstieg auf Open Source",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Platzhalterdienste 56 mit freier Software aus erster Hand – ein Erfahrungsbericht",
+        "slug": "fossgis2027-108204-beispiel",
+        "persons": [
+         {
+          "name": "Toni Beispielhaus"
+         }
+        ]
+       },
+       {
+        "id": 108016,
+        "date": "2027-03-11T11:45:00+01:00",
+        "start": "11:45",
+        "duration": "00:20",
+        "track": "Grundlagen zu Open-Source-GIS und OpenStreetMap",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Musterstadtmodelle 57 aus erster Hand – ein Erfahrungsbericht",
+        "slug": "fossgis2027-108016-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108018,
+        "date": "2027-03-11T12:20:00+01:00",
+        "start": "12:20",
+        "duration": "00:20",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispielrouten 58 – ein Erfahrungsbericht auf dem Prüfstand",
+        "slug": "fossgis2027-108018-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108021,
+        "date": "2027-03-11T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "00:20",
+        "track": "Grundlagen zu Open-Source-GIS und OpenStreetMap",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testhöhenmodelle 59",
+        "slug": "fossgis2027-108021-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Charlie Vorlage"
+         },
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107393,
+        "date": "2027-03-11T14:50:00+01:00",
+        "start": "14:50",
+        "duration": "00:20",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Musterkarten 60 auf dem Prüfstand Schritt für Schritt leicht gemacht",
+        "slug": "fossgis2027-107393-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         },
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107441,
+        "date": "2027-03-11T15:25:00+01:00",
+        "start": "15:25",
+        "duration": "00:20",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispieldaten 61 Schritt für Schritt neu gedacht",
+        "slug": "fossgis2027-107441-beispiel",
+        "persons": [
+         {
+          "name": "Noa Muster"
+         },
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 107982,
+        "date": "2027-03-11T16:45:00+01:00",
+        "start": "16:45",
+        "duration": "00:20",
+        "track": "Kartographie und Visualisierung",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testgeometrien 62 in kleinen Kommunen bei der Geodatenverarbeitung leicht gemacht",
+        "slug": "fossgis2027-107982-beispiel",
+        "persons": [
+         {
+          "name": "Jona Musterfeld-Probe"
+         }
+        ]
+       },
+       {
+        "id": 108071,
+        "date": "2027-03-11T17:20:00+01:00",
+        "start": "17:20",
+        "duration": "00:20",
+        "track": "Kartographie und Visualisierung",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Probekacheln 63 bei der Geodatenverarbeitung neu gedacht",
+        "slug": "fossgis2027-108071-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 108373,
+        "date": "2027-03-11T17:55:00+01:00",
+        "start": "17:55",
+        "duration": "00:20",
+        "track": "Kartographie und Visualisierung",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Demolayer 64 leicht gemacht neu gedacht",
+        "slug": "fossgis2027-108373-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       }
+      ],
+      "HS4 (INF 306 HS 1)": [
+       {
+        "id": 107501,
+        "date": "2027-03-11T09:00:00+01:00",
+        "start": "09:00",
+        "duration": "00:20",
+        "track": "Daten, Datenbanken und Datenprozessierung",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Übungskoordinaten 65 im Koordinatenreferenzsystem neu gedacht für alle",
+        "slug": "fossgis2027-107501-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108100,
+        "date": "2027-03-11T09:35:00+01:00",
+        "start": "09:35",
+        "duration": "00:20",
+        "track": "Umstieg auf Open Source",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Platzhalterdienste 66 neu gedacht am Beispiel Musterstadt für alle im Alltag ohne Umwege",
+        "slug": "fossgis2027-108100-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108075,
+        "date": "2027-03-11T10:10:00+01:00",
+        "start": "10:10",
+        "duration": "00:20",
+        "track": "Umstieg auf Open Source",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Musterstadtmodelle 67 für alle im Alltag",
+        "slug": "fossgis2027-108075-beispiel",
+        "persons": [
+         {
+          "name": "Kim Probe"
+         }
+        ]
+       },
+       {
+        "id": 107443,
+        "date": "2027-03-11T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "00:20",
+        "track": "Raumzeitliche Analysen und Modelle",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispielrouten 68 für alle im Alltag ohne Umwege und ihre Tücken",
+        "slug": "fossgis2027-107443-beispiel",
+        "persons": [
+         {
+          "name": "Mika Platzhalterin"
+         }
+        ]
+       },
+       {
+        "id": 107929,
+        "date": "2027-03-11T11:45:00+01:00",
+        "start": "11:45",
+        "duration": "00:20",
+        "track": "Rasterdaten und Fernerkundung",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testhöhenmodelle 69 im Alltag ohne Umwege und ihre Tücken für alle",
+        "slug": "fossgis2027-107929-beispiel",
+        "persons": [
+         {
+          "name": "Noa Muster"
+         },
+         {
+          "name": "Jona Musterfeld-Probe"
+         },
+         {
+          "name": "Charlie Vorlage"
+         },
+         {
+          "name": "Sascha Musterfeld"
+         }
+        ]
+       },
+       {
+        "id": 108061,
+        "date": "2027-03-11T12:20:00+01:00",
+        "start": "12:20",
+        "duration": "00:20",
+        "track": "Rasterdaten und Fernerkundung",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Musterkarten 70 ohne Umwege und ihre Tücken in der Praxis mit freier Software",
+        "slug": "fossgis2027-108061-beispiel",
+        "persons": [
+         {
+          "name": "Luca Beispiel-Muster"
+         }
+        ]
+       },
+       {
+        "id": 108047,
+        "date": "2027-03-11T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "00:20",
+        "track": "Umstieg auf Open Source",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispieldaten 71 und ihre Tücken in der Praxis mit freier Software",
+        "slug": "fossgis2027-108047-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108026,
+        "date": "2027-03-11T15:25:00+01:00",
+        "start": "15:25",
+        "duration": "00:20",
+        "track": "Kartographie und Visualisierung",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testgeometrien 72 in der Praxis mit freier Software aus erster Hand",
+        "slug": "fossgis2027-108026-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 106626,
+        "date": "2027-03-11T16:45:00+01:00",
+        "start": "16:45",
+        "duration": "00:20",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Probekacheln 73 mit freier Software",
+        "slug": "fossgis2027-106626-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107042,
+        "date": "2027-03-11T17:20:00+01:00",
+        "start": "17:20",
+        "duration": "00:20",
+        "track": "3D, Drohnen, LIDAR, Geo-AR/VR",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Demolayer 74 aus erster Hand neu gedacht",
+        "slug": "fossgis2027-107042-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107805,
+        "date": "2027-03-11T17:55:00+01:00",
+        "start": "17:55",
+        "duration": "00:20",
+        "track": "OpenStreetMap",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Übungskoordinaten 75 – ein Erfahrungsbericht leicht gemacht",
+        "slug": "fossgis2027-107805-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       }
+      ],
+      "HS3 (audiMAX 3)": [
+       {
+        "id": 108160,
+        "date": "2027-03-11T09:00:00+01:00",
+        "start": "09:00",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Platzhalterdienste 76 zwischen Theorie und Anwendung auf dem Prüfstand",
+        "slug": "fossgis2027-108160-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Musterfeld (Beispielverein)"
+         },
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108138,
+        "date": "2027-03-11T09:35:00+01:00",
+        "start": "09:35",
+        "duration": "00:20",
+        "track": "Umstieg auf Open Source",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Musterstadtmodelle 77 auf dem Prüfstand Schritt für Schritt leicht gemacht",
+        "slug": "fossgis2027-108138-beispiel",
+        "persons": [
+         {
+          "name": "Sascha Musterfeld"
+         },
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108039,
+        "date": "2027-03-11T10:10:00+01:00",
+        "start": "10:10",
+        "duration": "00:20",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispielrouten 78 Schritt für Schritt in kleinen Kommunen",
+        "slug": "fossgis2027-108039-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108213,
+        "date": "2027-03-11T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "00:20",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testhöhenmodelle 79 neu gedacht",
+        "slug": "fossgis2027-108213-beispiel",
+        "persons": [
+         {
+          "name": "Sascha Musterfeld"
+         }
+        ]
+       },
+       {
+        "id": 107992,
+        "date": "2027-03-11T11:45:00+01:00",
+        "start": "11:45",
+        "duration": "00:20",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Musterkarten 80 leicht gemacht neu gedacht",
+        "slug": "fossgis2027-107992-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 108380,
+        "date": "2027-03-11T12:20:00+01:00",
+        "start": "12:20",
+        "duration": "00:20",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispieldaten 81 leicht gemacht im Koordinatenreferenzsystem neu gedacht für alle",
+        "slug": "fossgis2027-108380-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108323,
+        "date": "2027-03-11T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testgeometrien 82 im Koordinatenreferenzsystem neu gedacht am Beispiel Musterstadt",
+        "slug": "fossgis2027-108323-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 108153,
+        "date": "2027-03-11T14:50:00+01:00",
+        "start": "14:50",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Probekacheln 83 neu gedacht am Beispiel Musterstadt für alle im Alltag",
+        "slug": "fossgis2027-108153-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108298,
+        "date": "2027-03-11T15:25:00+01:00",
+        "start": "15:25",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Demolayer 84 am Beispiel Musterstadt für alle im Alltag ohne Umwege und ihre Tücken",
+        "slug": "fossgis2027-108298-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108077,
+        "date": "2027-03-11T16:45:00+01:00",
+        "start": "16:45",
+        "duration": "00:20",
+        "track": "Rasterdaten und Fernerkundung",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Übungskoordinaten 85 für alle im Alltag ohne Umwege und ihre Tücken in der Praxis",
+        "slug": "fossgis2027-108077-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 108005,
+        "date": "2027-03-11T17:20:00+01:00",
+        "start": "17:20",
+        "duration": "00:20",
+        "track": "Geodatenmanagement",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Platzhalterdienste 86 im Alltag ohne Umwege",
+        "slug": "fossgis2027-108005-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107987,
+        "date": "2027-03-11T17:55:00+01:00",
+        "start": "17:55",
+        "duration": "00:20",
+        "track": "Geodatenmanagement",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Musterstadtmodelle 87 ohne Umwege und ihre Tücken in der Praxis mit freier Software",
+        "slug": "fossgis2027-107987-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       }
+      ],
+      "HS2 (audiMAX 2)": [
+       {
+        "id": 108202,
+        "date": "2027-03-11T09:00:00+01:00",
+        "start": "09:00",
+        "duration": "00:05",
+        "track": null,
+        "type": "Lightning-Talk",
+        "do_not_record": true,
+        "title": "Beispielrouten 88 und ihre Tücken in der Praxis mit freier Software",
+        "slug": "fossgis2027-108202-beispiel",
+        "persons": [
+         {
+          "name": "Sascha Musterfeld"
+         },
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108304,
+        "date": "2027-03-11T09:05:00+01:00",
+        "start": "09:05",
+        "duration": "00:05",
+        "track": "Praxisberichte",
+        "type": "Lightning-Talk",
+        "do_not_record": false,
+        "title": "Testhöhenmodelle 89 in der Praxis mit freier Software aus erster Hand",
+        "slug": "fossgis2027-108304-beispiel",
+        "persons": [
+         {
+          "name": "Toni Beispielhaus"
+         }
+        ]
+       },
+       {
+        "id": 107790,
+        "date": "2027-03-11T09:10:00+01:00",
+        "start": "09:10",
+        "duration": "00:05",
+        "track": "Daten, Datenbanken und Datenprozessierung",
+        "type": "Lightning-Talk",
+        "do_not_record": false,
+        "title": "Musterkarten 90 mit freier Software aus erster Hand",
+        "slug": "fossgis2027-107790-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 108350,
+        "date": "2027-03-11T09:15:00+01:00",
+        "start": "09:15",
+        "duration": "00:05",
+        "track": "Praxisberichte",
+        "type": "Lightning-Talk",
+        "do_not_record": false,
+        "title": "Beispieldaten 91 aus erster Hand",
+        "slug": "fossgis2027-108350-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 107694,
+        "date": "2027-03-11T09:35:00+01:00",
+        "start": "09:35",
+        "duration": "00:45",
+        "track": "OpenStreetMap",
+        "type": "Demo-Session",
+        "do_not_record": false,
+        "title": "Testgeometrien 92 – ein Erfahrungsbericht auf dem Prüfstand",
+        "slug": "fossgis2027-107694-beispiel",
+        "persons": [
+         {
+          "name": "Mika Platzhalterin"
+         },
+         {
+          "name": "Noa Muster"
+         }
+        ]
+       },
+       {
+        "id": 107438,
+        "date": "2027-03-11T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "00:05",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Lightning-Talk",
+        "do_not_record": false,
+        "title": "Probekacheln 93 zwischen Theorie und Anwendung leicht gemacht",
+        "slug": "fossgis2027-107438-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107378,
+        "date": "2027-03-11T11:20:00+01:00",
+        "start": "11:20",
+        "duration": "00:05",
+        "track": "Praxisberichte",
+        "type": "Lightning-Talk",
+        "do_not_record": false,
+        "title": "Demolayer 94 auf dem Prüfstand Schritt für Schritt für alle",
+        "slug": "fossgis2027-107378-beispiel",
+        "persons": [
+         {
+          "name": "Luca Beispiel-Muster"
+         }
+        ]
+       },
+       {
+        "id": 108377,
+        "date": "2027-03-11T11:25:00+01:00",
+        "start": "11:25",
+        "duration": "00:05",
+        "track": null,
+        "type": "Lightning-Talk",
+        "do_not_record": false,
+        "title": "Übungskoordinaten 95 leicht gemacht",
+        "slug": "fossgis2027-108377-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 106613,
+        "date": "2027-03-11T11:45:00+01:00",
+        "start": "11:45",
+        "duration": "00:45",
+        "track": "OpenStreetMap",
+        "type": "Demo-Session",
+        "do_not_record": false,
+        "title": "Platzhalterdienste 96 in kleinen Kommunen für alle",
+        "slug": "fossgis2027-106613-beispiel",
+        "persons": [
+         {
+          "name": "Toni Beispielhaus"
+         }
+        ]
+       },
+       {
+        "id": 108080,
+        "date": "2027-03-11T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "00:20",
+        "track": "OpenStreetMap",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Musterstadtmodelle 97 bei der Geodatenverarbeitung leicht gemacht neu gedacht",
+        "slug": "fossgis2027-108080-beispiel",
+        "persons": [
+         {
+          "name": "Mika Platzhalterin"
+         }
+        ]
+       },
+       {
+        "id": 107606,
+        "date": "2027-03-11T14:50:00+01:00",
+        "start": "14:50",
+        "duration": "00:45",
+        "track": "Routing und Mobilität",
+        "type": "Demo-Session",
+        "do_not_record": false,
+        "title": "Beispielrouten 98 leicht gemacht neu gedacht",
+        "slug": "fossgis2027-107606-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108284,
+        "date": "2027-03-11T16:45:00+01:00",
+        "start": "16:45",
+        "duration": "00:20",
+        "track": "Geodatenmanagement",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testhöhenmodelle 99 im Koordinatenreferenzsystem neu gedacht am Beispiel Musterstadt",
+        "slug": "fossgis2027-108284-beispiel",
+        "persons": [
+         {
+          "name": "Toni Beispielhaus"
+         },
+         {
+          "name": "Charlie Vorlage"
+         },
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107640,
+        "date": "2027-03-11T17:20:00+01:00",
+        "start": "17:20",
+        "duration": "00:45",
+        "track": "Offene Standards, z.B. INSPIRE, OGC",
+        "type": "Demo-Session",
+        "do_not_record": false,
+        "title": "Musterkarten 100 neu gedacht am Beispiel Musterstadt für alle im Alltag",
+        "slug": "fossgis2027-107640-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       }
+      ],
+      "Comm1 (audiMAX SR 1)": [
+       {
+        "id": 107605,
+        "date": "2027-03-11T09:00:00+01:00",
+        "start": "09:00",
+        "duration": "01:00",
+        "track": null,
+        "type": "Community-Session",
+        "do_not_record": true,
+        "title": "Beispieldaten 101 am Beispiel Musterstadt für alle im Alltag ohne Umwege und ihre Tücken",
+        "slug": "fossgis2027-107605-beispiel",
+        "persons": [
+         {
+          "name": "Noa Muster"
+         },
+         {
+          "name": "Charlie Vorlage"
+         },
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108028,
+        "date": "2027-03-11T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "01:00",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Community-Session",
+        "do_not_record": true,
+        "title": "Testgeometrien 102 für alle",
+        "slug": "fossgis2027-108028-beispiel",
+        "persons": [
+         {
+          "name": "Noa Muster"
+         }
+        ]
+       },
+       {
+        "id": 106942,
+        "date": "2027-03-11T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "01:00",
+        "track": "Umstieg auf Open Source",
+        "type": "Community-Session",
+        "do_not_record": true,
+        "title": "Probekacheln 103 im Alltag ohne Umwege und ihre Tücken in der Praxis neu gedacht",
+        "slug": "fossgis2027-106942-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         },
+         {
+          "name": "Charlie Vorlage"
+         },
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 106784,
+        "date": "2027-03-11T16:45:00+01:00",
+        "start": "16:45",
+        "duration": "01:00",
+        "track": null,
+        "type": "Community-Session",
+        "do_not_record": true,
+        "title": "Demolayer 104 ohne Umwege",
+        "slug": "fossgis2027-106784-beispiel",
+        "persons": [
+         {
+          "name": "Jona Musterfeld-Probe"
+         }
+        ]
+       }
+      ],
+      "Comm2 (audiMAX SR 2)": [
+       {
+        "id": 107370,
+        "date": "2027-03-11T09:00:00+01:00",
+        "start": "09:00",
+        "duration": "01:00",
+        "track": "Praxisberichte",
+        "type": "Community-Session",
+        "do_not_record": true,
+        "title": "Übungskoordinaten 105 in der Praxis",
+        "slug": "fossgis2027-107370-beispiel",
+        "persons": [
+         {
+          "name": "Toni Beispielhaus"
+         },
+         {
+          "name": "Noa Muster"
+         }
+        ]
+       },
+       {
+        "id": 107953,
+        "date": "2027-03-11T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "01:00",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Community-Session",
+        "do_not_record": true,
+        "title": "Platzhalterdienste 106 in der Praxis mit freier Software aus erster Hand neu gedacht",
+        "slug": "fossgis2027-107953-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 107727,
+        "date": "2027-03-11T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "01:00",
+        "track": "OpenStreetMap",
+        "type": "Community-Session",
+        "do_not_record": true,
+        "title": "Musterstadtmodelle 107",
+        "slug": "fossgis2027-107727-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         },
+         {
+          "name": "Kim Probe"
+         }
+        ]
+       },
+       {
+        "id": 107977,
+        "date": "2027-03-11T16:45:00+01:00",
+        "start": "16:45",
+        "duration": "01:00",
+        "track": null,
+        "type": "Community-Session",
+        "do_not_record": true,
+        "title": "Beispielrouten 108 aus erster Hand neu gedacht",
+        "slug": "fossgis2027-107977-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       }
+      ],
+      "Comm3 (audiMAX SR 3)": [
+       {
+        "id": 107486,
+        "date": "2027-03-11T09:00:00+01:00",
+        "start": "09:00",
+        "duration": "01:00",
+        "track": "OpenStreetMap",
+        "type": "Expert:innenfragestunde",
+        "do_not_record": true,
+        "title": "Testhöhenmodelle 109 – ein Erfahrungsbericht auf dem Prüfstand",
+        "slug": "fossgis2027-107486-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         },
+         {
+          "name": "Alex Muster"
+         },
+         {
+          "name": "Toni Beispielhaus"
+         }
+        ]
+       },
+       {
+        "id": 107937,
+        "date": "2027-03-11T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "01:00",
+        "track": "Umstieg auf Open Source",
+        "type": "Expert:innenfragestunde",
+        "do_not_record": true,
+        "title": "Musterkarten 110 zwischen Theorie und Anwendung",
+        "slug": "fossgis2027-107937-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         },
+         {
+          "name": "Sascha Beispiel-Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107974,
+        "date": "2027-03-11T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "01:00",
+        "track": null,
+        "type": "Expert:innenfragestunde",
+        "do_not_record": true,
+        "title": "Beispieldaten 111 neu gedacht",
+        "slug": "fossgis2027-107974-beispiel",
+        "persons": [
+         {
+          "name": "Toni Beispielhaus"
+         }
+        ]
+       },
+       {
+        "id": 108277,
+        "date": "2027-03-11T16:45:00+01:00",
+        "start": "16:45",
+        "duration": "00:20",
+        "track": "3D, Drohnen, LIDAR, Geo-AR/VR",
+        "type": "Studi- und Azubi-Session",
+        "do_not_record": false,
+        "title": "Testgeometrien 112 Schritt für Schritt in kleinen Kommunen bei der Geodatenverarbeitung",
+        "slug": "fossgis2027-108277-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       }
+      ],
+      "WS1 (Math. SR A)": [
+       {
+        "id": 107175,
+        "date": "2027-03-11T09:00:00+01:00",
+        "start": "09:00",
+        "duration": "01:30",
+        "track": "Praxisberichte",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Probekacheln 113 in kleinen Kommunen bei der Geodatenverarbeitung",
+        "slug": "fossgis2027-107175-beispiel",
+        "persons": [
+         {
+          "name": "Jona Musterfeld-Probe"
+         }
+        ]
+       },
+       {
+        "id": 107880,
+        "date": "2027-03-11T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "01:30",
+        "track": "Grundlagen zu Open-Source-GIS und OpenStreetMap",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Demolayer 114 bei der Geodatenverarbeitung",
+        "slug": "fossgis2027-107880-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 106612,
+        "date": "2027-03-11T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "01:30",
+        "track": "Grundlagen zu Open-Source-GIS und OpenStreetMap",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Übungskoordinaten 115 leicht gemacht",
+        "slug": "fossgis2027-106612-beispiel",
+        "persons": [
+         {
+          "name": "Toni Beispielhaus"
+         }
+        ]
+       },
+       {
+        "id": 108068,
+        "date": "2027-03-11T16:45:00+01:00",
+        "start": "16:45",
+        "duration": "01:30",
+        "track": "Grundlagen zu Open-Source-GIS und OpenStreetMap",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Platzhalterdienste 116",
+        "slug": "fossgis2027-108068-beispiel",
+        "persons": [
+         {
+          "name": "Mika Platzhalterin"
+         }
+        ]
+       }
+      ],
+      "WS2 (Math. SR B)": [
+       {
+        "id": 107777,
+        "date": "2027-03-11T09:00:00+01:00",
+        "start": "09:00",
+        "duration": "01:30",
+        "track": "Grundlagen zu Open-Source-GIS und OpenStreetMap",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Musterstadtmodelle 117",
+        "slug": "fossgis2027-107777-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         },
+         {
+          "name": "Noa Muster"
+         }
+        ]
+       },
+       {
+        "id": 108343,
+        "date": "2027-03-11T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "01:30",
+        "track": "Grundlagen zu Open-Source-GIS und OpenStreetMap",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Beispielrouten 118 am Beispiel Musterstadt für alle im Alltag ohne Umwege",
+        "slug": "fossgis2027-108343-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107784,
+        "date": "2027-03-11T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "01:30",
+        "track": "Daten, Datenbanken und Datenprozessierung",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Testhöhenmodelle 119 für alle im Alltag",
+        "slug": "fossgis2027-107784-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107999,
+        "date": "2027-03-11T16:45:00+01:00",
+        "start": "16:45",
+        "duration": "01:30",
+        "track": "Grundlagen zu Open-Source-GIS und OpenStreetMap",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Musterkarten 120 im Alltag ohne Umwege",
+        "slug": "fossgis2027-107999-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       }
+      ],
+      "WS3 (Math. SR C)": [
+       {
+        "id": 108022,
+        "date": "2027-03-11T09:00:00+01:00",
+        "start": "09:00",
+        "duration": "01:30",
+        "track": null,
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Beispieldaten 121 ohne Umwege und ihre Tücken in der Praxis neu gedacht",
+        "slug": "fossgis2027-108022-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         },
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107911,
+        "date": "2027-03-11T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "01:30",
+        "track": "Grundlagen zu Open-Source-GIS und OpenStreetMap",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Testgeometrien 122 und ihre Tücken",
+        "slug": "fossgis2027-107911-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 107913,
+        "date": "2027-03-11T14:15:00+01:00",
+        "start": "14:15",
+        "duration": "01:30",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Probekacheln 123 in der Praxis mit freier Software aus erster Hand auf dem Prüfstand",
+        "slug": "fossgis2027-107913-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       }
+      ],
+      "HS5 (TBA)": [
+       {
+        "id": 110582,
+        "date": "2027-03-11T19:00:00+01:00",
+        "start": "19:00",
+        "duration": "02:00",
+        "track": null,
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Demolayer 124 mit freier Software",
+        "slug": "fossgis2027-110582-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       }
+      ],
+      "Posterausstellung": [
+       {
+        "id": 110576,
+        "date": "2027-03-11T10:00:00+01:00",
+        "start": "10:00",
+        "duration": "00:10",
+        "track": null,
+        "type": "Poster-Session",
+        "do_not_record": true,
+        "title": "Übungskoordinaten 125 aus erster Hand neu gedacht",
+        "slug": "fossgis2027-110576-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 111438,
+        "date": "2027-03-11T10:10:00+01:00",
+        "start": "10:10",
+        "duration": "00:10",
+        "track": "Geodatenmanagement",
+        "type": "Poster-Session",
+        "do_not_record": true,
+        "title": "Platzhalterdienste 126 – ein Erfahrungsbericht zwischen Theorie und Anwendung für alle",
+        "slug": "fossgis2027-111438-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108087,
+        "date": "2027-03-11T10:20:00+01:00",
+        "start": "10:20",
+        "duration": "00:10",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Poster-Session",
+        "do_not_record": true,
+        "title": "Musterstadtmodelle 127 zwischen Theorie und Anwendung auf dem Prüfstand neu gedacht",
+        "slug": "fossgis2027-108087-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Kim Beispiel"
+         },
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 108280,
+        "date": "2027-03-11T10:30:00+01:00",
+        "start": "10:30",
+        "duration": "00:10",
+        "track": "3D, Drohnen, LIDAR, Geo-AR/VR",
+        "type": "Poster-Session",
+        "do_not_record": true,
+        "title": "Beispielrouten 128 auf dem Prüfstand Schritt für Schritt in kleinen Kommunen neu gedacht",
+        "slug": "fossgis2027-108280-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107426,
+        "date": "2027-03-11T10:40:00+01:00",
+        "start": "10:40",
+        "duration": "00:10",
+        "track": "Routing und Mobilität",
+        "type": "Poster-Session",
+        "do_not_record": true,
+        "title": "Testhöhenmodelle 129 Schritt für Schritt in kleinen Kommunen leicht gemacht neu gedacht",
+        "slug": "fossgis2027-107426-beispiel",
+        "persons": [
+         {
+          "name": "Kim Probe"
+         }
+        ]
+       },
+       {
+        "id": 108033,
+        "date": "2027-03-11T10:50:00+01:00",
+        "start": "10:50",
+        "duration": "00:10",
+        "track": "Kartographie und Visualisierung",
+        "type": "Poster-Session",
+        "do_not_record": true,
+        "title": "Musterkarten 130 in kleinen Kommunen bei der Geodatenverarbeitung",
+        "slug": "fossgis2027-108033-beispiel",
+        "persons": [
+         {
+          "name": "Noa Muster"
+         }
+        ]
+       },
+       {
+        "id": 108082,
+        "date": "2027-03-11T11:00:00+01:00",
+        "start": "11:00",
+        "duration": "00:10",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Poster-Session",
+        "do_not_record": true,
+        "title": "Beispieldaten 131 bei der Geodatenverarbeitung leicht gemacht neu gedacht",
+        "slug": "fossgis2027-108082-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108083,
+        "date": "2027-03-11T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "00:10",
+        "track": "Daten, Datenbanken und Datenprozessierung",
+        "type": "Poster-Session",
+        "do_not_record": true,
+        "title": "Testgeometrien 132 leicht gemacht im Koordinatenreferenzsystem",
+        "slug": "fossgis2027-108083-beispiel",
+        "persons": [
+         {
+          "name": "Noa Muster"
+         },
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107315,
+        "date": "2027-03-11T11:20:00+01:00",
+        "start": "11:20",
+        "duration": "00:10",
+        "track": "Daten, Datenbanken und Datenprozessierung",
+        "type": "Poster-Session",
+        "do_not_record": true,
+        "title": "Probekacheln 133 im Koordinatenreferenzsystem",
+        "slug": "fossgis2027-107315-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108259,
+        "date": "2027-03-11T11:30:00+01:00",
+        "start": "11:30",
+        "duration": "00:10",
+        "track": "Praxisberichte",
+        "type": "Poster-Session",
+        "do_not_record": true,
+        "title": "Demolayer 134 neu gedacht am Beispiel Musterstadt für alle im Alltag ohne Umwege",
+        "slug": "fossgis2027-108259-beispiel",
+        "persons": [
+         {
+          "name": "Kim Probe"
+         }
+        ]
+       },
+       {
+        "id": 108164,
+        "date": "2027-03-11T11:50:00+01:00",
+        "start": "11:50",
+        "duration": "00:10",
+        "track": "Kartographie und Visualisierung",
+        "type": "Poster-Session",
+        "do_not_record": true,
+        "title": "Übungskoordinaten 135 am Beispiel Musterstadt für alle im Alltag",
+        "slug": "fossgis2027-108164-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107907,
+        "date": "2027-03-11T12:00:00+01:00",
+        "start": "12:00",
+        "duration": "00:10",
+        "track": "OpenStreetMap",
+        "type": "Poster-Session",
+        "do_not_record": true,
+        "title": "Platzhalterdienste 136 für alle im Alltag ohne Umwege und ihre Tücken in der Praxis",
+        "slug": "fossgis2027-107907-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         },
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 107881,
+        "date": "2027-03-11T12:20:00+01:00",
+        "start": "12:20",
+        "duration": "00:10",
+        "track": "Praxisberichte",
+        "type": "Poster-Session",
+        "do_not_record": true,
+        "title": "Musterstadtmodelle 137 im Alltag ohne Umwege und ihre Tücken in der Praxis",
+        "slug": "fossgis2027-107881-beispiel",
+        "persons": [
+         {
+          "name": "Toni Beispielhaus"
+         }
+        ]
+       },
+       {
+        "id": 108378,
+        "date": "2027-03-11T12:30:00+01:00",
+        "start": "12:30",
+        "duration": "00:10",
+        "track": "Praxisberichte",
+        "type": "Poster-Session",
+        "do_not_record": true,
+        "title": "Beispielrouten 138 ohne Umwege und ihre Tücken in der Praxis neu gedacht",
+        "slug": "fossgis2027-108378-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         },
+         {
+          "name": "Charlie Vorlage"
+         },
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107988,
+        "date": "2027-03-11T12:40:00+01:00",
+        "start": "12:40",
+        "duration": "00:10",
+        "track": null,
+        "type": "Poster-Session",
+        "do_not_record": true,
+        "title": "Testhöhenmodelle 139 und ihre Tücken in der Praxis für alle",
+        "slug": "fossgis2027-107988-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         },
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "index": 4,
+     "date": "2027-03-12",
+     "rooms": {
+      "HS1 (audiMAX 1)": [
+       {
+        "id": 107637,
+        "date": "2027-03-12T09:00:00+01:00",
+        "start": "09:00",
+        "duration": "00:20",
+        "track": "OpenStreetMap",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Musterkarten 140 in der Praxis mit freier Software",
+        "slug": "fossgis2027-107637-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Kim Beispiel"
+         },
+         {
+          "name": "Kim Probe"
+         }
+        ]
+       },
+       {
+        "id": 108381,
+        "date": "2027-03-12T09:35:00+01:00",
+        "start": "09:35",
+        "duration": "00:20",
+        "track": "OpenStreetMap",
+        "type": "Vortrag mit Paper im Academic Track",
+        "do_not_record": false,
+        "title": "Beispieldaten 141 mit freier Software neu gedacht",
+        "slug": "fossgis2027-108381-beispiel",
+        "persons": [
+         {
+          "name": "Mika Platzhalterin"
+         }
+        ]
+       },
+       {
+        "id": 108206,
+        "date": "2027-03-12T10:10:00+01:00",
+        "start": "10:10",
+        "duration": "00:20",
+        "track": "OpenStreetMap",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testgeometrien 142 aus erster Hand leicht gemacht",
+        "slug": "fossgis2027-108206-beispiel",
+        "persons": [
+         {
+          "name": "Sascha Musterfeld"
+         }
+        ]
+       },
+       {
+        "id": 107979,
+        "date": "2027-03-12T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "00:20",
+        "track": "Umstieg auf Open Source",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Probekacheln 143 – ein Erfahrungsbericht zwischen Theorie und Anwendung neu gedacht",
+        "slug": "fossgis2027-107979-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         },
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107691,
+        "date": "2027-03-12T11:45:00+01:00",
+        "start": "11:45",
+        "duration": "00:20",
+        "track": "OpenStreetMap",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Demolayer 144 zwischen Theorie und Anwendung neu gedacht",
+        "slug": "fossgis2027-107691-beispiel",
+        "persons": [
+         {
+          "name": "Sascha Musterfeld"
+         }
+        ]
+       },
+       {
+        "id": 108151,
+        "date": "2027-03-12T12:20:00+01:00",
+        "start": "12:20",
+        "duration": "00:20",
+        "track": "Routing und Mobilität",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Übungskoordinaten 145 auf dem Prüfstand Schritt für Schritt in kleinen Kommunen",
+        "slug": "fossgis2027-108151-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108201,
+        "date": "2027-03-12T13:45:00+01:00",
+        "start": "13:45",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Platzhalterdienste 146 Schritt für Schritt in kleinen Kommunen leicht gemacht neu gedacht",
+        "slug": "fossgis2027-108201-beispiel",
+        "persons": [
+         {
+          "name": "Mika Platzhalterin"
+         },
+         {
+          "name": "Alex Muster"
+         },
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107342,
+        "date": "2027-03-12T14:20:00+01:00",
+        "start": "14:20",
+        "duration": "00:20",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Musterstadtmodelle 147 in kleinen Kommunen neu gedacht",
+        "slug": "fossgis2027-107342-beispiel",
+        "persons": [
+         {
+          "name": "Noa Muster"
+         }
+        ]
+       },
+       {
+        "id": 108079,
+        "date": "2027-03-12T14:55:00+01:00",
+        "start": "14:55",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispielrouten 148 bei der Geodatenverarbeitung leicht gemacht",
+        "slug": "fossgis2027-108079-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 110583,
+        "date": "2027-03-12T15:30:00+01:00",
+        "start": "15:30",
+        "duration": "00:20",
+        "track": null,
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testhöhenmodelle 149",
+        "slug": "fossgis2027-110583-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 110584,
+        "date": "2027-03-12T16:00:00+01:00",
+        "start": "16:00",
+        "duration": "00:45",
+        "track": null,
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Musterkarten 150",
+        "slug": "fossgis2027-110584-beispiel",
+        "persons": []
+       }
+      ],
+      "HS4 (INF 306 HS 1)": [
+       {
+        "id": 107997,
+        "date": "2027-03-12T09:00:00+01:00",
+        "start": "09:00",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispieldaten 151 neu gedacht am Beispiel Musterstadt für alle im Alltag ohne Umwege",
+        "slug": "fossgis2027-107997-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108356,
+        "date": "2027-03-12T09:35:00+01:00",
+        "start": "09:35",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testgeometrien 152 am Beispiel Musterstadt für alle im Alltag",
+        "slug": "fossgis2027-108356-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107625,
+        "date": "2027-03-12T10:10:00+01:00",
+        "start": "10:10",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Probekacheln 153 für alle im Alltag ohne Umwege und ihre Tücken in der Praxis",
+        "slug": "fossgis2027-107625-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         },
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107091,
+        "date": "2027-03-12T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "00:20",
+        "track": "Grundlagen zu Open-Source-GIS und OpenStreetMap",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Demolayer 154 im Alltag ohne Umwege",
+        "slug": "fossgis2027-107091-beispiel",
+        "persons": [
+         {
+          "name": "Toni Beispielhaus"
+         }
+        ]
+       },
+       {
+        "id": 107920,
+        "date": "2027-03-12T11:45:00+01:00",
+        "start": "11:45",
+        "duration": "00:20",
+        "track": "Open Data, Datenschutz und Lizenzen",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Übungskoordinaten 155 ohne Umwege und ihre Tücken für alle",
+        "slug": "fossgis2027-107920-beispiel",
+        "persons": [
+         {
+          "name": "Sascha Beispiel-Vorlage"
+         },
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Kim Probe"
+         },
+         {
+          "name": "Kim Beispiel"
+         },
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108052,
+        "date": "2027-03-12T12:20:00+01:00",
+        "start": "12:20",
+        "duration": "00:20",
+        "track": "Geodatenmanagement",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Platzhalterdienste 156 und ihre Tücken in der Praxis mit freier Software",
+        "slug": "fossgis2027-108052-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Mika Platzhalterin"
+         },
+         {
+          "name": "Mika Platzhalterin"
+         },
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107900,
+        "date": "2027-03-12T13:45:00+01:00",
+        "start": "13:45",
+        "duration": "00:20",
+        "track": "3D, Drohnen, LIDAR, Geo-AR/VR",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Musterstadtmodelle 157 in der Praxis mit freier Software leicht gemacht",
+        "slug": "fossgis2027-107900-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107879,
+        "date": "2027-03-12T14:20:00+01:00",
+        "start": "14:20",
+        "duration": "00:20",
+        "track": "3D, Drohnen, LIDAR, Geo-AR/VR",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispielrouten 158 mit freier Software aus erster Hand – ein Erfahrungsbericht",
+        "slug": "fossgis2027-107879-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108371,
+        "date": "2027-03-12T14:55:00+01:00",
+        "start": "14:55",
+        "duration": "00:20",
+        "track": "Kartographie und Visualisierung",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testhöhenmodelle 159 aus erster Hand – ein Erfahrungsbericht",
+        "slug": "fossgis2027-108371-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       }
+      ],
+      "HS3 (audiMAX 3)": [
+       {
+        "id": 107587,
+        "date": "2027-03-12T09:00:00+01:00",
+        "start": "09:00",
+        "duration": "00:20",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Musterkarten 160 – ein Erfahrungsbericht zwischen Theorie und Anwendung",
+        "slug": "fossgis2027-107587-beispiel",
+        "persons": [
+         {
+          "name": "Noa Muster"
+         }
+        ]
+       },
+       {
+        "id": 106789,
+        "date": "2027-03-12T09:35:00+01:00",
+        "start": "09:35",
+        "duration": "00:20",
+        "track": "Umstieg auf Open Source",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispieldaten 161 zwischen Theorie und Anwendung auf dem Prüfstand",
+        "slug": "fossgis2027-106789-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107922,
+        "date": "2027-03-12T10:10:00+01:00",
+        "start": "10:10",
+        "duration": "00:20",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testgeometrien 162 auf dem Prüfstand für alle",
+        "slug": "fossgis2027-107922-beispiel",
+        "persons": [
+         {
+          "name": "Mika Platzhalterin"
+         },
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107941,
+        "date": "2027-03-12T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "00:05",
+        "track": "OpenStreetMap",
+        "type": "Lightning-Talk",
+        "do_not_record": false,
+        "title": "Probekacheln 163 für alle",
+        "slug": "fossgis2027-107941-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108066,
+        "date": "2027-03-12T11:15:00+01:00",
+        "start": "11:15",
+        "duration": "00:05",
+        "track": "Raumzeitliche Analysen und Modelle",
+        "type": "Lightning-Talk",
+        "do_not_record": false,
+        "title": "Demolayer 164 in kleinen Kommunen bei der Geodatenverarbeitung leicht gemacht für alle",
+        "slug": "fossgis2027-108066-beispiel",
+        "persons": [
+         {
+          "name": "Sascha Musterfeld"
+         }
+        ]
+       },
+       {
+        "id": 107369,
+        "date": "2027-03-12T11:20:00+01:00",
+        "start": "11:20",
+        "duration": "00:05",
+        "track": "Praxisberichte",
+        "type": "Lightning-Talk",
+        "do_not_record": false,
+        "title": "Übungskoordinaten 165 leicht gemacht",
+        "slug": "fossgis2027-107369-beispiel",
+        "persons": [
+         {
+          "name": "Mika Platzhalterin"
+         },
+         {
+          "name": "Kim Probe"
+         }
+        ]
+       },
+       {
+        "id": 108146,
+        "date": "2027-03-12T11:25:00+01:00",
+        "start": "11:25",
+        "duration": "00:05",
+        "track": "Kartographie und Visualisierung",
+        "type": "Lightning-Talk",
+        "do_not_record": false,
+        "title": "Platzhalterdienste 166 leicht gemacht im Koordinatenreferenzsystem neu gedacht",
+        "slug": "fossgis2027-108146-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108114,
+        "date": "2027-03-12T11:45:00+01:00",
+        "start": "11:45",
+        "duration": "00:20",
+        "track": "Raumzeitliche Analysen und Modelle",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Musterstadtmodelle 167 im Koordinatenreferenzsystem neu gedacht",
+        "slug": "fossgis2027-108114-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 106896,
+        "date": "2027-03-12T13:45:00+01:00",
+        "start": "13:45",
+        "duration": "00:20",
+        "track": "Routing und Mobilität",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Beispielrouten 168 neu gedacht am Beispiel Musterstadt",
+        "slug": "fossgis2027-106896-beispiel",
+        "persons": [
+         {
+          "name": "Mika Platzhalterin"
+         },
+         {
+          "name": "Noa Muster"
+         }
+        ]
+       },
+       {
+        "id": 107240,
+        "date": "2027-03-12T14:20:00+01:00",
+        "start": "14:20",
+        "duration": "00:20",
+        "track": "OpenStreetMap",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testhöhenmodelle 169 für alle im Alltag",
+        "slug": "fossgis2027-107240-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108376,
+        "date": "2027-03-12T14:55:00+01:00",
+        "start": "14:55",
+        "duration": "00:20",
+        "track": "OpenStreetMap",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Musterkarten 170 für alle im Alltag ohne Umwege und ihre Tücken in der Praxis",
+        "slug": "fossgis2027-108376-beispiel",
+        "persons": [
+         {
+          "name": "Mika Platzhalterin"
+         },
+         {
+          "name": "Mika Platzhalterin"
+         }
+        ]
+       }
+      ],
+      "HS2 (audiMAX 2)": [
+       {
+        "id": 108046,
+        "date": "2027-03-12T09:00:00+01:00",
+        "start": "09:00",
+        "duration": "00:05",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Lightning-Talk",
+        "do_not_record": false,
+        "title": "Beispieldaten 171 im Alltag ohne Umwege und ihre Tücken in der Praxis leicht gemacht",
+        "slug": "fossgis2027-108046-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 108269,
+        "date": "2027-03-12T09:05:00+01:00",
+        "start": "09:05",
+        "duration": "00:05",
+        "track": null,
+        "type": "Lightning-Talk",
+        "do_not_record": false,
+        "title": "Testgeometrien 172 ohne Umwege",
+        "slug": "fossgis2027-108269-beispiel",
+        "persons": [
+         {
+          "name": "Mika Platzhalterin"
+         }
+        ]
+       },
+       {
+        "id": 108009,
+        "date": "2027-03-12T09:10:00+01:00",
+        "start": "09:10",
+        "duration": "00:05",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Lightning-Talk",
+        "do_not_record": false,
+        "title": "Probekacheln 173 und ihre Tücken in der Praxis mit freier Software aus erster Hand",
+        "slug": "fossgis2027-108009-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107413,
+        "date": "2027-03-12T09:15:00+01:00",
+        "start": "09:15",
+        "duration": "00:05",
+        "track": "Open Data, Datenschutz und Lizenzen",
+        "type": "Lightning-Talk",
+        "do_not_record": false,
+        "title": "Demolayer 174 in der Praxis mit freier Software leicht gemacht",
+        "slug": "fossgis2027-107413-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107940,
+        "date": "2027-03-12T09:35:00+01:00",
+        "start": "09:35",
+        "duration": "00:45",
+        "track": null,
+        "type": "Demo-Session",
+        "do_not_record": false,
+        "title": "Übungskoordinaten 175 mit freier Software neu gedacht",
+        "slug": "fossgis2027-107940-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108007,
+        "date": "2027-03-12T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "00:20",
+        "track": "Praxisberichte",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Platzhalterdienste 176 aus erster Hand – ein Erfahrungsbericht auf dem Prüfstand",
+        "slug": "fossgis2027-108007-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107957,
+        "date": "2027-03-12T11:45:00+01:00",
+        "start": "11:45",
+        "duration": "00:45",
+        "track": "Daten, Datenbanken und Datenprozessierung",
+        "type": "Demo-Session",
+        "do_not_record": false,
+        "title": "Musterstadtmodelle 177 – ein Erfahrungsbericht zwischen Theorie und Anwendung für alle",
+        "slug": "fossgis2027-107957-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108383,
+        "date": "2027-03-12T13:45:00+01:00",
+        "start": "13:45",
+        "duration": "00:05",
+        "track": null,
+        "type": "Lightning-Talk",
+        "do_not_record": false,
+        "title": "Beispielrouten 178 zwischen Theorie und Anwendung",
+        "slug": "fossgis2027-108383-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 108024,
+        "date": "2027-03-12T13:50:00+01:00",
+        "start": "13:50",
+        "duration": "00:05",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Lightning-Talk",
+        "do_not_record": false,
+        "title": "Testhöhenmodelle 179 auf dem Prüfstand Schritt für Schritt",
+        "slug": "fossgis2027-108024-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107807,
+        "date": "2027-03-12T13:55:00+01:00",
+        "start": "13:55",
+        "duration": "00:05",
+        "track": "Kartographie und Visualisierung",
+        "type": "Lightning-Talk",
+        "do_not_record": false,
+        "title": "Musterkarten 180 Schritt für Schritt neu gedacht",
+        "slug": "fossgis2027-107807-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 108339,
+        "date": "2027-03-12T14:00:00+01:00",
+        "start": "14:00",
+        "duration": "00:05",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Lightning-Talk",
+        "do_not_record": false,
+        "title": "Beispieldaten 181 in kleinen Kommunen bei der Geodatenverarbeitung",
+        "slug": "fossgis2027-108339-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 107846,
+        "date": "2027-03-12T14:20:00+01:00",
+        "start": "14:20",
+        "duration": "00:20",
+        "track": "Rasterdaten und Fernerkundung",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Testgeometrien 182 bei der Geodatenverarbeitung leicht gemacht neu gedacht",
+        "slug": "fossgis2027-107846-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         },
+         {
+          "name": "Kim Beispiel"
+         },
+         {
+          "name": "Luca Beispiel-Muster"
+         },
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107852,
+        "date": "2027-03-12T14:55:00+01:00",
+        "start": "14:55",
+        "duration": "00:20",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Vortrag",
+        "do_not_record": false,
+        "title": "Probekacheln 183 leicht gemacht im Koordinatenreferenzsystem neu gedacht für alle",
+        "slug": "fossgis2027-107852-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         },
+         {
+          "name": "Sascha Musterfeld"
+         },
+         {
+          "name": "Toni Beispielhaus"
+         }
+        ]
+       }
+      ],
+      "Comm1 (audiMAX SR 1)": [
+       {
+        "id": 107609,
+        "date": "2027-03-12T09:35:00+01:00",
+        "start": "09:35",
+        "duration": "01:00",
+        "track": "OpenStreetMap",
+        "type": "Community-Session",
+        "do_not_record": true,
+        "title": "Demolayer 184",
+        "slug": "fossgis2027-107609-beispiel",
+        "persons": [
+         {
+          "name": "Kim Beispiel"
+         },
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 107995,
+        "date": "2027-03-12T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "01:00",
+        "track": null,
+        "type": "Community-Session",
+        "do_not_record": true,
+        "title": "Übungskoordinaten 185 neu gedacht",
+        "slug": "fossgis2027-107995-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       }
+      ],
+      "Comm2 (audiMAX SR 2)": [
+       {
+        "id": 107981,
+        "date": "2027-03-12T09:35:00+01:00",
+        "start": "09:35",
+        "duration": "01:00",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Community-Session",
+        "do_not_record": true,
+        "title": "Platzhalterdienste 186 für alle",
+        "slug": "fossgis2027-107981-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       },
+       {
+        "id": 108286,
+        "date": "2027-03-12T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "01:00",
+        "track": "Neuigkeiten und Interessantes aus den Open-Source-Projekten",
+        "type": "Community-Session",
+        "do_not_record": true,
+        "title": "Musterstadtmodelle 187 für alle",
+        "slug": "fossgis2027-108286-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       }
+      ],
+      "Comm3 (audiMAX SR 3)": [
+       {
+        "id": 107411,
+        "date": "2027-03-12T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "00:45",
+        "track": "Daten, Datenbanken und Datenprozessierung",
+        "type": "Community-Session",
+        "do_not_record": true,
+        "title": "Beispielrouten 188 im Alltag ohne Umwege in der Praxis",
+        "slug": "fossgis2027-107411-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         }
+        ]
+       }
+      ],
+      "WS1 (Math. SR A)": [
+       {
+        "id": 108207,
+        "date": "2027-03-12T09:00:00+01:00",
+        "start": "09:00",
+        "duration": "01:30",
+        "track": "Daten, Datenbanken und Datenprozessierung",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Testhöhenmodelle 189 ohne Umwege und ihre Tücken in der Praxis aus erster Hand",
+        "slug": "fossgis2027-108207-beispiel",
+        "persons": [
+         {
+          "name": "Alex Muster"
+         }
+        ]
+       },
+       {
+        "id": 106954,
+        "date": "2027-03-12T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "01:30",
+        "track": "Daten, Datenbanken und Datenprozessierung",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Musterkarten 190 und ihre Tücken in der Praxis mit freier Software leicht gemacht",
+        "slug": "fossgis2027-106954-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       }
+      ],
+      "WS2 (Math. SR B)": [
+       {
+        "id": 108364,
+        "date": "2027-03-12T09:00:00+01:00",
+        "start": "09:00",
+        "duration": "01:30",
+        "track": "Routing und Mobilität",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Beispieldaten 191 in der Praxis mit freier Software aus erster Hand auf dem Prüfstand",
+        "slug": "fossgis2027-108364-beispiel",
+        "persons": [
+         {
+          "name": "Conny Vorlage"
+         },
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 106948,
+        "date": "2027-03-12T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "01:30",
+        "track": "Daten, Datenbanken und Datenprozessierung",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Testgeometrien 192",
+        "slug": "fossgis2027-106948-beispiel",
+        "persons": [
+         {
+          "name": "Charlie Vorlage"
+         },
+         {
+          "name": "Alex Muster"
+         },
+         {
+          "name": "Luca Beispiel-Muster"
+         }
+        ]
+       }
+      ],
+      "WS3 (Math. SR C)": [
+       {
+        "id": 108015,
+        "date": "2027-03-12T09:00:00+01:00",
+        "start": "09:00",
+        "duration": "01:30",
+        "track": "Rasterdaten und Fernerkundung",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Probekacheln 193 aus erster Hand – ein Erfahrungsbericht leicht gemacht",
+        "slug": "fossgis2027-108015-beispiel",
+        "persons": [
+         {
+          "name": "Sascha Musterfeld"
+         },
+         {
+          "name": "Kim Beispiel"
+         }
+        ]
+       },
+       {
+        "id": 107862,
+        "date": "2027-03-12T11:10:00+01:00",
+        "start": "11:10",
+        "duration": "01:30",
+        "track": "Kartographie und Visualisierung",
+        "type": "Workshop (Präsenz)",
+        "do_not_record": true,
+        "title": "Demolayer 194 – ein Erfahrungsbericht auf dem Prüfstand",
+        "slug": "fossgis2027-107862-beispiel",
+        "persons": [
+         {
+          "name": "Jona Musterfeld-Probe"
+         },
+         {
+          "name": "Conny Vorlage"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "index": 5,
+     "date": "2027-03-13",
+     "rooms": {
+      "Opening OSM (Math. HS 0.205)": [
+       {
+        "id": 110598,
+        "date": "2027-03-13T09:30:00+01:00",
+        "start": "09:30",
+        "duration": "01:00",
+        "track": "OpenStreetMap",
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Übungskoordinaten 195 zwischen Theorie und Anwendung",
+        "slug": "fossgis2027-110598-beispiel",
+        "persons": [
+         {
+          "name": "Mika Platzhalterin"
+         }
+        ]
+       },
+       {
+        "id": 110600,
+        "date": "2027-03-13T16:00:00+01:00",
+        "start": "16:00",
+        "duration": "00:30",
+        "track": "OpenStreetMap",
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Platzhalterdienste 196 auf dem Prüfstand leicht gemacht",
+        "slug": "fossgis2027-110600-beispiel",
+        "persons": [
+         {
+          "name": "Sascha Musterfeld"
+         }
+        ]
+       }
+      ],
+      "OSM1 (Math. SR A)": [
+       {
+        "id": 110601,
+        "date": "2027-03-13T10:30:00+01:00",
+        "start": "10:30",
+        "duration": "01:00",
+        "track": "OpenStreetMap",
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Musterstadtmodelle 197 leicht gemacht",
+        "slug": "fossgis2027-110601-beispiel",
+        "persons": []
+       },
+       {
+        "id": 110605,
+        "date": "2027-03-13T11:30:00+01:00",
+        "start": "11:30",
+        "duration": "01:00",
+        "track": "OpenStreetMap",
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Beispielrouten 198 leicht gemacht",
+        "slug": "fossgis2027-110605-beispiel",
+        "persons": []
+       },
+       {
+        "id": 110609,
+        "date": "2027-03-13T13:30:00+01:00",
+        "start": "13:30",
+        "duration": "01:00",
+        "track": "OpenStreetMap",
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Testhöhenmodelle 199 leicht gemacht",
+        "slug": "fossgis2027-110609-beispiel",
+        "persons": []
+       },
+       {
+        "id": 110612,
+        "date": "2027-03-13T14:30:00+01:00",
+        "start": "14:30",
+        "duration": "01:00",
+        "track": "OpenStreetMap",
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Musterkarten 200 leicht gemacht",
+        "slug": "fossgis2027-110612-beispiel",
+        "persons": []
+       },
+       {
+        "id": 110615,
+        "date": "2027-03-13T15:30:00+01:00",
+        "start": "15:30",
+        "duration": "00:30",
+        "track": "OpenStreetMap",
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Beispieldaten 201 neu gedacht für alle",
+        "slug": "fossgis2027-110615-beispiel",
+        "persons": []
+       }
+      ],
+      "OSM2 (Math. SR B)": [
+       {
+        "id": 110602,
+        "date": "2027-03-13T10:30:00+01:00",
+        "start": "10:30",
+        "duration": "01:00",
+        "track": "OpenStreetMap",
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Testgeometrien 202 neu gedacht",
+        "slug": "fossgis2027-110602-beispiel",
+        "persons": []
+       },
+       {
+        "id": 110606,
+        "date": "2027-03-13T11:30:00+01:00",
+        "start": "11:30",
+        "duration": "01:00",
+        "track": "OpenStreetMap",
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Probekacheln 203 für alle im Alltag",
+        "slug": "fossgis2027-110606-beispiel",
+        "persons": []
+       },
+       {
+        "id": 110610,
+        "date": "2027-03-13T13:30:00+01:00",
+        "start": "13:30",
+        "duration": "01:00",
+        "track": "OpenStreetMap",
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Demolayer 204 für alle im Alltag",
+        "slug": "fossgis2027-110610-beispiel",
+        "persons": []
+       },
+       {
+        "id": 110613,
+        "date": "2027-03-13T14:30:00+01:00",
+        "start": "14:30",
+        "duration": "01:00",
+        "track": "OpenStreetMap",
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Übungskoordinaten 205 im Alltag",
+        "slug": "fossgis2027-110613-beispiel",
+        "persons": []
+       },
+       {
+        "id": 110616,
+        "date": "2027-03-13T15:30:00+01:00",
+        "start": "15:30",
+        "duration": "00:30",
+        "track": "OpenStreetMap",
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Platzhalterdienste 206 ohne Umwege",
+        "slug": "fossgis2027-110616-beispiel",
+        "persons": []
+       }
+      ],
+      "OSM3 (Math. SR C)": [
+       {
+        "id": 110603,
+        "date": "2027-03-13T10:30:00+01:00",
+        "start": "10:30",
+        "duration": "01:00",
+        "track": "OpenStreetMap",
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Musterstadtmodelle 207 in der Praxis",
+        "slug": "fossgis2027-110603-beispiel",
+        "persons": []
+       },
+       {
+        "id": 110607,
+        "date": "2027-03-13T11:30:00+01:00",
+        "start": "11:30",
+        "duration": "01:00",
+        "track": "OpenStreetMap",
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Beispielrouten 208 in der Praxis",
+        "slug": "fossgis2027-110607-beispiel",
+        "persons": []
+       },
+       {
+        "id": 110611,
+        "date": "2027-03-13T13:30:00+01:00",
+        "start": "13:30",
+        "duration": "01:00",
+        "track": "OpenStreetMap",
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Testhöhenmodelle 209 aus erster Hand",
+        "slug": "fossgis2027-110611-beispiel",
+        "persons": []
+       },
+       {
+        "id": 110614,
+        "date": "2027-03-13T14:30:00+01:00",
+        "start": "14:30",
+        "duration": "01:00",
+        "track": "OpenStreetMap",
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Musterkarten 210 aus erster Hand",
+        "slug": "fossgis2027-110614-beispiel",
+        "persons": []
+       },
+       {
+        "id": 110617,
+        "date": "2027-03-13T15:30:00+01:00",
+        "start": "15:30",
+        "duration": "00:30",
+        "track": "OpenStreetMap",
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Beispieldaten 211 – ein Erfahrungsbericht",
+        "slug": "fossgis2027-110617-beispiel",
+        "persons": []
+       }
+      ],
+      "Community Sprint": [
+       {
+        "id": 110619,
+        "date": "2027-03-13T10:30:00+01:00",
+        "start": "10:30",
+        "duration": "02:00",
+        "track": null,
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Testgeometrien 212 neu gedacht",
+        "slug": "fossgis2027-110619-beispiel",
+        "persons": []
+       },
+       {
+        "id": 110620,
+        "date": "2027-03-13T13:30:00+01:00",
+        "start": "13:30",
+        "duration": "02:30",
+        "track": null,
+        "type": "Sonstiges",
+        "do_not_record": true,
+        "title": "Probekacheln 213 leicht gemacht",
+        "slug": "fossgis2027-110620-beispiel",
+        "persons": []
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
