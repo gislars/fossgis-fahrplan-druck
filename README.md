@@ -1,4 +1,4 @@
-![Example Screenshot of the Fahrplan View](doc/example_screenshot_fossgis2026.png)
+![Fahrplan der FOSSGIS-Konferenz 2027 im Stil eines gelben Abfahrtsplans](doc/example_screenshot_fossgis2027.png)
 
 # fossgis-fahrplan-druck
 

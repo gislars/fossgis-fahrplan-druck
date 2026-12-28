@@ -694,15 +694,10 @@ body:not(.mobile-columns) .time-range-group > .time-range {
 }
 
 .departure-row.break-row .time {
-    /* Dezente Schraffur, nur links in der Zeit-Zelle. */
-    background-color: rgba(0, 0, 0, 0.035);
-    background-image: repeating-linear-gradient(
-        135deg,
-        rgba(0, 0, 0, 0.14) 0px,
-        rgba(0, 0, 0, 0.14) 2px,
-        rgba(0, 0, 0, 0) 2px,
-        rgba(0, 0, 0, 0) 6px
-    );
+    /* Dezente Schraffur, nur links in der Zeit-Zelle. Bewusst ein einzelnes SVG ohne
+       Wiederholung: Verläufe und Kacheln rastert Chromium im PDF grob. Die Streifen sind
+       die Striche einer sehr breiten, gestrichelten Diagonale. */
+    background: rgba(0, 0, 0, 0.035) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cpath d='M0 0L400 400' stroke='%23000' stroke-opacity='.14' stroke-width='1200' stroke-dasharray='2 4'/%3E%3C/svg%3E") no-repeat;
     border-left: 3px solid rgba(0, 0, 0, 0.35);
 }
 
