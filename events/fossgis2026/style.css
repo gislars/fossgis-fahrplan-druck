@@ -78,13 +78,17 @@
   /*
    * Im PDF/Druck sollen Unterstreichungen komplett weg.
    * Firefox kann Links im Print-Rendering sonst trotzdem optisch unterstreichen,
-   * daher global fuer alle Text-Decorations.
+   * daher global fuer alle Text-Decorations. border-bottom nur bei Links,
+   * sonst verschwinden die Trennlinien zwischen den Fahrplanzeilen.
    */
   * {
     text-decoration: none !important;
     text-decoration-line: none !important;
-    border-bottom: 0 !important;
     outline: none !important;
+  }
+  a,
+  a * {
+    border-bottom: 0 !important;
   }
 
   /* Firefox-spezifisch: Hyperlink-Dekorationen fuer Print abstellen. */
