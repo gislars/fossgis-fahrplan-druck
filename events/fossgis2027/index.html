@@ -177,7 +177,6 @@
           selectedDay: 1,
         };
         let columnsRaw = "4";
-        let usedViewportFallback = false;
 
         const refreshUrlState = () => {
           const params = new URLSearchParams(location.search);
@@ -191,12 +190,13 @@
           urlState.selectedDay = parseInt(urlState.onlyDayParam ?? "1", 10);
           columnsRaw = params.get("columns");
           if (columnsRaw == null) {
-            columnsRaw = window.matchMedia("(max-width: 768px)").matches
+            // Zweiter Teil: Handys im Querformat sind oft breiter als 768px
+            columnsRaw = window.matchMedia(
+              "(max-width: 768px), (pointer: coarse) and (max-height: 500px)",
+            ).matches
               ? "mobile"
               : "4";
           }
-          usedViewportFallback =
-            params.get("columns") === null && columnsRaw === "mobile";
         };
         refreshUrlState();
 
@@ -223,12 +223,6 @@
           isMobileColumns ? "100%" : "841mm",
         );
         document.body.classList.toggle("mobile-columns", isMobileColumns);
-
-        if (usedViewportFallback) {
-          const url = new URL(location.href);
-          url.searchParams.set("columns", "mobile");
-          history.replaceState(null, "", url.toString());
-        }
 
         // Optional: gelben Hintergrund (RAL 1003) ausschalten
         if (urlState.tintedBackgroundParam === "false") {
@@ -630,9 +624,11 @@
           }
           if (urlState.onlyRoomParam) {
             const targetRoom = urlState.onlyRoomParam.toLowerCase();
-            const roomLower = roomName.toLowerCase();
-            if (roomLower !== targetRoom && !roomLower.includes(targetRoom))
-              return false;
+            // Kürzel aus der Legende exakt, sonst Teil des Raumnamens
+            const matches = knownRoomAbbrevs.has(targetRoom)
+              ? abbreviateRoom(roomName).toLowerCase() === targetRoom
+              : roomName.toLowerCase().includes(targetRoom);
+            if (!matches) return false;
           }
           return true;
         };
@@ -659,15 +655,19 @@
 
         // IDs aller Programmpunkte (für Teilen-Links und Import)
         let knownTalkIds = new Set();
+        // Kürzel aller Räume mit Terminen, klein geschrieben (für only-room)
+        let knownRoomAbbrevs = new Set();
         const knownIdsOf = (idSet) =>
           idSet ? [...idSet].filter((id) => knownTalkIds.has(id)) : [];
 
         // Teilen-Link: Programmfilter weglassen, damit "Gesamt" beim Empfänger
-        // den vollständigen Fahrplan zeigt (Darstellung wie columns bleibt).
+        // den vollständigen Fahrplan zeigt. columns=mobile fällt ebenfalls weg, damit
+        // jedes Gerät seine passende Ansicht wählt; columns=<n> bleibt erhalten.
         const SHARE_DROP_PARAMS = ["only-day", "only-track", "only-room", "favorites"];
         const buildShareUrl = (ids) => {
           const u = new URL(location.href);
           SHARE_DROP_PARAMS.forEach((k) => u.searchParams.delete(k));
+          if (isMobileColumns) u.searchParams.delete("columns");
           u.hash = buildShareHashFromIds(ids);
           return u;
         };
@@ -1225,7 +1225,16 @@
             </div>`;
 
         const buildLegendFilterHtml = (data) => {
+          // Tracks ohne Termine weglassen, ihr Filter liefe ins Leere
+          const usedTrackCodes = new Set(
+            data.schedule.conference.days.flatMap((d) =>
+              Object.values(d.rooms || {})
+                .flat()
+                .map((t) => trackMap[t.track]),
+            ),
+          );
           const trackRowsHtml = trackLegendRows
+            .filter(([code]) => usedTrackCodes.has(code))
             .map(
               ([code, desc]) =>
                 `<tr><td><a href="${buildFilterToggleUrl("only-track", code)}">${escapeHtml(code)}</a></td><td>${escapeHtml(desc)}</td></tr>`,
@@ -1239,8 +1248,9 @@
           let roomList = (data.schedule.conference.rooms || []).filter((r) =>
             usedRoomNames.has(r.name),
           );
+          // Mensa nur als Hinweis: dort finden keine Termine statt, also kein Filter
           roomList = roomList.concat([
-            { name: "Mensa", description: "Mensa (Mittagspause)" },
+            { name: "Mensa", description: "Mensa (Mittagspause)", noFilter: true },
           ]);
           roomList.sort((a, b) => a.name.localeCompare(b.name));
           const roomRowsHtml = roomList
@@ -1252,7 +1262,10 @@
                 room.description,
               );
               const col2Html = escapeHtml(displayCol2);
-              return `<tr><td><a href="${buildFilterToggleUrl("only-room", paramValue)}">${escapeHtml(abbrev)}</a></td><td>${col2Html}</td></tr>`;
+              const col1Html = room.noFilter
+                ? escapeHtml(abbrev)
+                : `<a href="${buildFilterToggleUrl("only-room", paramValue)}">${escapeHtml(abbrev)}</a>`;
+              return `<tr><td>${col1Html}</td><td>${col2Html}</td></tr>`;
             })
             .join("");
           return { trackRowsHtml, roomRowsHtml };
@@ -1273,6 +1286,14 @@
                 .filter((id) => Number.isFinite(id)),
             ),
           );
+          knownRoomAbbrevs = new Set(
+            confDays.flatMap((d) =>
+              Object.entries(d.rooms || {})
+                .filter(([, talks]) => talks.length > 0)
+                .map(([name]) => abbreviateRoom(name).toLowerCase()),
+            ),
+          );
+          knownRoomAbbrevs.delete("*"); // Sammelkürzel für unbekannte Räume
 
           const dayIndices = confDays
             .map((d) => Number(d.index))
@@ -2018,7 +2039,10 @@
                 talksByDay.get(row.dayIndex).push(row);
               });
 
-              departureTableContent.innerHTML = "";
+              // Filterkombination ohne Treffer: Legende bleibt zum Umschalten stehen
+              departureTableContent.innerHTML = allTalks.length
+                ? ""
+                : '<div class="no-data" role="status">Auf dieser Verbindung verkehren derzeit keine Züge. Ein Klick auf den Titel setzt alle Filter zurück.</div>';
               [...talksByDay.keys()]
                 .sort((a, b) => a - b)
                 .forEach((dayIndex) => {
