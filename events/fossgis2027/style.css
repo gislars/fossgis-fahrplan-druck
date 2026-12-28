@@ -219,6 +219,11 @@ body.mobile-columns .schedule-mobile-sticky-head .schedule-mobile-only-station {
     margin-bottom: 0.85rem;
 }
 
+/* „Jetzt“ springt per scrollIntoView: Platz fuer Sticky-Kopf und Tagesband lassen */
+body.mobile-columns .departure-row {
+    scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--schedule-sticky-stack-offset, 120px) + 1.75rem);
+}
+
 /* Tages- und Zeitfenster-Baender: unter dem Haupt-Sticky kleben (nur columns=mobile / eine Spalte) */
 body.mobile-columns .day-group > .time-range,
 body.mobile-columns .time-range-group > .time-range {
@@ -1239,6 +1244,36 @@ body.tinted-background .clear-favorites-dialog .toolbar-btn:hover:not(:disabled)
     font-size: 14px;
 }
 
+.feed-notice {
+    border: 2px solid #000;
+    padding: 0.45rem 0.65rem;
+    margin-bottom: 0.45rem;
+    background: #fff;
+    font-size: 14px;
+}
+
+.feed-notice[hidden] {
+    display: none;
+}
+
+.feed-retry {
+    min-height: 2.75rem;
+    margin-top: 0.4rem;
+    padding: 0.35em 0.9em;
+    font: inherit;
+    font-style: normal;
+    font-weight: bold;
+    color: #000;
+    background: #fff;
+    border: 1px solid #000;
+    cursor: pointer;
+}
+
+.feed-retry:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
 .schedule-status-sr {
     position: absolute;
     width: 1px;
@@ -1264,6 +1299,8 @@ body.tinted-background .clear-favorites-dialog .toolbar-btn:hover:not(:disabled)
     .schedule-toolbar,
     .share-banner-region,
     .share-error-banner,
+    .feed-notice,
+    .feed-retry,
     .schedule-status-sr,
     .share-url-warn,
     .clear-favorites-dialog,

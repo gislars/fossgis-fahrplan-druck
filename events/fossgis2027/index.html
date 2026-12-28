@@ -77,6 +77,7 @@
       </div>
 
       <div id="schedule-banners-root"></div>
+      <div id="schedule-feed-notice" class="feed-notice" role="status" hidden></div>
       <div
         id="schedule-status-root"
         role="status"
@@ -163,11 +164,6 @@
         let totalDays = 0;
         let headerDateRange = "";
         let stationName = "";
-
-        const today = new Date();
-        // for testing: set date to event date, hint: month are 0 based in JavaScript
-        // today = new Date(2027, 2, 9);
-        today.setHours(0, 0, 0, 0);
 
         // URL state (search params; refreshed by applyUrlState / navigation)
         let urlState = {
@@ -377,6 +373,7 @@
         const toolbarRoot = document.getElementById("schedule-toolbar-root");
         const bannersRoot = document.getElementById("schedule-banners-root");
         const statusRoot = document.getElementById("schedule-status-root");
+        const feedNoticeRoot = document.getElementById("schedule-feed-notice");
         if (
           !departureTable ||
           !departureTableContent ||
@@ -640,45 +637,28 @@
           return true;
         };
 
-        const showError = (msg) => {
-          departureTableContent.innerHTML = `<div class="no-data">${escapeHtml(msg)}</div>`;
+        const RETRY_BUTTON_HTML =
+          '<button type="button" class="toolbar-btn feed-retry">Erneut versuchen</button>';
+        const showError = (msg, { retry = false } = {}) => {
+          departureTableContent.innerHTML = `<div class="no-data" role="alert">${escapeHtml(msg)}${retry ? `<br>${RETRY_BUTTON_HTML}` : ""}</div>`;
         };
         departureTableContent.innerHTML =
           '<div class="loading">Zug wird bereitgestellt …</div>';
 
-        let data;
-        try {
-          const res = await fetch(scheduleUrl);
-          if (!res.ok) {
-            showError(
-              `Aufgrund einer Störung im Betriebsablauf konnten die Fahrplandaten nicht geladen werden (HTTP ${res.status}).`,
-            );
-            return;
-          }
-          data = await res.json();
-        } catch (e) {
-          showError(
-            "Aufgrund einer Störung im Betriebsablauf konnten die Fahrplandaten nicht geladen werden. Bitte Verbindung prüfen.",
-          );
-          return;
-        }
+        // Fahrplandaten: erst null, gesetzt durch setScheduleData()
+        let data = null;
+        let widgetData = null;
+        let conf = null;
+        let confDays = [];
+        let formattedVersion = "";
 
-        const conf = data?.schedule?.conference;
-        const confDays = conf?.days;
-        if (!conf || !Array.isArray(confDays) || confDays.length === 0) {
-          showError("Fahrplan liegt noch nicht vor: Die Fahrplandaten sind leer oder ungültig.");
-          return;
-        }
+        const hasConferenceDays = (schedule) => {
+          const days = schedule?.schedule?.conference?.days;
+          return Array.isArray(days) && days.length > 0;
+        };
 
         // IDs aller Programmpunkte (für Teilen-Links und Import)
-        const knownTalkIds = new Set(
-          confDays.flatMap((d) =>
-            Object.values(d.rooms || {})
-              .flat()
-              .map((t) => t.id)
-              .filter((id) => Number.isFinite(id)),
-          ),
-        );
+        let knownTalkIds = new Set();
         const knownIdsOf = (idSet) =>
           idSet ? [...idSet].filter((id) => knownTalkIds.has(id)) : [];
 
@@ -701,63 +681,6 @@
           return `${d}.${mo}.${y}`;
         };
 
-        const dayIndices = confDays
-          .map((d) => Number(d.index))
-          .filter((n) => Number.isFinite(n));
-        totalDays =
-          dayIndices.length > 0
-            ? Math.max(...dayIndices)
-            : confDays.length;
-
-        let startIso = conf.start;
-        let endIso = conf.end;
-        if (!startIso || !endIso) {
-          const sortedDates = confDays
-            .map((d) => d.date)
-            .filter(Boolean)
-            .sort();
-          if (sortedDates.length) {
-            startIso = sortedDates[0];
-            endIso = sortedDates[sortedDates.length - 1];
-          }
-        }
-        const startDe = formatDeDate(startIso);
-        const endDe = formatDeDate(endIso);
-        if (startDe && endDe) {
-          headerDateRange =
-            startDe === endDe ? startDe : `${startDe} – ${endDe}`;
-        }
-
-        stationName =
-          (typeof conf.title === "string" && conf.title.trim()) ||
-          (typeof conf.name === "string" && conf.name.trim()) ||
-          (typeof conf.acronym === "string" && conf.acronym.trim()) ||
-          "";
-
-        if (headerLeft && headerDateRange)
-          headerLeft.textContent = headerDateRange;
-        updateStationTitle(buildFilterLabelParts());
-
-        // Fetch widget JSON for breaks/pauses (URL: config.js widgetScheduleUrl)
-        let widgetData = null;
-        try {
-          const widgetRes = await fetch(widgetScheduleUrl.trim());
-          if (widgetRes.ok) {
-            widgetData = await widgetRes.json();
-          } else {
-            console.warn(
-              "Widget-JSON konnte nicht geladen werden (HTTP " +
-                widgetRes.status +
-                ")",
-            );
-          }
-        } catch (e) {
-          console.warn(
-            "Widget-JSON konnte nicht geladen werden, Pausen werden nicht angezeigt:",
-            e,
-          );
-        }
-
         const toMinutes = (hhmm) =>
           parseInt(hhmm.slice(0, 2), 10) * 60 + parseInt(hhmm.slice(-2), 10);
         const toHours = (mins) =>
@@ -768,47 +691,38 @@
           return isNaN(mins) ? 9999 : mins < 360 ? mins + 24 * 60 : mins;
         };
 
-        /** Slot-Start/Ende (ms, lokal) für Live-Balken und „Jetzt“-Scroll; nur in `columns=mobile` genutzt. */
+        /** Slot-Start/Ende (ms) für Live-Balken und „Jetzt“-Scroll; nur in `columns=mobile` genutzt. */
         const buildSlotDataAttrs = (row) => {
-          if (!row.dayDate || !row.start) return "";
+          // `date` enthält den UTC-Offset und gilt damit in jeder Browser-Zeitzone
+          const startMs = Date.parse(row.date);
           const durMin = toMinutes(row.duration);
-          const startMin = toMinutes(row.start);
-          if (!Number.isFinite(durMin) || !Number.isFinite(startMin)) return "";
-          const [y, m, d] = row.dayDate.split("-").map(Number);
-          if (!y || !m || !d) return "";
-          const startMs = new Date(
-            y,
-            m - 1,
-            d,
-            Math.floor(startMin / 60) % 24,
-            startMin % 60,
-            0,
-            0,
-          ).getTime();
+          if (!Number.isFinite(startMs) || !Number.isFinite(durMin)) return "";
           const endMs = startMs + durMin * 60000;
           return ` data-slot-start="${startMs}" data-slot-end="${endMs}"`;
         };
 
         // Zeitpunkte (z. B. Pausen aus dem Widget-JSON, in UTC) immer in der
         // Zeitzone der Konferenz umrechnen, nicht in der des Browsers.
-        const eventTimeZone = (() => {
-          const tz = conf.time_zone_name || "Europe/Berlin";
+        let eventDateTimeFormat = null;
+        const createEventDateTimeFormat = (timeZone) => {
+          const options = {
+            timeZone: timeZone || "Europe/Berlin",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23",
+          };
           try {
-            new Intl.DateTimeFormat("en-CA", { timeZone: tz });
-            return tz;
+            return new Intl.DateTimeFormat("en-CA", options);
           } catch (e) {
-            return "Europe/Berlin";
+            return new Intl.DateTimeFormat("en-CA", {
+              ...options,
+              timeZone: "Europe/Berlin",
+            });
           }
-        })();
-        const eventDateTimeFormat = new Intl.DateTimeFormat("en-CA", {
-          timeZone: eventTimeZone,
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-          hour: "2-digit",
-          minute: "2-digit",
-          hourCycle: "h23",
-        });
+        };
         const isoToEventParts = (isoString) => {
           const parts = Object.fromEntries(
             eventDateTimeFormat
@@ -820,6 +734,8 @@
             time: `${parts.hour}:${parts.minute}`,
           };
         };
+        /** Heutiges Datum am Konferenzort; bei jedem Rendern neu bestimmt. */
+        const currentEventDate = () => isoToEventParts(Date.now()).date;
         const isoToHHMM = (isoString) => {
           if (!isoString) return "";
           return isoToEventParts(isoString).time;
@@ -914,6 +830,7 @@
                   roomName: breakRoomName, // Generic room name for breaks
                   dayIndex: dayIndex,
                   dayDate: dayDate,
+                  date: talk.start,
                   isBreak: true,
                   breakTitle: title,
                 });
@@ -928,6 +845,7 @@
                     roomName: breakRoomName,
                     dayIndex: dayIndex,
                     dayDate: dayDate,
+                    date: talk.start,
                     isBreak: true,
                     breakTitle: title,
                   });
@@ -1072,17 +990,11 @@
 
           const roomAbbrev = abbreviateRoom(row.roomName);
           // Tag-Klassifikation für Video-Links: vergangen → Aufzeichnung, heute → Livestream, zukünftig → nur Icon
-          let isPastDay = false;
-          let isToday = false;
-          let isFutureDay = false;
-          if (row.dayDate) {
-            const [y, m, d] = row.dayDate.split("-").map(Number);
-            const talkDay = new Date(y, m - 1, d);
-            talkDay.setHours(0, 0, 0, 0);
-            if (talkDay.getTime() < today.getTime()) isPastDay = true;
-            else if (talkDay.getTime() === today.getTime()) isToday = true;
-            else isFutureDay = true;
-          }
+          // (YYYY-MM-DD in der Zeitzone der Konferenz, als Text vergleichbar)
+          const todayDate = renderedEventDate;
+          const isPastDay = !!row.dayDate && row.dayDate < todayDate;
+          const isToday = row.dayDate === todayDate;
+          const isFutureDay = !!row.dayDate && row.dayDate > todayDate;
           // Video-Icon: heute → Link Livestream (Raum-URL), vergangen → Link Aufzeichnung, zukünftig → nur Icon
           let recordingIcon = "";
           if (row.do_not_record === true) {
@@ -1346,9 +1258,60 @@
           return { trackRowsHtml, roomRowsHtml };
         };
 
-        const formattedVersion = formatVersion(
-          data.schedule.version || "unknown",
-        );
+        /** Übernimmt einen Feed-Stand und berechnet alles, was daraus abgeleitet ist. */
+        const setScheduleData = (newData) => {
+          data = newData;
+          conf = data.schedule.conference;
+          confDays = conf.days;
+          formattedVersion = formatVersion(data.schedule.version || "unknown");
+          eventDateTimeFormat = createEventDateTimeFormat(conf.time_zone_name);
+          knownTalkIds = new Set(
+            confDays.flatMap((d) =>
+              Object.values(d.rooms || {})
+                .flat()
+                .map((t) => t.id)
+                .filter((id) => Number.isFinite(id)),
+            ),
+          );
+
+          const dayIndices = confDays
+            .map((d) => Number(d.index))
+            .filter((n) => Number.isFinite(n));
+          totalDays =
+            dayIndices.length > 0
+              ? Math.max(...dayIndices)
+              : confDays.length;
+
+          headerDateRange = "";
+          let startIso = conf.start;
+          let endIso = conf.end;
+          if (!startIso || !endIso) {
+            const sortedDates = confDays
+              .map((d) => d.date)
+              .filter(Boolean)
+              .sort();
+            if (sortedDates.length) {
+              startIso = sortedDates[0];
+              endIso = sortedDates[sortedDates.length - 1];
+            }
+          }
+          const startDe = formatDeDate(startIso);
+          const endDe = formatDeDate(endIso);
+          if (startDe && endDe) {
+            headerDateRange =
+              startDe === endDe ? startDe : `${startDe} – ${endDe}`;
+          }
+
+          stationName =
+            (typeof conf.title === "string" && conf.title.trim()) ||
+            (typeof conf.name === "string" && conf.name.trim()) ||
+            (typeof conf.acronym === "string" && conf.acronym.trim()) ||
+            "";
+
+          if (headerLeft && headerDateRange)
+            headerLeft.textContent = headerDateRange;
+          updateStationTitle(buildFilterLabelParts());
+        };
 
         const collectAndSortTalks = (
           days,
@@ -1823,12 +1786,14 @@
           ];
           if (!rows.length) return;
           const now = Date.now();
-          let target = rows.find((r) => {
+          // Von allen laufenden Terminen den zuletzt begonnenen, sonst landet man
+          // bei langen Workshops weit vor der aktuellen Uhrzeit.
+          let target = null;
+          rows.forEach((r) => {
             const s = Number(r.dataset.slotStart);
             const e = Number(r.dataset.slotEnd);
-            return (
-              Number.isFinite(s) && Number.isFinite(e) && now >= s && now < e
-            );
+            if (!(now >= s && now < e)) return;
+            if (!target || s > Number(target.dataset.slotStart)) target = r;
           });
           if (!target) {
             target = rows.find((r) => Number(r.dataset.slotStart) > now);
@@ -1908,8 +1873,12 @@
           restartMobileJetztInterval();
         };
 
-        const applyUrlState = (opts = {}) => {
-          const forPrint = opts.forPrint === true;
+        let isPrinting = false;
+        let renderedEventDate = "";
+        const applyUrlState = () => {
+          if (!data) return; // Feed noch nicht geladen
+          const forPrint = isPrinting;
+          renderedEventDate = currentEventDate();
           const favFocusTalkId = pendingFocusFavTalkId;
           pendingFocusFavTalkId = null;
           try {
@@ -2268,10 +2237,12 @@
         window.addEventListener("popstate", () => applyUrlState());
 
         window.addEventListener("beforeprint", () => {
-          applyUrlState({ forPrint: true });
+          isPrinting = true;
+          applyUrlState();
         });
         window.addEventListener("afterprint", () => {
-          applyUrlState({ forPrint: false });
+          isPrinting = false;
+          applyUrlState();
         });
 
         const performClearAllFavorites = () => {
@@ -2311,7 +2282,317 @@
           });
         }
 
-        applyUrlState();
+        // Feeds laden: gespeicherten Stand sofort zeigen, im Hintergrund aktualisieren.
+        // Die Pausen (Widget-JSON) dürfen den Fahrplan nie aufhalten.
+        const FEED_CACHE_KEY = `fossgis-fahrplan-feed:${EVENT_ID}`;
+        const FEED_STALL_MS = 12000;
+        const FEED_ATTEMPTS = 2;
+        const FEED_RETRY_DELAY_MS = 1500;
+        const FEED_SLOW_HINT_MS = 6000;
+        const FEED_REFRESH_MS = 15 * 60 * 1000;
+        const STALE_CHECK_MS = 60 * 1000;
+
+        const pick = (obj, keys) =>
+          Object.fromEntries(
+            keys.filter((k) => obj?.[k] !== undefined).map((k) => [k, obj[k]]),
+          );
+
+        /** Nur die angezeigten Felder behalten; der volle Feed passt kaum in localStorage. */
+        const slimSchedule = (full) => {
+          const c = full.schedule.conference;
+          return {
+            schedule: {
+              version: full.schedule.version,
+              conference: {
+                ...pick(c, ["title", "name", "acronym", "start", "end", "time_zone_name"]),
+                rooms: (c.rooms || []).map((r) => pick(r, ["name", "description"])),
+                days: c.days.map((d) => ({
+                  ...pick(d, ["index", "date"]),
+                  rooms: Object.fromEntries(
+                    Object.entries(d.rooms || {}).map(([room, talks]) => [
+                      room,
+                      talks.map((t) => ({
+                        ...pick(t, ["id", "date", "start", "duration", "title", "track", "type", "slug", "do_not_record"]),
+                        persons: (t.persons || []).map((p) => pick(p, ["name"])),
+                      })),
+                    ]),
+                  ),
+                })),
+              },
+            },
+          };
+        };
+        const slimWidget = (full) => ({
+          talks: full.talks
+            .filter((t) => t.slot_type === "break")
+            .map((t) => pick(t, ["id", "slot_type", "title", "start", "end"])),
+        });
+
+        const readFeedCache = () => {
+          try {
+            const cache = JSON.parse(localStorage.getItem(FEED_CACHE_KEY));
+            return cache?.v === 1 && hasConferenceDays(cache.schedule)
+              ? cache
+              : null;
+          } catch {
+            return null;
+          }
+        };
+        const writeFeedCache = (cache) => {
+          try {
+            localStorage.setItem(
+              FEED_CACHE_KEY,
+              JSON.stringify({ v: 1, ...cache }),
+            );
+          } catch (e) {
+            console.warn("Fahrplan konnte nicht zwischengespeichert werden:", e);
+          }
+        };
+
+        /**
+         * Bricht nur ab, wenn FEED_STALL_MS lang nichts ankommt. Eine feste
+         * Gesamtdauer würde langsame, aber funktionierende Verbindungen treffen.
+         */
+        const fetchJsonOnce = async (url) => {
+          const controller = new AbortController();
+          let timer = null;
+          const resetTimer = () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => controller.abort(), FEED_STALL_MS);
+          };
+          resetTimer();
+          try {
+            const res = await fetch(url, { signal: controller.signal });
+            if (!res.ok) {
+              const err = new Error(`HTTP ${res.status}`);
+              err.httpStatus = res.status;
+              throw err;
+            }
+            const reader = res.body.getReader();
+            const decoder = new TextDecoder();
+            let text = "";
+            for (;;) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              resetTimer();
+              text += decoder.decode(value, { stream: true });
+            }
+            return JSON.parse(text + decoder.decode());
+          } finally {
+            clearTimeout(timer);
+          }
+        };
+        const fetchJson = async (url) => {
+          for (let attempt = 1; ; attempt++) {
+            try {
+              return await fetchJsonOnce(url);
+            } catch (e) {
+              const permanent = e.httpStatus >= 400 && e.httpStatus < 500;
+              if (permanent || attempt >= FEED_ATTEMPTS) throw e;
+              await new Promise((r) => setTimeout(r, FEED_RETRY_DELAY_MS));
+            }
+          }
+        };
+
+        /** Neu rendern, ohne dass Leseposition, Fokus oder offene Legende verloren gehen. */
+        const rerenderKeepingPosition = () => {
+          const rowKey = (row) =>
+            row.querySelector(".fav-toggle")?.dataset.talkId;
+          const anchor = [
+            ...departureTableContent.querySelectorAll(".departure-row"),
+          ].find((r) => rowKey(r) && r.getBoundingClientRect().bottom > 0);
+          const anchorKey = anchor && rowKey(anchor);
+          const anchorTop = anchor?.getBoundingClientRect().top;
+          const legendOpen = !!departureTableContent.querySelector(
+            ".legend-wrapper.legend-expanded",
+          );
+          const focused = document.activeElement;
+          const focusedTalkId = Number(focused?.dataset?.talkId);
+          if (focused?.dataset?.talkId && Number.isFinite(focusedTalkId))
+            pendingFocusFavTalkId = focusedTalkId;
+          const focusedId = focused?.id;
+
+          applyUrlState();
+
+          if (legendOpen) {
+            departureTableContent
+              .querySelector(".legend-wrapper")
+              ?.classList.add("legend-expanded");
+          }
+          if (focusedId && !document.contains(focused))
+            document.getElementById(focusedId)?.focus({ preventScroll: true });
+          if (anchorKey && window.scrollY > 0) {
+            const row = departureTableContent
+              .querySelector(`.fav-toggle[data-talk-id="${CSS.escape(anchorKey)}"]`)
+              ?.closest(".departure-row");
+            if (row)
+              window.scrollBy({
+                top: row.getBoundingClientRect().top - anchorTop,
+                behavior: "instant",
+              });
+          }
+        };
+
+        const showFeedNotice = (msg) => {
+          feedNoticeRoot.hidden = !msg;
+          feedNoticeRoot.innerHTML = msg
+            ? `<span>${escapeHtml(msg)}</span> ${RETRY_BUTTON_HTML}`
+            : "";
+        };
+
+        let feedSavedAt = null;
+        let feedLoading = false;
+        let feedFailed = false;
+        let lastFeedLoadAt = 0;
+
+        const loadFeeds = async () => {
+          if (feedLoading) return;
+          feedLoading = true;
+          feedFailed = false;
+          lastFeedLoadAt = Date.now();
+          const retryBtn = feedNoticeRoot.querySelector(".feed-retry");
+          if (retryBtn) {
+            retryBtn.disabled = true;
+            retryBtn.textContent = "Wird geladen …";
+          }
+          if (!data)
+            departureTableContent.innerHTML =
+              '<div class="loading" role="status">Zug wird bereitgestellt …</div>';
+          const slowHintTimer = setTimeout(() => {
+            const loadingEl = departureTableContent.querySelector(".loading");
+            if (loadingEl)
+              loadingEl.textContent =
+                "Zug hat Verspätung: Der Fahrplan lädt noch, die Verbindung ist langsam …";
+          }, FEED_SLOW_HINT_MS);
+
+          const update = (apply) => {
+            const before = JSON.stringify([data, widgetData]);
+            apply();
+            if (data && JSON.stringify([data, widgetData]) !== before)
+              rerenderKeepingPosition();
+          };
+
+          const loadSchedule = async () => {
+            const full = await fetchJson(scheduleUrl);
+            if (!hasConferenceDays(full)) {
+              const err = new Error("Keine Konferenztage im Feed");
+              err.emptySchedule = true;
+              throw err;
+            }
+            const slim = slimSchedule(full);
+            feedSavedAt = Date.now();
+            update(() => setScheduleData(slim));
+          };
+          const loadBreaks = async () => {
+            const full = await fetchJson(widgetScheduleUrl.trim());
+            const slim = slimWidget(full);
+            update(() => {
+              widgetData = slim;
+            });
+          };
+          const saveCache = () => {
+            if (data && feedSavedAt)
+              writeFeedCache({
+                savedAt: feedSavedAt,
+                schedule: data,
+                widget: widgetData,
+              });
+          };
+
+          // Fahrplan und Pausen unabhängig voneinander, jeder Erfolg wird gesichert
+          const [scheduleResult, breaksResult] = await Promise.allSettled([
+            loadSchedule().then(saveCache),
+            loadBreaks().then(saveCache),
+          ]);
+          clearTimeout(slowHintTimer);
+          feedLoading = false;
+
+          if (scheduleResult.status === "rejected") {
+            const err = scheduleResult.reason;
+            console.warn("Fahrplan konnte nicht geladen werden:", err);
+            feedFailed = true;
+            if (data) {
+              const savedAt = new Date(feedSavedAt).toLocaleString("de-DE", {
+                dateStyle: "short",
+                timeStyle: "short",
+              });
+              showFeedNotice(
+                `Keine aktuellen Fahrplandaten. Du siehst den gespeicherten Stand vom ${savedAt} Uhr.`,
+              );
+            } else if (err.emptySchedule) {
+              showError(
+                "Fahrplan liegt noch nicht vor: Die Fahrplandaten sind leer oder ungültig.",
+                { retry: true },
+              );
+            } else {
+              showError(
+                err.httpStatus
+                  ? `Aufgrund einer Störung im Betriebsablauf konnten die Fahrplandaten nicht geladen werden (HTTP ${err.httpStatus}).`
+                  : "Aufgrund einer Störung im Betriebsablauf konnten die Fahrplandaten nicht geladen werden. Bitte Verbindung prüfen.",
+                { retry: true },
+              );
+            }
+          } else if (breaksResult.status === "rejected") {
+            console.warn(
+              "Pausen konnten nicht geladen werden:",
+              breaksResult.reason,
+            );
+            feedFailed = true;
+            showFeedNotice(
+              widgetData
+                ? "Die Pausenzeiten konnten nicht aktualisiert werden."
+                : "Die Pausen konnten nicht geladen werden und fehlen im Fahrplan.",
+            );
+          } else {
+            showFeedNotice("");
+          }
+        };
+
+        document.addEventListener("click", (e) => {
+          if (e.target.closest(".feed-retry")) loadFeeds();
+        });
+        window.addEventListener("online", () => {
+          if (feedFailed) loadFeeds();
+        });
+
+        // Lange offene Tabs: Tageswechsel (Video-Links) und Programmänderungen nachziehen
+        const refreshIfStale = () => {
+          if (document.visibilityState !== "visible" || isPrinting) return;
+          if (data && currentEventDate() !== renderedEventDate)
+            rerenderKeepingPosition();
+          if (Date.now() - lastFeedLoadAt >= FEED_REFRESH_MS) loadFeeds();
+        };
+        document.addEventListener("visibilitychange", refreshIfStale);
+        window.setInterval(refreshIfStale, STALE_CHECK_MS);
+
+        const cachedFeed = readFeedCache();
+        if (cachedFeed) {
+          try {
+            widgetData = cachedFeed.widget || null;
+            setScheduleData(cachedFeed.schedule);
+            feedSavedAt = cachedFeed.savedAt;
+            applyUrlState();
+          } catch (e) {
+            console.warn("Gespeicherter Fahrplan ist unbrauchbar:", e);
+            data = null;
+            widgetData = null;
+            feedSavedAt = null;
+          }
+        }
+        loadFeeds();
+
+        // Seite für den Offline-Aufruf vorhalten (sw.js); erst nach dem Laden,
+        // damit es nicht mit dem Fahrplan um Bandbreite konkurriert.
+        if ("serviceWorker" in navigator) {
+          const registerServiceWorker = () =>
+            navigator.serviceWorker
+              .register("sw.js", { updateViaCache: "none" })
+              .catch((e) =>
+                console.warn("Offline-Kopie ist nicht verfügbar:", e),
+              );
+          if (document.readyState === "complete") registerServiceWorker();
+          else window.addEventListener("load", registerServiceWorker);
+        }
       })();
     </script>
   </body>
