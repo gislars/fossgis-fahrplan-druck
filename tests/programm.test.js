@@ -38,7 +38,7 @@ test("Tagesansicht zeigt auch Termine vor dem ersten Zeitblock", async () => {
   assert.match(await page.evaluate('document.querySelector(".departure-row").textContent'), /07:30/);
 });
 
-test("Jeder Filter der Legende zeigt genau seine Termine", async () => {
+test("Jeder Filter zeigt genau seine Termine und die passende Legende", async () => {
   const page = await env.page();
   await page.open(env.url());
   const links = await page.evaluate(
@@ -55,6 +55,19 @@ test("Jeder Filter der Legende zeigt genau seine Termine", async () => {
     assert.ok(expected > 0, `${link} führt ins Leere`);
     await page.open(env.url(`?${link}`));
     assert.equal(await page.evaluate(ROWS), expected, link);
+
+    // Die Legende nennt genau die Tracks und Räume, die noch zu sehen sind
+    const { legend, rows } = await page.evaluate(`(() => {
+      const codes = (list) => [...new Set(list)].sort().join(" ");
+      return {
+        legend: codes([...document.querySelectorAll(".legend-table a")]
+          .filter((a) => a.getClientRects().length).map((a) => a.textContent)),
+        rows: codes([...document.querySelectorAll(".departure-row")].flatMap((r) =>
+          [r.querySelector(".train-prefix").textContent, r.querySelector(".row-number").dataset.room])
+          .filter((code) => [...document.querySelectorAll(".legend-table a")].some((a) => a.textContent === code))),
+      };
+    })()`);
+    assert.equal(legend, rows, `Legende bei ${link}`);
   }
 });
 

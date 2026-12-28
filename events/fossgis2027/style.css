@@ -587,11 +587,12 @@ body:not(.mobile-columns) .time-range-group > .time-range {
     text-decoration: underline;
 }
 
-/* Kompakte Ansicht (Favoriten/Teilen): Legende in eigener Spalte, nur verwendete Einträge */
+/* Kompakte Ansicht (Favoriten/Teilen): Legende in eigener Spalte */
 body.compact-view:not(.mobile-columns) .legend-wrapper {
     break-before: column;
 }
 
+/* Bei jedem Filter: nur verwendete Einträge */
 .legend-wrapper:not(.legend-show-all) .legend-unused,
 .legend-wrapper:not(.legend-show-all) .legend-group-unused {
     display: none;

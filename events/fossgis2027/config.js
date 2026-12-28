@@ -3,7 +3,7 @@
  * (Track-Kürzel, Pretalx-URL, Zeitfenster, Pausen-Texte, Akzent-Räume,
  * Livestreams, Raum-Kürzel). Wird von index.html vor dem Hauptskript geladen.
  *
- * Tracks und Räume abgeglichen mit Pretalx-Programm Version 0.3. Streaming-URLs
+ * Tracks und Räume abgeglichen mit Pretalx-Programm Version 0.4. Streaming-URLs
  * für HS1–HS4 sind angenommen (Muster 2026), HS5 und Comm-Räume noch ohne Stream.
  */
 window.FossgisFahrplanEventConfig = {
@@ -83,6 +83,7 @@ window.FossgisFahrplanEventConfig = {
     WS1: "",
     WS2: "",
     WS3: "",
+    WS4: "",
     OSM1: "",
     OSM2: "",
     OSM3: "",
@@ -103,6 +104,7 @@ window.FossgisFahrplanEventConfig = {
     if (roomName.startsWith("WS1")) return "WS1";
     if (roomName.startsWith("WS2")) return "WS2";
     if (roomName.startsWith("WS3")) return "WS3";
+    if (roomName.startsWith("WS4")) return "WS4";
     if (roomName.startsWith("OSM1")) return "OSM1";
     if (roomName.startsWith("OSM2")) return "OSM2";
     if (roomName.startsWith("OSM3")) return "OSM3";
