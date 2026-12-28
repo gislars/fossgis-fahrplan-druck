@@ -2159,7 +2159,8 @@
               let currentRows = null;
               dayTalks.forEach((row) => {
                 const rangeLabel = getTimeRangeLabel(row.start);
-                if (rangeLabel !== currentLabel) {
+                // Termine außerhalb der timeRanges haben kein Label (null)
+                if (!currentRows || rangeLabel !== currentLabel) {
                   currentLabel = rangeLabel;
                   currentRows = [];
                   slots.push({ label: rangeLabel, rows: currentRows });
