@@ -1089,7 +1089,7 @@
                     </button>
                 </div>
                 <div class="trains">
-                    <div class="train-number${trainClass}"><span class="train-prefix">${trackCode}</span>&#8239;<span class="train-num${longNumClass}">${escapeHtml(trainId)}</span></div>
+                    <div class="train-number${trainClass}"><span class="train-prefix">${trackCode}</span>&#8239;<span class="train-num${longNumClass}" aria-hidden="true">${escapeHtml(trainId)}</span></div>
                     ${recordingIcon}
                 </div>
                 <div class="route">
@@ -1129,7 +1129,7 @@
             <div class="departure-row break-row" role="listitem"${buildSlotDataAttrs(row)}>
                 <div class="time">${escapeHtml(row.start)}</div>
                 <div class="trains">
-                    <div class="train-number${trainClass}"><span class="train-prefix">${breakPrefix}</span>&#8239;<span class="train-num${longNumClass}">${escapeHtml(trainId)}</span></div>
+                    <div class="train-number${trainClass}"><span class="train-prefix">${breakPrefix}</span>&#8239;<span class="train-num${longNumClass}" aria-hidden="true">${escapeHtml(trainId)}</span></div>
                 </div>
                 <div class="route">
                     <span class="destination">${escapeHtml(row.title)}&#8239;${breakIcon}${cameraIcon}</span>
@@ -1874,7 +1874,7 @@
             mobileJetztBtnEl.textContent = "Jetzt";
             mobileJetztBtnEl.setAttribute(
               "aria-label",
-              "Zur aktuellen Zeit im Fahrplan springen",
+              "Jetzt: zur aktuellen Zeit im Fahrplan springen",
             );
             // In den mitlaufenden Kopf, damit der Knopf keine Termine verdeckt
             document
