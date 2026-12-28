@@ -32,6 +32,16 @@ Dieses Repository ist ein Fork für die FOSSGIS-Konferenz. Geplant ist, Änderun
 - **Offline (FOSSGIS 2027):** Der zuletzt geladene Fahrplan liegt im `localStorage`, die Seite selbst hält der Service Worker `sw.js` vor. Beides dient nur als Rückfall, wenn Netz oder Pretalx nicht antworten. Neue oder umbenannte Dateien (Schriften, Logo, QR-Code) müssen in der Liste `FILES` in `sw.js` stehen; fehlt dort eine Datei auf dem Server, wird die Offline-Kopie nicht angelegt. Zum Abschalten `sw.js` nicht löschen, sondern wie im Dateikopf beschrieben ersetzen.
 - Link-Unterstreichungen werden im Print per `no-link-underline=1` entfernt, Workaround für den Druck.
 
+### Tests (FOSSGIS 2027)
+
+Bei jedem Pull Request prüft GitHub den Fahrplan 2027 in Chrome: Programm, Filter, Druck auf A0/A1, Offline-Aufruf, Favoriten, „Jetzt“ und Screenreader-Struktur. Lokal braucht es nur Node.js ab Version 22 und Chrome oder Chromium:
+
+```bash
+node --test tests/*.test.js
+```
+
+Die Tests laufen immer mit Testdaten aus `tests/fixtures/`: Zeiten, Räume und Tracks stammen aus dem Programm, Vortragstitel und Namen sind erfunden. `tests/build_fixtures.js` erzeugt sie neu.
+
 ### Testdaten oder echtes Programm (FOSSGIS 2027)
 
 In `events/fossgis2027/config.js` legt `dataSource` fest, woher der Fahrplan seine Daten holt:
@@ -39,7 +49,7 @@ In `events/fossgis2027/config.js` legt `dataSource` fest, woher der Fahrplan sei
 - `"live"`: echtes Programm von Pretalx (`scheduleUrl`, `widgetScheduleUrl`)
 - `"dummy"`: Testdaten, im Fahrplan am Zusatz „(Testdaten)“ zu erkennen
 
-Zum Ansehen im Projektordner `python3 -m http.server` starten und <http://localhost:8000/events/fossgis2027/> öffnen; direkt als Datei geöffnet, lädt der Browser die Testdaten nicht. Auf `main` muss `"live"` stehen.
+Zum Ansehen im Projektordner `python3 -m http.server` starten und <http://localhost:8000/events/fossgis2027/> öffnen; direkt als Datei geöffnet, lädt der Browser die Testdaten nicht. Auf `main` muss `"live"` stehen, das prüfen auch die Tests.
 
 ## Quick use
 
