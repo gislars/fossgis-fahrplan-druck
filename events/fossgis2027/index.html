@@ -1136,7 +1136,8 @@
           const trainClass = redRoomsList.includes(roomAbbrev)
             ? " train-number-red"
             : "";
-          const trainId = row.id.toString().substring(0, 5);
+          // Letzte statt erste Stellen: Pretalx-IDs unterscheiden sich nur hinten
+          const trainId = row.id.toString().slice(-5);
           const longNumClass = trainId.length > 2 ? " train-num-long" : "";
           const roomNameDisplay = roomAbbrev.includes("*")
             ? ` <span class="room-name">* ${escapeHtml(row.roomName)}</span>`

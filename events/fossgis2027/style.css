@@ -59,13 +59,11 @@
     min-height: auto;
     height: auto;
     margin: 0 !important;
-    padding: 0 !important;
+    /* Rand als Padding, damit der Hintergrund bis an die Papierkante reicht */
+    padding: 10mm !important;
     overflow: visible;
     width: 100% !important;
     max-width: none !important;
-  }
-  body.mobile-columns {
-    padding: 0 !important;
   }
   .no-break { page-break-inside: avoid; }
   
@@ -108,6 +106,7 @@
 
 :root {
     --accent-color: #EE7F00; /* FOSSGIS Volltonfarbe HKS 6 K, R/G/B: 238/127/0 */
+    --accent-text-color: #A82A00; /* dunklerer Akzent für Text, lesbar auf Gelb und Weiß */
     --tinted-background-color: rgb(252, 209, 22); /* FOSSGIS-Hintergrund */
     --column-headers-bg-color: #d0d0d0cc;
     --cell-padding: 2px 3px;
@@ -579,7 +578,7 @@ body:not(.mobile-columns) .time-range-group > .time-range {
 }
 
 .legend-group:first-of-type .legend-table td:first-child {
-    color: var(--accent-color);
+    color: var(--accent-text-color);
 }
 
 .legend-table a {
@@ -832,7 +831,7 @@ a.no-video-icon:hover {
 }
 
 .train-number-red {
-    color: var(--accent-color);
+    color: var(--accent-text-color);
 }
 
 .bike-icon {

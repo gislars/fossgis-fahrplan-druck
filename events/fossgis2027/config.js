@@ -35,12 +35,13 @@ window.FossgisFahrplanEventConfig = {
     undefined: "NAT",
   },
 
+  /** `end` ist die letzte enthaltene volle Stunde: end 11 reicht bis 11:59. */
   timeRanges: [
-    { start: 9, end: 11, label: "9.00 — 11.00" },
-    { start: 12, end: 13, label: "12.00 — 13.00" },
-    { start: 14, end: 15, label: "14.00 — 15.00" },
-    { start: 16, end: 18, label: "16.00 — 18.00" },
-    { start: 19, end: 20, label: "19.00 — 20.00" },
+    { start: 9, end: 11, label: "9.00 — 12.00" },
+    { start: 12, end: 13, label: "12.00 — 14.00" },
+    { start: 14, end: 15, label: "14.00 — 16.00" },
+    { start: 16, end: 18, label: "16.00 — 19.00" },
+    { start: 19, end: 20, label: "19.00 — 21.00" },
   ],
 
   breakRoomName: "Alle Räume",
