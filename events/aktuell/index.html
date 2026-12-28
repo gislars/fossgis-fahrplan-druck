@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Aktueller Fahrplan der FOSSGIS-Konferenz</title>
+    <script>
+      // Einmal im Jahr auf den Ordner des neuen Jahrgangs ändern
+      const currentEvent = "fossgis2027";
+      // Filter und geteilte Favoriten (? und #) bleiben erhalten
+      location.replace(`../${currentEvent}/${location.search}${location.hash}`);
+    </script>
+  </head>
+  <body>
+    <noscript>Für den Fahrplan bitte JavaScript aktivieren.</noscript>
+  </body>
+</html>
