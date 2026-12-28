@@ -10,15 +10,22 @@
 
   <body class="tinted-background">
     <noscript
-      >JavaScript is required to render the schedule. Please enable it and
-      reload.</noscript
+      >Der Fahrplan braucht JavaScript. Bitte einschalten und die Seite neu
+      laden.</noscript
     >
+    <!-- Sprungknöpfe statt Links: #… ist für Teilen-Links reserviert -->
+    <button type="button" class="skip-link" data-skip-to="departure-table">
+      Zum Programm springen
+    </button>
+    <button type="button" class="skip-link" data-skip-to="legend-toggle">
+      Zu Legende und Filtern springen
+    </button>
     <div class="schedule-container">
       <!-- Header -->
-      <div class="header">
+      <header class="header">
         <div class="header-left"></div>
         <div class="fg27-logo" role="img" aria-label="FOSSGIS e.V."></div>
-      </div>
+      </header>
 
       <!-- Titel/Name absichtlich doppelt: Desktop (.schedule-desktop-title) vs. Mobile (.title-departure-line + .schedule-mobile-sticky-head); Umschaltung per CSS (body.mobile-columns). -->
       <div class="schedule-desktop-title">
@@ -26,10 +33,10 @@
           <div class="title-left">
             <div class="title-label">
               <span class="title-label-bold">Abfahrt</span>
-              <span class="title-label-italic">Departure</span>
-              <span class="title-label-italic">Départ</span>
+              <span class="title-label-italic" lang="en">Departure</span>
+              <span class="title-label-italic" lang="fr">Départ</span>
             </div>
-            <div class="station-name"></div>
+            <div class="station-name" role="heading" aria-level="1"></div>
           </div>
         </div>
       </div>
@@ -37,22 +44,23 @@
       <div class="title-departure-line">
         <div class="title-label">
           <span class="title-label-bold">Abfahrt</span>
-          <span class="title-label-italic">Departure</span>
-          <span class="title-label-italic">Départ</span>
+          <span class="title-label-italic" lang="en">Departure</span>
+          <span class="title-label-italic" lang="fr">Départ</span>
         </div>
       </div>
 
       <div class="schedule-mobile-sticky-head">
         <div class="title-section schedule-mobile-only-station">
           <div class="title-left">
-            <div class="station-name"></div>
+            <div class="station-name" role="heading" aria-level="1"></div>
           </div>
         </div>
 
-        <div id="schedule-toolbar-root" tabindex="-1"></div>
+        <div id="schedule-toolbar-root" tabindex="-1" role="group" aria-label="Favoriten und Teilen"></div>
 
-        <!-- Column Headers (Anzahl per URL-Parameter columns, z. B. columns=mobile) -->
-        <div class="column-headers-wrapper" id="column-headers-wrapper">
+        <!-- Column Headers (Anzahl per URL-Parameter columns, z. B. columns=mobile).
+             Für Screenreader ausgeblendet: das Programm ist eine Liste, keine Tabelle. -->
+        <div class="column-headers-wrapper" id="column-headers-wrapper" aria-hidden="true">
           <template id="column-headers-template">
             <div class="column-headers">
               <div class="column-time-fav-hint">
@@ -115,9 +123,9 @@
       </dialog>
 
       <!-- Departure Rows (Struktur wie Upstream: Inhalt in .departure-table-content) -->
-      <div class="departure-table">
+      <main class="departure-table" id="departure-table" tabindex="-1" aria-label="Programm">
         <div class="departure-table-content"></div>
-      </div>
+      </main>
     </div>
 
     <script src="icons.js"></script>
@@ -414,7 +422,10 @@
               wrap.classList.contains("legend-expanded") ? "true" : "false",
             );
           } else {
+            // Am Rechner immer offen: nichts zu schalten, kein eigener Tabstopp
             btn.setAttribute("aria-expanded", "true");
+            btn.setAttribute("aria-disabled", "true");
+            btn.tabIndex = -1;
           }
         };
 
@@ -536,7 +547,7 @@
           rows.forEach((r) => {
             const code = r.querySelector(".train-prefix")?.textContent.trim();
             if (code) used.add(code);
-            const room = r.querySelector(".row-number")?.textContent.trim();
+            const room = r.querySelector(".row-number")?.dataset.room;
             if (room) used.add(room);
             r.querySelectorAll("[data-lucide]").forEach((i) =>
               used.add(`icon:${i.getAttribute("data-lucide")}`),
@@ -582,6 +593,7 @@
 
         const updateStationTitle = (filterLabelParts) => {
           if (!stationName || stationNameEls.length === 0) return;
+          document.title = [...filterLabelParts, "Fahrplan", stationName].join(" – ");
           const titleText = filterLabelParts.length
             ? `${stationName} — ${filterLabelParts.join(" — ")}`
             : stationName;
@@ -911,6 +923,7 @@
 
         let currentFavSet = new Set();
         let pendingFocusFavTalkId = null;
+        let pendingFocusNeighbourId = null;
 
         const determineEventType = (row, duration, trackCode) => {
           const result = {
@@ -965,6 +978,14 @@
           return result;
         };
 
+        /** Text nur für Screenreader. */
+        const srOnly = (text) => `<span class="sr-only">${escapeHtml(text)}</span>`;
+        /** Symbol mit vorgelesener Bedeutung. */
+        const iconWithText = (icon, text) =>
+          `&#8239;<i data-lucide="${icon}"></i>${srOnly(`${text}, `)}`;
+        const endTimeHtml = (end) =>
+          `(&#8239;<span aria-hidden="true">→</span>${srOnly("bis ")}&#8239;${end}&#8239;)`;
+
         const renderRow = (row, trackCodeOverride = null) => {
           // Special rendering for breaks
           if (row.isBreak) {
@@ -999,22 +1020,22 @@
           let recordingIcon = "";
           if (row.do_not_record === true) {
             recordingIcon =
-              '<div class="no-video-icon"><i data-lucide="video-off"></i></div>';
+              `<div class="no-video-icon"><i data-lucide="video-off"></i>${srOnly("Keine Aufzeichnung")}</div>`;
           } else if (row.do_not_record === false) {
-            const videoIconHtml = '<i data-lucide="video"></i>';
+            const videoIconHtml = `<i data-lucide="video"></i>${srOnly("Wird aufgezeichnet")}`;
             if (isFutureDay) {
               recordingIcon = `<div class="no-video-icon">${videoIconHtml}</div>`;
             } else if (isToday) {
               const streamUrl = streamingUrlByRoom[roomAbbrev];
               recordingIcon = streamUrl
-                ? `<a class="no-video-icon" href="${streamUrl}" target="_blank" rel="noopener" title="Livestream"><i data-lucide="video"></i></a>`
+                ? `<a class="no-video-icon" href="${streamUrl}" target="_blank" rel="noopener" title="Livestream" aria-label="Livestream: ${escapeHtml(row.title)}"><i data-lucide="video"></i></a>`
                 : `<div class="no-video-icon">${videoIconHtml}</div>`;
             } else if (isPastDay) {
               const recordingUrl = row.slug
                 ? `https://media.ccc.de/v/${encodeURIComponent(row.slug)}`
                 : "";
               recordingIcon = recordingUrl
-                ? `<a class="no-video-icon" href="${recordingUrl}" target="_blank" rel="noopener" title="Aufzeichnung"><i data-lucide="video"></i></a>`
+                ? `<a class="no-video-icon" href="${recordingUrl}" target="_blank" rel="noopener" title="Aufzeichnung" aria-label="Aufzeichnung: ${escapeHtml(row.title)}"><i data-lucide="video"></i></a>`
                 : `<div class="no-video-icon">${videoIconHtml}</div>`;
             } else {
               recordingIcon = `<div class="no-video-icon">${videoIconHtml}</div>`;
@@ -1022,27 +1043,27 @@
           }
 
           const lightningIcon = eventType.isLightningTalk
-            ? '&#8239;<i data-lucide="zap"></i>'
+            ? iconWithText("zap", "Lightning Talk")
             : "";
           const mvIcon = eventType.isMitgliederversammlung
-            ? '&#8239;<i data-lucide="users"></i>'
+            ? iconWithText("users", "Mitgliederversammlung")
             : "";
           const sektempfangIcon = isSektempfang
-            ? '&#8239;<i data-lucide="wine"></i>'
+            ? iconWithText("wine", "Sektempfang")
             : "";
           const workshopIcon = eventType.isWorkshop
-            ? '&#8239;<i data-lucide="wrench"></i>'
+            ? iconWithText("wrench", "Workshop")
             : "";
           const posterausstellungIcon = eventType.isPosterausstellung
-            ? '&#8239;<i data-lucide="layout-grid"></i>'
+            ? iconWithText("layout-grid", "Posterausstellung")
             : "";
           // Zusätzliche Symbole nach Pretalx-Typ
           const talkType = String(row.type || "");
           const fragestundeIcon = /fragestunde/i.test(talkType)
-            ? '&#8239;<i data-lucide="info"></i>'
+            ? iconWithText("info", "Fragestunde")
             : "";
           const communityIcon = /community-session/i.test(talkType)
-            ? '&#8239;<i data-lucide="beer"></i>'
+            ? iconWithText("beer", "Community-Treffen")
             : "";
 
           const trainClass = redRoomsList.includes(roomAbbrev)
@@ -1060,10 +1081,10 @@
             : "Platz reservieren (als Favorit markieren)";
 
           return `
-            <div class="departure-row"${buildSlotDataAttrs(row)}>
+            <div class="departure-row" role="listitem"${buildSlotDataAttrs(row)}>
                 <div class="time time-with-fav">
                     <span class="time-text">${escapeHtml(row.start)}</span>
-                    <button type="button" class="fav-toggle" data-talk-id="${escapeHtml(row.id)}" aria-pressed="${isFav}" aria-label="${favLabel}" title="${favLabel}">
+                    <button type="button" class="fav-toggle" data-talk-id="${escapeHtml(row.id)}" aria-pressed="${isFav}" aria-label="Favorit: ${escapeHtml(row.title)}" title="${favLabel}">
                         <i data-lucide="star"></i>
                     </button>
                 </div>
@@ -1072,11 +1093,11 @@
                     ${recordingIcon}
                 </div>
                 <div class="route">
-                    <span class="destination">${escapeHtml(row.title)}</span>
+                    <span class="destination" role="heading" aria-level="3">${escapeHtml(row.title)}</span>
                     <span class="station">${speaker}</span>
-                    <span class="station-time">(&#8239;→&#8239;${toHours(toMinutes(row.start) + duration)}&#8239;)${roomNameDisplay}</span>
+                    <span class="station-time">${endTimeHtml(toHours(toMinutes(row.start) + duration))}${roomNameDisplay}</span>
                 </div>
-                <div class="row-number">${lightningIcon}${mvIcon}${sektempfangIcon}${workshopIcon}${posterausstellungIcon}${fragestundeIcon}${communityIcon}${roomAbbrev}</div>
+                <div class="row-number" data-room="${escapeHtml(roomAbbrev)}">${lightningIcon}${mvIcon}${sektempfangIcon}${workshopIcon}${posterausstellungIcon}${fragestundeIcon}${communityIcon}${srOnly("Raum ")}${roomAbbrev}</div>
             </div>`;
         };
 
@@ -1105,16 +1126,16 @@
             : "";
 
           return `
-            <div class="departure-row break-row"${buildSlotDataAttrs(row)}>
+            <div class="departure-row break-row" role="listitem"${buildSlotDataAttrs(row)}>
                 <div class="time">${escapeHtml(row.start)}</div>
                 <div class="trains">
                     <div class="train-number${trainClass}"><span class="train-prefix">${breakPrefix}</span>&#8239;<span class="train-num${longNumClass}">${escapeHtml(trainId)}</span></div>
                 </div>
                 <div class="route">
                     <span class="destination">${escapeHtml(row.title)}&#8239;${breakIcon}${cameraIcon}</span>
-                    <span class="station-time">(&#8239;→&#8239;${toHours(toMinutes(row.start) + duration)}&#8239;)${roomNameDisplay}</span>
+                    <span class="station-time">${endTimeHtml(toHours(toMinutes(row.start) + duration))}${roomNameDisplay}</span>
                 </div>
-                <div class="row-number">${roomAbbrev}</div>
+                <div class="row-number" data-room="${escapeHtml(roomAbbrev)}"${roomAbbrev === "*" ? ' aria-hidden="true"' : ""}>${roomAbbrev}</div>
             </div>`;
         };
 
@@ -1140,13 +1161,15 @@
           roomRowsHtml,
         ) => `
             <div class="legend-wrapper">
-                <button type="button" class="time-range legend-title legend-toggle" id="legend-toggle" aria-expanded="false" aria-controls="legend-panel">
-                    <span class="legend-toggle-label" style="grid-column: 1 / -1; text-align: left;">Zeichenerklärung/Explanations/Legende</span>
-                </button>
+                <div role="heading" aria-level="2">
+                    <button type="button" class="time-range legend-title legend-toggle" id="legend-toggle" aria-expanded="false" aria-controls="legend-panel">
+                        <span class="legend-toggle-label" style="grid-column: 1 / -1; text-align: left;">Zeichenerklärung/<span lang="en">Explanations</span>/<span lang="fr">Legende</span></span>
+                    </button>
+                </div>
                 <div id="legend-panel" class="legend-panel">
                     <div class="legend-section">
                         <div class="legend-group">
-                            <h4>Events im Hauptverkehr/Main stage events/trains grandes lignes</h4>
+                            <h4 role="heading" aria-level="3">Events im Hauptverkehr/<span lang="en">Main stage events</span>/<span lang="fr">trains grandes lignes</span></h4>
                             <table class="legend-table">
                                 ${trackRowsHtml}
                             </table>
@@ -1155,7 +1178,7 @@
                         <div style="height: 1em;"></div>
 
                         <div class="legend-group">
-                            <h4>Halte / Stops / Arrêts</h4>
+                            <h4 role="heading" aria-level="3">Halte / <span lang="en">Stops</span> / <span lang="fr">Arrêts</span></h4>
                             <table class="legend-table">
                                 <thead><tr><th>Filter</th><th>Sitzplatzsuche</th></tr></thead>
                                 <tbody>${roomRowsHtml}</tbody>
@@ -1166,7 +1189,7 @@
                         <div style="height: 1em;"></div>
 
                         <div class="legend-group">
-                            <h4>Alle anderen Einträge/All other entries/Tous les autres</h4>
+                            <h4 role="heading" aria-level="3">Alle anderen Einträge/<span lang="en">All other entries</span>/<span lang="fr">Tous les autres</span></h4>
                             <table class="legend-table">
                                 <tr><td>NAT</td><td>Kein Trackname</td></tr>
                                 <tr><td>LIG</td><td>Lightning Talk (5 Minuten)</td></tr>
@@ -1177,21 +1200,21 @@
                         <div style="height: 1em;"></div>
 
                         <div class="legend-group">
-                            <h4>Symbole</h4>
+                            <h4 role="heading" aria-level="3">Symbole</h4>
                             <table class="legend-table">
-                                <tr><td><i data-lucide="video"></i></td><td>Diese Fahrt wird zu Schulungszwecken aufgezeichnet</td></tr>
-                                <tr><td><i data-lucide="video-off"></i></td><td>Diese Fahrt ist geplant kaputt</td></tr>
-                                <tr><td><i data-lucide="utensils"></i></td><td>Bahnhofsrestaurant aufsuchen für Mittagspause</td></tr>
-                                <tr><td><i data-lucide="coffee"></i></td><td>Aussteigen für Kaffeepause</td></tr>
-                                <tr><td><i data-lucide="wine"></i></td><td>Sektempfang im Foyer, Gläser bereit halten</td></tr>
-                                <tr><td><i data-lucide="camera"></i></td><td>bitte lächeln, Gruppenfoto wird aufgenommen</td></tr>
-                                <tr><td><i data-lucide="ticket-check"></i></td><td>Check-In, Ticket bereit halten</td></tr>
-                                <tr><td><i data-lucide="wrench"></i></td><td>Workshop, Werkzeugkasten mitbringen</td></tr>
-                                <tr><td><i data-lucide="layout-grid"></i></td><td>Posterausstellung, Aushänge beachten!</td></tr>
-                                <tr><td><i data-lucide="users"></i></td><td>Mitgliederversammlung, Stimmrecht mitbringen</td></tr>
-                                <tr><td><i data-lucide="zap"></i></td><td>Lightning Talk, schnell einsteigen</td></tr>
-                                <tr><td><i data-lucide="info"></i></td><td>Reisezentrum: Fragen werden hier beantwortet</td></tr>
-                                <tr><td><i data-lucide="beer"></i></td><td>Stammtisch im Speisewagen, Anwender:innen treffen sich</td></tr>
+                                <tr><td><i data-lucide="video"></i>${srOnly("Wird aufgezeichnet")}</td><td>Diese Fahrt wird zu Schulungszwecken aufgezeichnet</td></tr>
+                                <tr><td><i data-lucide="video-off"></i>${srOnly("Keine Aufzeichnung")}</td><td>Diese Fahrt ist geplant kaputt</td></tr>
+                                <tr><td><i data-lucide="utensils"></i>${srOnly("Mittagspause")}</td><td>Bahnhofsrestaurant aufsuchen für Mittagspause</td></tr>
+                                <tr><td><i data-lucide="coffee"></i>${srOnly("Kaffeepause")}</td><td>Aussteigen für Kaffeepause</td></tr>
+                                <tr><td><i data-lucide="wine"></i>${srOnly("Sektempfang")}</td><td>Sektempfang im Foyer, Gläser bereit halten</td></tr>
+                                <tr><td><i data-lucide="camera"></i>${srOnly("Gruppenfoto")}</td><td>bitte lächeln, Gruppenfoto wird aufgenommen</td></tr>
+                                <tr><td><i data-lucide="ticket-check"></i>${srOnly("Check-In")}</td><td>Check-In, Ticket bereit halten</td></tr>
+                                <tr><td><i data-lucide="wrench"></i>${srOnly("Workshop")}</td><td>Workshop, Werkzeugkasten mitbringen</td></tr>
+                                <tr><td><i data-lucide="layout-grid"></i>${srOnly("Posterausstellung")}</td><td>Posterausstellung, Aushänge beachten!</td></tr>
+                                <tr><td><i data-lucide="users"></i>${srOnly("Mitgliederversammlung")}</td><td>Mitgliederversammlung, Stimmrecht mitbringen</td></tr>
+                                <tr><td><i data-lucide="zap"></i>${srOnly("Lightning Talk")}</td><td>Lightning Talk, schnell einsteigen</td></tr>
+                                <tr><td><i data-lucide="info"></i>${srOnly("Fragestunde")}</td><td>Reisezentrum: Fragen werden hier beantwortet</td></tr>
+                                <tr><td><i data-lucide="beer"></i>${srOnly("Community-Treffen")}</td><td>Stammtisch im Speisewagen, Anwender:innen treffen sich</td></tr>
                             </table>
                         </div>
 
@@ -1408,14 +1431,6 @@
           return "";
         };
 
-        const getFavoriteFilterAriaWhenDisabled = (viewMode) => {
-          if (viewMode === VIEW_SHARE_ERROR)
-            return "Nur Favoriten: Teilen-Link ungültig";
-          if (viewMode === VIEW_SHARE)
-            return "Nur Favoriten: im Teilen-Link nicht verfügbar";
-          return "Nur Favoriten: keine gespeicherten Favoriten";
-        };
-
         const queueFocusToolbarRoot = () => {
           requestAnimationFrame(() => {
             requestAnimationFrame(() => {
@@ -1441,7 +1456,6 @@
           disabled,
           favoritesOnlyActive,
           titleWhenDisabled,
-          ariaWhenDisabled,
         }) => {
           const labelFavorites = "Favoriten";
           const labelFullPlan = "Alle";
@@ -1454,7 +1468,7 @@
             const titleAttr = titleWhenDisabled
               ? ` title="${escapeAttr(titleWhenDisabled)}"`
               : "";
-            return `<button type="button" class="toolbar-btn toolbar-btn--compact toolbar-favorites-toggle" id="toolbar-favorites-toggle" disabled aria-disabled="true" aria-pressed="${favoritesOnlyActive}" aria-label="${escapeAttr(ariaWhenDisabled)}"${titleAttr}>${body}</button>`;
+            return `<button type="button" class="toolbar-btn toolbar-btn--compact toolbar-favorites-toggle" id="toolbar-favorites-toggle" disabled aria-disabled="true"${titleAttr}>${body}</button>`;
           }
           const showingFavoritesOnly = favoritesOnlyActive;
           const label = showingFavoritesOnly ? labelFullPlan : labelFavorites;
@@ -1463,22 +1477,22 @@
             ? "Vollständigen Fahrplan anzeigen (alle Programmpunkte, Filter wie gewohnt)."
             : "Nur gespeicherte Favoriten anzeigen.";
           const body = toolbarBtnInner(icon, label);
-          return `<button type="button" class="toolbar-btn toolbar-btn--compact toolbar-favorites-toggle" id="toolbar-favorites-toggle" aria-pressed="${showingFavoritesOnly}" title="${escapeAttr(titleEnabled)}" aria-label="${escapeAttr(titleEnabled)}">${body}</button>`;
+          return `<button type="button" class="toolbar-btn toolbar-btn--compact toolbar-favorites-toggle" id="toolbar-favorites-toggle" title="${escapeAttr(titleEnabled)}">${body}</button>`;
         };
 
         const buildToolbarShareLinkButton = ({
           disabled,
           labelText,
           titleText,
-          ariaWhenDisabled,
+          titleWhenDisabled,
           icon,
         }) => {
           const ic = icon || "link-2";
           const body = toolbarBtnInner(ic, labelText);
           if (disabled) {
-            return `<button type="button" class="toolbar-btn toolbar-btn--compact toolbar-share-link" id="toolbar-share-link" disabled aria-disabled="true" aria-label="${escapeAttr(ariaWhenDisabled)}">${body}</button>`;
+            return `<button type="button" class="toolbar-btn toolbar-btn--compact toolbar-share-link" id="toolbar-share-link" disabled aria-disabled="true" title="${escapeAttr(titleWhenDisabled)}">${body}</button>`;
           }
-          return `<button type="button" class="toolbar-btn toolbar-btn--compact toolbar-share-link" id="toolbar-share-link" title="${escapeAttr(titleText)}" aria-label="${escapeAttr(titleText)}">${body}</button>`;
+          return `<button type="button" class="toolbar-btn toolbar-btn--compact toolbar-share-link" id="toolbar-share-link" title="${escapeAttr(titleText)}">${body}</button>`;
         };
 
         const buildToolbarPlainButton = ({
@@ -1488,19 +1502,14 @@
           title,
           disabled,
           icon,
-          ariaLabel,
         }) => {
           const cls = ["toolbar-btn", "toolbar-btn--compact", className]
             .filter(Boolean)
             .join(" ");
           const d = disabled ? ' disabled aria-disabled="true"' : "";
           const t = title ? ` title="${escapeAttr(title)}"` : "";
-          const a11y =
-            icon && (ariaLabel || title)
-              ? ` aria-label="${escapeAttr(ariaLabel || title)}"`
-              : "";
           const body = icon ? toolbarBtnInner(icon, label) : escapeHtml(label);
-          return `<button type="button" class="${cls}" id="${id}"${t}${a11y}${d}>${body}</button>`;
+          return `<button type="button" class="${cls}" id="${id}"${t}${d}>${body}</button>`;
         };
 
         const renderScheduleToolbar = ({
@@ -1533,13 +1542,10 @@
             viewMode,
             hasFavorites,
           );
-          const favoriteFilterAriaWhenDisabled =
-            getFavoriteFilterAriaWhenDisabled(viewMode);
           const favoriteFilterMarkup = buildToolbarFavoriteFilterButton({
             disabled: favoriteFilterDisabled,
             favoritesOnlyActive: favoriteFilterChecked,
             titleWhenDisabled: favoriteFilterTitle,
-            ariaWhenDisabled: favoriteFilterAriaWhenDisabled,
           });
 
           const labelLinkShort = "Link";
@@ -1560,7 +1566,7 @@
             disabled: shareDisabled,
             labelText: labelLinkShort,
             titleText: titleLinkForOthers,
-            ariaWhenDisabled: "Keine Auswahl zum Kopieren",
+            titleWhenDisabled: "Keine Auswahl zum Kopieren",
             icon: "link-2",
           });
           const importDisabled =
@@ -1574,7 +1580,6 @@
             title: importDisabled ? titleImportDisabled : titleSaveAll,
             disabled: importDisabled,
             icon: "bookmark-plus",
-            ariaLabel: importDisabled ? titleImportDisabled : titleSaveAll,
           });
 
           const labelShowFullShort = "Gesamt";
@@ -1592,9 +1597,6 @@
               : titleShowFullSchedule,
             disabled: showFullDisabled,
             icon: "calendar-days",
-            ariaLabel: showFullDisabled
-              ? titleShowFullDisabled
-              : titleShowFullSchedule,
           });
 
           const labelClearShort = "Leeren";
@@ -1608,7 +1610,6 @@
             title: clearDisabled ? titleClearDisabled : titleClearFavorites,
             disabled: clearDisabled,
             icon: "trash-2",
-            ariaLabel: clearDisabled ? titleClearDisabled : titleClearFavorites,
           });
 
           const toolbarMainActions = `${showFullScheduleBtn}${clearAllBtn}${importAllBtn}${shareLinkBtn}`;
@@ -1654,7 +1655,6 @@
             const restoreShareLinkButtonLabel = () => {
               shareLinkEl.innerHTML = toolbarBtnInner("link-2", labelLinkShort);
               shareLinkEl.setAttribute("title", titleLinkForOthers);
-              shareLinkEl.setAttribute("aria-label", titleLinkForOthers);
               if (window.lucide) window.lucide.createIcons();
             };
             shareLinkEl.addEventListener("click", async () => {
@@ -1679,10 +1679,7 @@
                   "title",
                   "Link liegt in der Zwischenablage. Nochmals klicken zum erneuten Kopieren.",
                 );
-                shareLinkEl.setAttribute(
-                  "aria-label",
-                  "Kopiert. Link in der Zwischenablage.",
-                );
+                announceCopyShareStatus("Link kopiert.");
                 if (window.lucide) window.lucide.createIcons();
                 copyLabelResetTimer = window.setTimeout(() => {
                   restoreShareLinkButtonLabel();
@@ -1775,7 +1772,6 @@
                 timeEl
                   .querySelectorAll(".mobile-live-sr-only")
                   .forEach((n) => n.remove());
-                timeEl.removeAttribute("aria-label");
               }
             });
           const now = Date.now();
@@ -1794,7 +1790,6 @@
               span.className = "mobile-live-sr-only";
               span.textContent = "läuft gerade. ";
               timeEl.insertBefore(span, timeEl.firstChild);
-              timeEl.setAttribute("aria-label", "läuft gerade");
             });
         };
 
@@ -1820,7 +1815,14 @@
             target = rows.find((r) => Number(r.dataset.slotStart) > now);
           }
           if (!target) target = rows[rows.length - 1];
-          target.scrollIntoView({ block: "start", behavior: "smooth" });
+          const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          target.scrollIntoView({
+            block: "start",
+            behavior: calm ? "instant" : "smooth",
+          });
+          // Tastatur und Screenreader machen an der Zielzeile weiter
+          target.tabIndex = -1;
+          target.focus({ preventScroll: true });
         };
 
         const restartMobileJetztInterval = () => {
@@ -1858,7 +1860,6 @@
                     te.querySelectorAll(".mobile-live-sr-only").forEach((n) =>
                       n.remove(),
                     );
-                    te.removeAttribute("aria-label");
                   }
                 });
             }
@@ -1899,12 +1900,33 @@
 
         let isPrinting = false;
         let renderedEventDate = "";
+        let announcedViewMode = null;
+        /** Sagt Screenreadern an, wenn die Ansicht ohne Neuladen wechselt. */
+        const announceView = (viewMode) => {
+          const changed =
+            announcedViewMode !== null && announcedViewMode !== viewMode;
+          announcedViewMode = viewMode;
+          if (!changed || !statusRoot || isPrinting || statusRoot.textContent) return;
+          const n = departureTableContent.querySelectorAll(".departure-row").length;
+          const msg =
+            viewMode === VIEW_OWN_FAVORITES
+              ? `Nur Favoriten: ${n === 1 ? "1 Termin" : `${n} Termine`}.`
+              : viewMode === VIEW_NORMAL
+                ? "Vollständiger Fahrplan."
+                : "";
+          statusRoot.textContent = msg;
+          window.setTimeout(() => {
+            if (statusRoot.textContent === msg) statusRoot.textContent = "";
+          }, 3000);
+        };
         const applyUrlState = () => {
           if (!data) return; // Feed noch nicht geladen
           const forPrint = isPrinting;
           renderedEventDate = currentEventDate();
           const favFocusTalkId = pendingFocusFavTalkId;
           pendingFocusFavTalkId = null;
+          const favFocusNeighbourId = pendingFocusNeighbourId;
+          pendingFocusNeighbourId = null;
           try {
             refreshUrlState();
             // With a valid share hash (#f=1/...), only the shared list is shown; ?favorites= is ignored.
@@ -2055,7 +2077,7 @@
                         <div class="time-range">
                                 <div></div>
                                 <div></div>
-                                <div><a href="${buildFilterToggleUrl("only-day", dayIndex)}">${escapeHtml(dayLabel)}</a></div>
+                                <div role="heading" aria-level="2"><a href="${buildFilterToggleUrl("only-day", dayIndex)}">${escapeHtml(dayLabel)}</a></div>
                                 <div></div>
                         </div>`;
                   const rowsHTML = dayRows
@@ -2063,7 +2085,7 @@
                     .join("");
                   departureTableContent.insertAdjacentHTML(
                     "beforeend",
-                    `<div class="day-group" id="fossgis-day-${escapeHtml(dayIndex)}">${dayHeaderHTML}${rowsHTML}</div>`,
+                    `<div class="day-group" id="fossgis-day-${escapeHtml(dayIndex)}">${dayHeaderHTML}<div role="list">${rowsHTML}</div></div>`,
                   );
                 });
 
@@ -2152,14 +2174,14 @@
                         <div class="time-range">
                             <div></div>
                             <div></div>
-                            <div>${label}</div>
+                            <div role="heading" aria-level="2">${label}</div>
                             <div></div>
                         </div>`
                   : "";
                 const rowsHTML = rows.map((row) => renderRow(row)).join("");
                 departureTableContent.insertAdjacentHTML(
                   "beforeend",
-                  `<div class="time-range-group">${headerHTML}${rowsHTML}</div>`,
+                  `<div class="time-range-group">${headerHTML}<div role="list">${rowsHTML}</div></div>`,
                 );
               });
 
@@ -2198,6 +2220,7 @@
             }
 
             if (isCompactView) applyCompactLayout();
+            announceView(viewMode);
 
             if (window.lucide) window.lucide.createIcons();
 
@@ -2219,15 +2242,29 @@
             if (favFocusTalkId !== null) {
               requestAnimationFrame(() => {
                 requestAnimationFrame(() => {
-                  const el = departureTableContent.querySelector(
-                    `.fav-toggle[data-talk-id="${favFocusTalkId}"]`,
-                  );
-                  if (el) el.focus();
+                  const toggleOf = (id) =>
+                    departureTableContent.querySelector(
+                      `.fav-toggle[data-talk-id="${id}"]`,
+                    );
+                  (
+                    toggleOf(favFocusTalkId) ||
+                    toggleOf(favFocusNeighbourId) ||
+                    toolbarRoot
+                  )?.focus();
                 });
               });
             }
           }
         };
+
+        document.querySelectorAll(".skip-link").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = document.getElementById(btn.dataset.skipTo);
+            if (!target) return;
+            target.focus({ preventScroll: true });
+            target.scrollIntoView({ block: "start", behavior: "instant" });
+          });
+        });
 
         departureTableContent.addEventListener("click", (e) => {
           const legBtn = e.target.closest(".legend-toggle");
@@ -2251,6 +2288,11 @@
           const id = Number(btn.dataset.talkId);
           if (!Number.isFinite(id)) return;
           pendingFocusFavTalkId = id;
+          // Verschwindet die Zeile (Favoritenansicht), geht der Fokus zum Nachbarn
+          const toggles = [...departureTableContent.querySelectorAll(".fav-toggle")];
+          const pos = toggles.indexOf(btn);
+          pendingFocusNeighbourId =
+            (toggles[pos + 1] || toggles[pos - 1])?.dataset.talkId ?? null;
           toggleFavorite(id);
           applyUrlState();
         });

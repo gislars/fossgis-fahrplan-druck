@@ -327,7 +327,7 @@ body.tinted-background {
 
 noscript {
     display: block;
-    color: var(--accent-color);
+    color: var(--accent-text-color);
     font-size: 22px;
     font-weight: 700;
     margin-bottom: 24px;
@@ -926,7 +926,7 @@ a.no-video-icon:hover {
 }
 
 .time-with-fav .fav-toggle:focus-visible {
-    outline: 2px solid var(--accent-color);
+    outline: 2px solid #000;
     outline-offset: 2px;
 }
 
@@ -943,9 +943,9 @@ a.no-video-icon:hover {
 }
 
 .time-with-fav .fav-toggle[aria-pressed="true"] [data-lucide] {
-    stroke: var(--accent-color);
-    fill: var(--accent-color);
-    color: var(--accent-color);
+    stroke: var(--accent-text-color);
+    fill: var(--accent-text-color);
+    color: var(--accent-text-color);
 }
 
 .schedule-toolbar {
@@ -1135,14 +1135,15 @@ body.mobile-columns .mobile-jetzt-btn:hover {
 }
 
 body.mobile-columns .mobile-jetzt-btn:focus-visible {
-    outline: 2px solid var(--accent-color);
+    outline: 2px solid #000;
     outline-offset: 2px;
 }
 
 body.mobile-columns .departure-row--live > .time {
-    box-shadow: inset 5px 0 0 0 var(--accent-color);
+    box-shadow: inset 5px 0 0 0 var(--accent-text-color);
 }
 
+.sr-only,
 .mobile-live-sr-only {
     position: absolute;
     width: 1px;
@@ -1307,6 +1308,8 @@ body.tinted-background .clear-favorites-dialog .toolbar-btn:hover:not(:disabled)
     .share-url-warn,
     .clear-favorites-dialog,
     .mobile-jetzt-btn,
+    .skip-link,
+    .sr-only,
     .mobile-live-sr-only {
         display: none !important;
     }
@@ -1333,5 +1336,71 @@ body.tinted-background .clear-favorites-dialog .toolbar-btn:hover:not(:disabled)
         top: auto !important;
         z-index: auto !important;
         box-shadow: none !important;
+    }
+}
+
+/* Tastaturbedienung: überall sichtbarer Fokus, Sprungknöpfe, nichts unter dem Sticky-Kopf */
+@media screen {
+    a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid #000;
+        outline-offset: 2px;
+    }
+
+    .time-range a:focus-visible,
+    button.time-range:focus-visible {
+        outline-color: #fff;
+        outline-offset: -2px;
+    }
+
+    #departure-table:focus,
+    #schedule-toolbar-root:focus,
+    .departure-row:focus {
+        outline: none;
+    }
+
+    .skip-link {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        z-index: 30;
+        padding: 0.6em 1em;
+        font: inherit;
+        font-weight: bold;
+        color: #000;
+        background: #fff;
+        border: 2px solid #000;
+    }
+
+    .skip-link:not(:focus) {
+        clip-path: inset(50%);
+        pointer-events: none;
+    }
+
+    body.mobile-columns .departure-table,
+    body.mobile-columns .departure-table a,
+    body.mobile-columns .departure-table button {
+        scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--schedule-sticky-stack-offset, 120px) + 1.75rem);
+        scroll-margin-bottom: 8px;
+    }
+
+    /* Legende auf dem Handy: Knopf und Filter groß genug zum Antippen */
+    body.mobile-columns .legend-toggle {
+        min-height: 2.75rem;
+        align-items: center;
+    }
+
+    body.mobile-columns .legend-table a {
+        display: inline-block;
+        min-width: 44px;
+        padding: 5px 0;
+    }
+
+    /* Videolinks groß genug zum Antippen */
+    a.no-video-icon {
+        display: inline-flex;
+        align-items: center;
+        min-width: 24px;
+        min-height: 24px;
     }
 }
